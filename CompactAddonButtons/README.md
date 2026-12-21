@@ -46,7 +46,7 @@ Opening settings also shows a live preview of the icon grid beside the minimap l
 
 Settings, language, exceptions, the settings window, and the minimap button position are saved per account. The window uses the game fonts and the game's own controls, with a dark background and a thin muted gold border.
 
-The minimap button uses `Media/MinimapLauncher.tga`: four hand-painted, beveled tiles with swords, leaf, spiral and gear marks inside a centered bronze rim. Even spacing keeps the grid readable at launcher size. The file is an uncompressed 64 x 64, 32-bit RGBA texture, with transparent pixels outside the rim (16,428 bytes). The addon list uses `Media/Icon.tga`, the original uncompressed 64 x 64, 24-bit RGB picture (12,332 bytes). `icon.png` and `minimap-launcher.png` are 128 x 128 pictures for this page. The game does not load them.
+The minimap button uses `Media/MinimapLauncher.tga`: four hand-painted, beveled tiles with swords, leaf, spiral and gear marks inside a centered bronze rim. The artwork sits inside the game's classic minimap button border with even spacing across the four tiles. The file is an uncompressed 64 x 64, 32-bit RGBA texture, with transparent pixels outside the rim (16,428 bytes). The addon list uses `Media/Icon.tga`, the original uncompressed 64 x 64, 24-bit RGB picture (12,332 bytes). `icon.png` and `minimap-launcher.png` are 128 x 128 pictures for this page. The game does not load them.
 
 ![Minimap launcher icon](minimap-launcher.png)
 
