@@ -517,3 +517,43 @@ for _, entry in ipairs(ns.Buttons.All()) do
     ns.App.SetException(entry.key, true)
 end
 assert(ns.Window.GetFrame():GetWidth() == 210 and ns.Window.GetFrame():GetHeight() == 38)
+
+-- The settings move controls update the actual grid, and the size control scales only collected buttons.
+ns.App.SetException(ns.Buttons.Find(alpha).key, false)
+ns.App.SetException(ns.Buttons.Find(beta).key, false)
+ns.App.Toggle(true)
+local function rowFor(button)
+    for _, frame in ipairs(frames) do
+        if frame.entry and frame.entry.button == button and frame.move and frame:IsVisible() then return frame end
+    end
+end
+local selected = assert(rowFor(alpha))
+selected.move.scripts.OnClick()
+assert(selected.move:GetText() == ns.Localization.Text("MOVE_CANCEL"))
+selected.move.scripts.OnClick()
+assert(selected.move:GetText() == ns.Localization.Text("MOVE"))
+selected.move.scripts.OnClick()
+search:SetText("beta")
+search.scripts.OnTextChanged(search)
+local destination = assert(rowFor(beta))
+assert(destination.move:GetText() == ns.Localization.Text("MOVE_HERE"))
+destination.move.scripts.OnClick()
+search:SetText("")
+search.scripts.OnTextChanged(search)
+local alphaEntry, betaEntry = ns.Buttons.Find(alpha), ns.Buttons.Find(beta)
+local _, alphaX = alphaEntry.slot:GetPoint()
+local _, betaX = betaEntry.slot:GetPoint()
+assert(alphaX == 32 and betaX == 0, "picking a destination through search moves the same icon in the preview")
+ns.Settings.Initialize()
+assert(ns.Settings.GetButtonRank(betaEntry.key) < ns.Settings.GetButtonRank(alphaEntry.key))
+assert(not ns.App.SetIconSize(25) and not ns.App.SetIconSize(52))
+local sizes = CompactAddonButtonsIconSize
+sizes.choices[#sizes.choices].choose(48)
+assert(sizes.selectedText == "48" and ns.Window.GetPopupFrame():GetWidth() == 102)
+assert(alpha:GetScale() == 1.5 and beta:GetScale() == 1.5)
+ns.Settings.Initialize()
+assert(ns.Settings.GetIconSize() == 48)
+ns.App.SetException(alphaEntry.key, true)
+assert(alpha:GetParent() == Minimap and alpha:GetScale() == 1 and beta:GetScale() == 1.5)
+ns.App.SetIconSize(32)
+assert(beta:GetScale() == 1)

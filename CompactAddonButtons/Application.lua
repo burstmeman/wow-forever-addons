@@ -19,6 +19,7 @@ local function register(key, label, button)
             local oldKey = existing.key
             if ns.Buttons.Rename(existing, key, label) then
                 ns.Settings.RenameException(oldKey, key)
+                ns.Settings.RenameButtonRank(oldKey, key)
                 orderDirty = true
                 return true
             end
@@ -121,6 +122,20 @@ function App.SetColumns(value)
     if not ns.Settings.SetColumns(value) then return false end
     App.Apply()
     return true
+end
+
+function App.SetIconSize(value)
+    if not ns.Settings.SetIconSize(value) then return false end
+    if ready then App.Apply() end
+    return true
+end
+
+function App.MoveButton(source, target)
+    if not ready or InCombatLockdown() then return end
+    if not ns.Settings.MoveButton(ns.Buttons.All(), source, target) then return end
+    orderDirty = true
+    sortButtons()
+    ns.Window.Refresh()
 end
 
 function App.SetPopupManual(enabled)

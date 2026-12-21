@@ -6,6 +6,7 @@ local unpack = unpack or table.unpack
 local function snapshot(button)
     local saved = {
         parent = button:GetParent(),
+        scale = button:GetScale(),
         points = {},
         strata = button:GetFrameStrata(),
         level = button:GetFrameLevel(),
@@ -54,6 +55,8 @@ function Collection.Release(entry)
     entry.changing, entry.collected = true, false
     local button, saved = entry.button, entry.original
     button:SetParent(saved.parent)
+    if entry.scaled then button:SetScale(saved.scale) end
+    entry.scaled = nil
     -- Reparenting can change stacking order; restore it after the original parent.
     button:SetFrameStrata(saved.strata)
     button:SetFrameLevel(saved.level)
@@ -78,6 +81,13 @@ function Collection.Collect(entry, createSlot)
     entry.button:SetScript("OnDragStart", nil)
     entry.button:SetScript("OnDragStop", nil)
     Collection.Anchor(entry)
+end
+
+function Collection.Size(entry, factor)
+    if not entry.collected or not canChange(entry) or (factor == 1 and not entry.scaled) then return end
+    local scale = entry.original.scale * factor
+    if entry.button:GetScale() ~= scale then entry.button:SetScale(scale) end
+    entry.scaled = factor ~= 1
 end
 
 function Collection.Watch(entry)
