@@ -23,6 +23,9 @@ You can leave out the `tests` directory and this README. They are for developmen
 | Buttons per row dropdown in settings | Choose 1 to 12 columns (default: 6); saved per account |
 | Icon size in settings | Scale the popup icons with a size from 24 to 48 (default: 32) |
 | Move in the button list | Pick an icon, then click Place here on the destination row. You can search or scroll between clicks |
+| Hide all from the minimap | Put all discovered buttons in the popup, even if the list is filtered |
+| Return all to the minimap | Keep all currently discovered buttons in their original positions, even if the list is filtered |
+| Categories in settings | Add a category, then assign icons with the dropdown on each row |
 | Search in settings | Filter the exceptions list by button name |
 | Escape, or left-click the addon button again | Close the popup |
 | `/cab` or `/compactaddonbuttons` | Open or close the drawer |
@@ -35,7 +38,9 @@ The popup sits next to the launcher. It opens toward the middle of the screen an
 
 Search and the exception list are in the larger settings window. Right-click opens it. Its position is saved on its own. Only that list scrolls. Buttons are discovered automatically every two seconds and whenever you open the window.
 
-**CompactAddonButtons Settings** puts general and placement controls on the left and a larger searchable button list on the right. Each row shows the button's icon and name. Simple headings and separator lines divide the controls. Manual placement uses X/Y sliders from -255 to 256, with a live preview. Existing saved placement is preserved; automatic placement remains the default.
+**CompactAddonButtons Settings** puts general and placement controls on the left and a larger searchable button list on the right. Each row shows the button's icon, name and current location or hidden status. When categories exist, the settings list shows each category as a separate group. Search still covers all groups and hides headings with no matches. Returning all buttons keeps the existing order and size preferences and respects buttons hidden by their own addon. Newly discovered buttons follow the usual collection rules. Simple headings and separator lines divide the controls. Manual placement uses X/Y sliders from -255 to 256, with a live preview. Existing saved placement is preserved; automatic placement remains the default.
+
+The popup lays out nonempty categories in creation order, with uncategorized icons at the end. A thin line spans the grid between blocks. Moving an icon onto another icon also joins that icon's category. Removing a category leaves its icons uncategorized.
 
 Opening settings also shows a live preview of the icon grid beside the minimap launcher. Changes to columns, exceptions, placement and offset immediately update the preview. Searching filters only the exceptions list. Closing settings or entering combat hides the preview too.
 

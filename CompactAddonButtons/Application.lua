@@ -20,6 +20,7 @@ local function register(key, label, button)
             if ns.Buttons.Rename(existing, key, label) then
                 ns.Settings.RenameException(oldKey, key)
                 ns.Settings.RenameButtonRank(oldKey, key)
+                ns.Settings.RenameButtonCategory(oldKey, key)
                 orderDirty = true
                 return true
             end
@@ -110,6 +111,14 @@ function App.SetException(key, enabled)
     App.Apply()
 end
 
+function App.SetAllExceptions(enabled)
+    if not ready then return end
+    for _, entry in ipairs(ns.Buttons.All()) do
+        ns.Settings.SetException(entry.key, enabled)
+    end
+    App.Apply()
+end
+
 function App.SetLanguage(locale)
     if not initialized or (locale ~= "auto" and not ns.Localization.IsSupported(locale)) then return false end
     local preference = locale == "auto" and "auto" or ns.Localization.Resolve(locale)
@@ -133,9 +142,14 @@ end
 function App.MoveButton(source, target)
     if not ready or InCombatLockdown() then return end
     if not ns.Settings.MoveButton(ns.Buttons.All(), source, target) then return end
+    ns.Settings.SetButtonCategory(source, ns.Settings.GetButtonCategory(target))
     orderDirty = true
     sortButtons()
     ns.Window.Refresh()
+end
+
+function App.SetButtonCategory(key, name)
+    if ns.Settings.SetButtonCategory(key, name) then ns.Window.Refresh() end
 end
 
 function App.SetPopupManual(enabled)

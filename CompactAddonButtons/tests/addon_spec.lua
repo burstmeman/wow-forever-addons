@@ -185,7 +185,7 @@ ns.App.Toggle(true)
 assert(ns.Window.GetFrame():IsShown() and slot:IsShown() and ns.Window.GetPopupFrame():IsVisible())
 assert(TestUI.MouseTarget(alpha) == alpha, "preview backdrop must not intercept button clicks")
 assert(
-    ns.Window.GetFrame():GetWidth() == 780 and ns.Window.GetFrame():GetHeight() == 540,
+    ns.Window.GetFrame():GetWidth() == 780 and ns.Window.GetFrame():GetHeight() == 650,
     "settings keep a readable layout"
 )
 assert(select(2, ns.Window.GetFrame():GetPoint()) == UIParent, "settings use their saved independent position")
@@ -557,3 +557,147 @@ ns.App.SetException(alphaEntry.key, true)
 assert(alpha:GetParent() == Minimap and alpha:GetScale() == 1 and beta:GetScale() == 1.5)
 ns.App.SetIconSize(32)
 assert(beta:GetScale() == 1)
+
+-- Settings show actual placement, and bulk return includes buttons filtered out of the list.
+local T = ns.Localization.Text
+assert(rowFor(alpha).status:GetText() == T("STATUS_MINIMAP"))
+assert(rowFor(beta).status:GetText() == T("STATUS_POPUP"))
+assert(rowFor(hidden).status:GetText() == T("STATUS_HIDDEN"))
+hidden:Show()
+ns.App.Scan()
+assert(rowFor(hidden).status:GetText() == T("STATUS_MINIMAP"))
+hidden:Hide()
+local returnAll, collectAll
+for _, frame in ipairs(frames) do
+    if frame.kind == "Button" and frame:GetText() == T("RETURN_ALL") then returnAll = frame end
+    if frame.kind == "Button" and frame:GetText() == T("COLLECT_ALL") then collectAll = frame end
+end
+assert(returnAll and returnAll:IsVisible() and returnAll:IsEnabled())
+ns.App.SetException(alphaEntry.key, false)
+search:SetText("beta")
+search.scripts.OnTextChanged(search)
+assert(not rowFor(alpha))
+returnAll.scripts.OnClick()
+assert(not returnAll:IsEnabled() and rowFor(beta).status:GetText() == T("STATUS_MINIMAP"))
+assert(alpha:GetParent() == Minimap and beta:GetParent() == MinimapBackdrop)
+assert(not hidden:IsShown(), "returning all preserves visibility chosen by the source addon")
+ns.Settings.Initialize()
+assert(ns.Settings.IsException(alphaEntry.key) and ns.Settings.IsException(betaEntry.key))
+assert(ns.Settings.GetButtonRank(betaEntry.key) < ns.Settings.GetButtonRank(alphaEntry.key))
+assert(collectAll and collectAll:IsVisible() and collectAll:IsEnabled())
+collectAll.scripts.OnClick()
+assert(not collectAll:IsEnabled() and returnAll:IsEnabled())
+assert(alphaEntry.collected and betaEntry.collected, "collect all includes buttons filtered out of the list")
+assert(rowFor(beta).status:GetText() == T("STATUS_POPUP") and not hidden:IsShown())
+assert(not ns.Settings.IsException(alphaEntry.key) and not ns.Settings.IsException(betaEntry.key))
+TestUI.SetCombat(true)
+fire("PLAYER_REGEN_DISABLED")
+ns.App.SetAllExceptions(true)
+assert(alphaEntry.collected and ns.App.IsPending(), "bulk return in combat must defer frame changes")
+TestUI.SetCombat(false)
+fire("PLAYER_REGEN_ENABLED")
+assert(not alphaEntry.collected and alpha:GetParent() == Minimap)
+
+-- Creating, assigning and removing categories works through settings and live in the popup.
+ns.App.Toggle(true)
+search:SetText("")
+search.scripts.OnTextChanged(search)
+local categoryInput, deleteCategory
+for _, frame in ipairs(frames) do
+    if frame.kind == "EditBox" and frame.hint and frame.hint:GetText() == T("CATEGORY_NAME") then
+        categoryInput = frame
+    elseif frame.kind == "Button" and frame:GetText() == T("CATEGORY_REMOVE") then
+        deleteCategory = frame
+    end
+end
+assert(categoryInput and deleteCategory)
+for _, name in ipairs({ " Tools ", "Travel", "Empty" }) do
+    categoryInput:SetText(name)
+    categoryInput.scripts.OnEnterPressed(categoryInput)
+end
+local categories = ns.Settings.GetCategories()
+assert(#categories == 3 and categories[1] == "Tools" and categories[2] == "Travel")
+assert(not ns.Settings.AddCategory("Tools"))
+local function assign(buttonFrame, name)
+    local menu = assert(rowFor(buttonFrame)).category
+    for _, choice in ipairs(menu.choices) do
+        if choice.value == name then
+            choice.choose(choice.value)
+            return
+        end
+    end
+    error("Category missing from the row menu")
+end
+local customEntry = ns.Buttons.Find(custom)
+for _, entry in ipairs({ alphaEntry, betaEntry, customEntry }) do
+    ns.App.SetException(entry.key, false)
+end
+assign(alpha, "Tools")
+assign(beta, "Tools")
+assign(custom, "Travel")
+local function settingsHeadings()
+    local headings = {}
+    for _, frame in ipairs(frames) do
+        if frame:GetParent() == popupScroll.child and frame.count and frame:IsVisible() then
+            headings[#headings + 1] = frame
+        end
+    end
+    return headings
+end
+local headings = settingsHeadings()
+assert(#headings == 4, "settings show empty categories and the uncategorized block")
+assert(headings[1].label:GetText() == "Tools" and headings[1].count:GetText() == "2")
+assert(headings[2].label:GetText() == "Travel" and headings[2].count:GetText() == "1")
+assert(headings[3].label:GetText() == "Empty" and headings[3].count:GetText() == "0")
+assert(headings[4].label:GetText() == T("UNCATEGORIZED"))
+local _, _, toolsY = headings[1]:GetPoint()
+local _, _, travelY = headings[2]:GetPoint()
+local _, _, rowY = rowFor(alpha):GetPoint()
+assert(rowY < toolsY and rowY > travelY, "icon row is between its own heading and the next category")
+search:SetText("beta")
+search.scripts.OnTextChanged(search)
+headings = settingsHeadings()
+assert(#headings == 1 and headings[1].label:GetText() == "Tools" and headings[1].count:GetText() == "1")
+assert(not rowFor(custom), "search filters across groups")
+search:SetText("")
+search.scripts.OnTextChanged(search)
+local function gridSeparators()
+    local visibleLines = {}
+    local gridParent = alphaEntry.slot:GetParent()
+    for _, frame in ipairs(frames) do
+        if frame.kind == "Texture" and frame:GetParent() == gridParent and frame:IsVisible() then
+            visibleLines[#visibleLines + 1] = frame
+        end
+    end
+    return visibleLines
+end
+local previewGrid = ns.Window.GetPopupFrame()
+local lines = gridSeparators()
+assert(#lines == 1 and lines[1]:GetWidth() == 64 and lines[1]:GetHeight() == 1)
+assert(previewGrid:GetWidth() == 70 and previewGrid:GetHeight() == 79)
+local _, _, alphaY = alphaEntry.slot:GetPoint()
+local _, _, customY = customEntry.slot:GetPoint()
+assert(alphaY == 0 and customY == -41, "category blocks wrap independently")
+ns.App.SetIconSize(48)
+assert(lines[1]:GetWidth() == 96 and previewGrid:GetWidth() == 102)
+local countFrames, countMenus, countPoints = #frames, TestUI.stats.menus, TestUI.stats.pointWrites
+ns.App.Scan()
+assert(#frames == countFrames and TestUI.stats.menus == countMenus and TestUI.stats.pointWrites == countPoints)
+ns.App.SetIconSize(32)
+ns.Settings.Initialize()
+assert(ns.Settings.GetButtonCategory(alphaEntry.key) == "Tools")
+assert(ns.Settings.GetButtonCategory(customEntry.key) == "Travel")
+ns.App.Toggle(false)
+assert(#gridSeparators() == 1, "the regular popup also shows group dividers")
+ns.App.Toggle(true)
+deleteCategory.scripts.OnClick()
+assert(#ns.Settings.GetCategories() == 2, "removing an empty category leaves the active blocks")
+assign(custom, "")
+assert(#gridSeparators() == 1, "uncategorized buttons form a final block")
+assign(custom, "Tools")
+assert(#gridSeparators() == 0, "a single group needs no divider")
+-- Deleting the selected category does not remove any buttons.
+deleteCategory.scripts.OnClick()
+deleteCategory.scripts.OnClick()
+assert(#ns.Settings.GetCategories() == 0 and ns.Settings.GetButtonCategory(alphaEntry.key) == "")
+assert(alphaEntry.collected and betaEntry.collected and customEntry.collected)
