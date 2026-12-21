@@ -21,6 +21,8 @@ You can leave out the `tests` directory and this README. They are for developmen
 | Check a button in Exceptions | Leave that button on the minimap |
 | Language dropdown in settings | Use the client language, or pick one |
 | Buttons per row dropdown in settings | Choose 1 to 12 columns (default: 6); saved per account |
+| Icon size in settings | Scale the popup icons with a size from 24 to 48 (default: 32) |
+| Move in the button list | Pick an icon, then click Place here on the destination row. You can search or scroll between clicks |
 | Search in settings | Filter the exceptions list by button name |
 | Escape, or left-click the addon button again | Close the popup |
 | `/cab` or `/compactaddonbuttons` | Open or close the drawer |
@@ -100,7 +102,7 @@ Each module is a plain Lua table with one job. There is no framework and no clas
 
 The drawer moves the original button into a grid cell and puts that cell above the popup, so the panel does not steal the click. Left-click, right-click, tooltips, and the button's other scripts still belong to the addon that made the button.
 
-Drag scripts are off while the button is in the drawer. They come back when you mark it as an exception. The original parent, strata, frame level, and every anchor come back too, so the button stacks on the minimap the way it did before. Buttons are not resized. If the source addon hid a button, this one does not force it on screen.
+Drag scripts are off while the button is in the drawer. They come back when you mark it as an exception. The original parent, strata, frame level, and every anchor come back too, so the button stacks on the minimap the way it did before. Buttons can be scaled in the popup and return to their original scale on the minimap. If the source addon hid a button, this one does not force it on screen.
 
 Discovery uses `LibDBIcon-1.0` when that library is already loaded. It then looks through the minimap and the minimap backdrop for named addon icon buttons, including ones nested inside other minimap buttons. A scan every two seconds catches buttons created late and addons that load on demand.
 

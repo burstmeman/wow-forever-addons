@@ -19,6 +19,8 @@ function Buttons.Rename(entry, key, label)
 end
 function Buttons.Sort()
     table.sort(entries, function(a, b)
+        local rankA, rankB = ns.Settings.GetButtonRank(a.key), ns.Settings.GetButtonRank(b.key)
+        if rankA ~= rankB then return rankA < rankB end
         if a.label:lower() == b.label:lower() then return a.key < b.key end
         return a.label:lower() < b.label:lower()
     end)
