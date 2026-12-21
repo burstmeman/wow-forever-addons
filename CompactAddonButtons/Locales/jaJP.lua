@@ -44,4 +44,3 @@ ns.Localization.Register("jaJP", "日本語", {
     ANCHOR_TOP = "上",
     ANCHOR_BOTTOM = "下",
 })
-

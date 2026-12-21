@@ -151,4 +151,3 @@ assert(Settings.GetLanguage() == "deDE" and not ns.Window.GetFrame():IsShown())
 TestUI.SetCombat(false)
 ns.App.OnCombatEnd()
 assert(search.hint:GetText() == "Schaltfläche suchen...")
-

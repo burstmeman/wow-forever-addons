@@ -938,4 +938,3 @@ function Window.RefreshTexts()
     end
     textLocale, textRevision, menuPreference, menuColumns, menuSize = locale, revision, preference, columns, size
 end
-

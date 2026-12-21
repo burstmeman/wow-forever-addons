@@ -44,4 +44,3 @@ ns.Localization.Register("zhCN", "简体中文", {
     ANCHOR_TOP = "上方",
     ANCHOR_BOTTOM = "下方",
 })
-

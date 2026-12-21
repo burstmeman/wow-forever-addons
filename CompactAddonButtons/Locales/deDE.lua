@@ -44,4 +44,3 @@ ns.Localization.Register("deDE", "Deutsch", {
     ANCHOR_TOP = "Oben",
     ANCHOR_BOTTOM = "Unten",
 })
-

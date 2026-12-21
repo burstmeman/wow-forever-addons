@@ -44,4 +44,3 @@ ns.Localization.Register("plPL", "Polski", {
     ANCHOR_TOP = "Nad",
     ANCHOR_BOTTOM = "Pod",
 })
-

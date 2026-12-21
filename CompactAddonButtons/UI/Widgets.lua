@@ -84,4 +84,3 @@ function Widgets.Button(parent, label, width)
     Widgets.ButtonText(button, label)
     return button
 end
-

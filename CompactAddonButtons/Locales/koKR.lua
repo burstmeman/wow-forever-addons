@@ -44,4 +44,3 @@ ns.Localization.Register("koKR", "한국어", {
     ANCHOR_TOP = "위",
     ANCHOR_BOTTOM = "아래",
 })
-

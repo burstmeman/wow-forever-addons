@@ -237,4 +237,3 @@ function methods:GenerateMenu()
     end
     self.menuBuilder(self, menu)
 end
-
