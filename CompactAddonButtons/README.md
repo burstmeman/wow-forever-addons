@@ -61,8 +61,12 @@ English is the default, and the fallback. The first time you open the addon, lan
 | Spanish | `esES`, `esMX` |
 | German | `deDE` |
 | French | `frFR` |
+| Simplified Chinese | `zhCN` |
+| Korean | `koKR` |
+| Japanese | `jaJP` |
+| Polish | `plPL` |
 
-Right-click the minimap button, then use Language to override automatic detection. The choice is saved per account and updates the open UI without a reload. If the client language is not in the list, the addon uses English. A missing string also falls back to English, one key at a time.
+Right-click the minimap button, then use Language to override automatic detection. The choice is saved per account and updates the open UI without a reload. All nine languages are available manually. If the client reports an unsupported locale, automatic mode uses English. A missing string also falls back to English, one key at a time.
 
 Each language is a UTF-8 Lua file under `Locales/`. To add one, register its strings in a new file and list that file in the manifest after `Locales/enUS.lua`. The rest of the addon stays as it is:
 
@@ -138,7 +142,7 @@ python -m pip install -r CompactAddonButtons/tests/requirements.txt
 python CompactAddonButtons/tests/run.py
 ```
 
-The runner can also use the local `.tools/lua-test-runtime` install. It loads this addon's manifest in Lua 5.1 against a UI double that keeps state. Sixteen scenarios cover the five bundled languages, the English and Spanish locale aliases, a client language that is not bundled, and both a fresh install and migrated settings.
+The runner can also use the local `.tools/lua-test-runtime` install. It loads this addon's manifest in Lua 5.1 against a UI double that keeps state. Sixteen scenarios cover fresh installs and migrated settings, including the English and Spanish locale aliases. The localization suite also checks automatic and manual selection of all nine bundled languages and English fallback for unsupported locales.
 
 The suite also covers:
 
