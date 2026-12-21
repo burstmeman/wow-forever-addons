@@ -43,4 +43,14 @@ loadSettings("CompactAddonButtons", sandbox)
 sandbox.Settings.Initialize()
 assert(sandbox.Settings.GetPopupOffsetX() == 0 and sandbox.Settings.GetPopupOffsetY() == 10)
 assert(not sandbox.Settings.GetPopupManual() and sandbox.Settings.GetPopupAnchor() == "LEFT")
+CompactAddonButtonsDB.categories = { " Tools ", "Tools", false, "Travel", " " }
+CompactAddonButtonsDB.buttonCategories = { kept = "Travel", stale = "Missing", [2] = "Tools" }
+sandbox.Settings.Initialize()
+local categories = sandbox.Settings.GetCategories()
+assert(#categories == 2 and categories[1] == "Tools" and categories[2] == "Travel")
+assert(sandbox.Settings.GetButtonCategory("kept") == "Travel")
+assert(sandbox.Settings.GetButtonCategory("stale") == "" and CompactAddonButtonsDB.buttonCategories[2] == nil)
+assert(not sandbox.Settings.SetButtonCategory("kept", "Missing"))
+sandbox.Settings.RenameButtonCategory("kept", "renamed")
+assert(sandbox.Settings.GetButtonCategory("kept") == "" and sandbox.Settings.GetButtonCategory("renamed") == "Travel")
 CompactAddonButtonsDB, BetterAddonButtonsDB = current, legacy

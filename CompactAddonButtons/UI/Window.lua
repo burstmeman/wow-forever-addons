@@ -4,25 +4,54 @@ ns.Window = Window
 local T = ns.Localization.Text
 local text, skin = ns.Widgets.Text, ns.Widgets.Skin
 local floor, max = math.floor, math.max
-local rows, slots = {}, {}
+local rows, slots, separators, headings = {}, {}, {}, {}
 local panel, content, gridContent, scroll, empty, footer, search
-local preview, previewEmpty
+local preview, previewEmpty, returnAll, collectAll
 local header, close, title, languageLabel, languageDropdown
 local columnsLabel, columnsDropdown, sizeLabel, sizeDropdown
 local manualCheck, manualLabel
+local categoryInput, addCategory, categoryMenu, removeCategory, categoryError
+local managedCategory, menuCategory, menuCategoryRevision
+local categoryInputInvalid = false
 local sections, offsets = {}, {}
 local settingsMode = false
 local query = ""
 local movingKey
 local textLocale, textRevision, menuPreference, menuColumns, menuSize
 local lastLayout, popupManual, popupAnchor, popupOffsetX, popupOffsetY, popupX, popupY, popupScale
-local WIDTH, HEIGHT = 780, 540
+local WIDTH, HEIGHT = 780, 650
 local LEFT_WIDTH, RIGHT_WIDTH = 308, 384
-local PADDING = 3
+local PADDING, ROW_HEIGHT, CATEGORY_ROW_HEIGHT, GROUP_GAP = 3, 38, 58, 9
+local HEADING_HEIGHT, SECTION_GAP = 26, 6
 
 local function savePosition()
     local point, _, relativePoint, x, y = panel:GetPoint()
     ns.Settings.SetPosition(point, relativePoint, x, y)
+end
+
+local function buttonStatus(entry)
+    if not entry.button:IsShown() then return "STATUS_HIDDEN" end
+    if entry.collected then return "STATUS_POPUP" end
+    local parent = entry.button:GetParent()
+    while parent do
+        if parent == Minimap or parent == MinimapBackdrop then return "STATUS_MINIMAP" end
+        parent = parent:GetParent()
+    end
+    return "STATUS_ORIGINAL"
+end
+
+local function revealRow(key)
+    for _, row in ipairs(rows) do
+        if row:IsShown() and row.entry.key == key then
+            local current, height = scroll:GetVerticalScroll(), scroll:GetHeight()
+            if row.listTop < current then
+                scroll:SetVerticalScroll(row.listTop)
+            elseif row.listTop + row.listHeight > current + height then
+                scroll:SetVerticalScroll(row.listTop + row.listHeight - height)
+            end
+            return
+        end
+    end
 end
 
 local function rowAt(index)
@@ -32,11 +61,13 @@ local function rowAt(index)
     row:SetSize(26, 26)
     row.icon = row:CreateTexture(nil, "ARTWORK")
     row.icon:SetSize(22, 22)
-    row.icon:SetPoint("TOPLEFT", 30, -2)
+    row.icon:SetPoint("TOPLEFT", 30, -5)
     row.label = text(row, "GameFontHighlight", "", 60, -5)
     row.label:SetWidth(RIGHT_WIDTH - 190)
-    row.label:SetJustifyH("LEFT")
-    row:SetHitRectInsets(0, -(RIGHT_WIDTH - 154), 0, 0)
+    row.label:SetHeight(16)
+    row.status = text(row, "GameFontDisableSmall", "", 60, -22)
+    row.status:SetWidth(RIGHT_WIDTH - 190)
+    row:SetHitRectInsets(0, -(RIGHT_WIDTH - 154), 0, -(ROW_HEIGHT - 26))
     row:SetScript("OnClick", function(self) ns.App.SetException(self.entry.key, self:GetChecked()) end)
     row:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
@@ -47,7 +78,7 @@ local function rowAt(index)
     end)
     row:SetScript("OnLeave", function() GameTooltip:Hide() end)
     row.move = ns.Widgets.Button(row, "", 112)
-    row.move:SetPoint("TOPLEFT", RIGHT_WIDTH - 150, -2)
+    row.move:SetPoint("TOPLEFT", RIGHT_WIDTH - 150, -6)
     row.move:SetScript("OnClick", function()
         local key = row.entry.key
         local source = movingKey
@@ -60,7 +91,24 @@ local function rowAt(index)
                 Window.Refresh()
             else
                 ns.App.MoveButton(source, key)
+                revealRow(source)
             end
+        end
+    end)
+    row.category = CreateFrame("DropdownButton", nil, row, "WowStyle1DropdownTemplate")
+    ns.Widgets.Layer(row.category, row)
+    row.category:SetPoint("TOPLEFT", RIGHT_WIDTH - 150, -30)
+    row.category:SetWidth(112)
+    row.category:SetupMenu(function(_, root)
+        local function selected(value) return ns.Settings.GetButtonCategory(row.entry.key) == value end
+        local function choose(value)
+            local key = row.entry.key
+            ns.App.SetButtonCategory(key, value)
+            revealRow(key)
+        end
+        root:CreateRadio(T("UNCATEGORIZED"), selected, choose, "")
+        for _, name in ipairs(ns.Settings.GetCategories()) do
+            root:CreateRadio(name, selected, choose, name)
         end
     end)
     rows[index] = row
@@ -166,12 +214,61 @@ function Window.PositionPopup()
     return true
 end
 
-local function layout(gridCount, size)
+-- Keep the manual order within each category and share group order with settings.
+local function orderedGroups(entries, includeEmpty)
+    local names = ns.Settings.GetCategories()
+    local byCategory = { [""] = {} }
+    for _, name in ipairs(names) do
+        byCategory[name] = {}
+    end
+    for _, entry in ipairs(entries) do
+        local bucket = byCategory[ns.Settings.GetButtonCategory(entry.key)]
+        bucket[#bucket + 1] = entry
+    end
+    local groups = {}
+    for _, name in ipairs(names) do
+        local bucket = byCategory[name]
+        if includeEmpty or #bucket > 0 then groups[#groups + 1] = { name = name, entries = bucket } end
+    end
+    if #byCategory[""] > 0 then groups[#groups + 1] = { name = "", entries = byCategory[""] } end
+    return groups
+end
+
+local function gridGroups(grid, limit, size)
+    local groups, width, height = orderedGroups(grid, false), size, 0
+    for index, group in ipairs(groups) do
+        local columns, rows = Window.GridMetrics(#group.entries, limit, size)
+        if index > 1 then height = height + GROUP_GAP end
+        group.columns, group.top = columns, height
+        width = max(width, columns * size)
+        height = height + rows * size
+    end
+    if #grid == 0 then return groups, 210 - PADDING * 2, size end
+    return groups, width, height
+end
+
+local function placeSeparator(index, width, top)
+    local line = separators[index]
+    if not line then
+        line = gridContent:CreateTexture(nil, "BACKGROUND")
+        line:SetTexture("Interface\\Buttons\\WHITE8X8")
+        line:SetVertexColor(0.58, 0.48, 0.32, 0.55)
+        separators[index] = line
+    end
+    line:SetSize(width, 1)
+    line:ClearAllPoints()
+    line:SetPoint("TOPLEFT", 0, -top)
+    line:Show()
+end
+
+local function layout(gridCount, gridWidth, gridHeight)
     panel:SetBackdropColor(0.055, 0.05, 0.045, settingsMode and 0.80 or 0.88)
     header:SetShown(settingsMode)
     close:SetShown(settingsMode)
     search:SetShown(settingsMode)
     footer:SetShown(settingsMode)
+    returnAll:SetShown(settingsMode)
+    collectAll:SetShown(settingsMode)
     languageLabel:SetShown(settingsMode)
     languageDropdown:SetShown(settingsMode)
     columnsLabel:SetShown(settingsMode)
@@ -199,9 +296,9 @@ local function layout(gridCount, size)
     end
     gridContent:Show()
     preview:SetShown(settingsMode)
-    local columns, rows, width, height = Window.GridMetrics(gridCount, ns.Settings.GetColumns(), size)
-    target:SetSize(width, height)
-    gridContent:SetSize(columns * size, rows * size)
+    local width = gridWidth + PADDING * 2
+    target:SetSize(width, gridHeight + PADDING * 2)
+    gridContent:SetSize(gridWidth, gridHeight)
     previewEmpty:SetShown(settingsMode and gridCount == 0)
     previewEmpty:SetWidth(width - PADDING * 2)
     scroll:ClearAllPoints()
@@ -226,16 +323,19 @@ local function writeText(widget, value)
     if widget:GetText() ~= value then widget:SetText(value) end
 end
 
-local function updateChrome()
+local function updateChrome(canReturn, canCollect)
+    if returnAll:IsEnabled() ~= canReturn then returnAll:SetEnabled(canReturn) end
+    if collectAll:IsEnabled() ~= canCollect then collectAll:SetEnabled(canCollect) end
     local hint = movingKey and "MOVE_HINT" or "EXCEPTIONS"
     writeText(footer, ns.App.IsPending() and T("COMBAT") or (settingsMode and T(hint) or T("HINT")))
 end
 
-local function layoutKey(visible, grid, columns, size)
+local function layoutKey(visible, grid, columns, size, categoryRevision)
     local parts = {
         settingsMode and "settings" or "grid",
         tostring(columns),
         tostring(size),
+        tostring(categoryRevision),
         tostring(textRevision),
         textLocale,
         query,
@@ -245,12 +345,16 @@ local function layoutKey(visible, grid, columns, size)
         local entry = visible[index]
         parts[#parts + 1] = entry.key
         parts[#parts + 1] = entry.label
-        parts[#parts + 1] = entry.button:IsShown() and "1" or "0"
-        parts[#parts + 1] = ns.Settings.IsException(entry.key) and "1" or "0"
+        if settingsMode then
+            parts[#parts + 1] = ns.Settings.GetButtonCategory(entry.key)
+            parts[#parts + 1] = buttonStatus(entry)
+            parts[#parts + 1] = ns.Settings.IsException(entry.key) and "1" or "0"
+        end
     end
     parts[#parts + 1] = "grid"
     for _, entry in ipairs(grid) do
         parts[#parts + 1] = entry.key
+        parts[#parts + 1] = ns.Settings.GetButtonCategory(entry.key)
     end
     return table.concat(parts, "\n")
 end
@@ -282,6 +386,94 @@ local function placePopup(force)
         manual, anchor, offsetX, offsetY, x, y, scale
 end
 
+local function showHeading(index, group, top)
+    local heading = headings[index]
+    if not heading then
+        heading = CreateFrame("Frame", nil, content)
+        ns.Widgets.Layer(heading, content)
+        heading:SetSize(RIGHT_WIDTH - 38, HEADING_HEIGHT)
+        heading.label = text(heading, "GameFontNormal", "", 0, -3)
+        heading.label:SetSize(RIGHT_WIDTH - 82, 16)
+        heading.count = text(heading, "GameFontDisableSmall", "", 0, 0)
+        heading.count:ClearAllPoints()
+        heading.count:SetPoint("TOPRIGHT", 0, -5)
+        local line = heading:CreateTexture(nil, "BACKGROUND")
+        line:SetTexture("Interface\\Buttons\\WHITE8X8")
+        line:SetVertexColor(0.58, 0.48, 0.32, 0.4)
+        line:SetSize(RIGHT_WIDTH - 38, 1)
+        line:SetPoint("BOTTOMLEFT", 0, 3)
+        headings[index] = heading
+    end
+    heading:ClearAllPoints()
+    heading:SetPoint("TOPLEFT", 0, -top)
+    heading.label:SetText(group.name ~= "" and group.name or T("UNCATEGORIZED"))
+    heading.count:SetText(tostring(#group.entries))
+    heading:Show()
+end
+
+local function layoutSettingsRows(visible, categoryRevision)
+    local count, groupCount, top = 0, 0, 0
+    if settingsMode then
+        local hasCategories = #ns.Settings.GetCategories() > 0
+        local rowHeight = hasCategories and CATEGORY_ROW_HEIGHT or ROW_HEIGHT
+        local groups = hasCategories and orderedGroups(visible, query == "") or { { entries = visible } }
+        for _, group in ipairs(groups) do
+            if hasCategories then
+                if groupCount > 0 then top = top + SECTION_GAP end
+                groupCount = groupCount + 1
+                showHeading(groupCount, group, top)
+                top = top + HEADING_HEIGHT
+            end
+            for _, entry in ipairs(group.entries) do
+                count = count + 1
+                local row = rowAt(count)
+                row.entry = entry
+                refreshRowIcon(row)
+                row:ClearAllPoints()
+                row.listTop, row.listHeight = top, rowHeight
+                row:SetPoint("TOPLEFT", 0, -top)
+                row.label:SetText(entry.label)
+                row.status:SetText(T(buttonStatus(entry)))
+                row.label:SetTextColor(
+                    1,
+                    entry.button:IsShown() and 0.95 or 0.6,
+                    entry.button:IsShown() and 0.85 or 0.6
+                )
+                row:SetChecked(ns.Settings.IsException(entry.key))
+                row.move:SetText(
+                    T(not movingKey and "MOVE" or (movingKey == entry.key and "MOVE_CANCEL" or "MOVE_HERE"))
+                )
+                row.move:SetEnabled(movingKey ~= nil or #ns.Buttons.All() > 1)
+                row.category:SetShown(hasCategories)
+                local category = ns.Settings.GetButtonCategory(entry.key)
+                if
+                    hasCategories
+                    and (
+                        row.menuCategory ~= category
+                        or row.menuRevision ~= categoryRevision
+                        or row.menuLocale ~= textLocale
+                        or row.menuTextRevision ~= textRevision
+                    )
+                then
+                    row.category:GenerateMenu()
+                    row.menuCategory, row.menuRevision = category, categoryRevision
+                    row.menuLocale, row.menuTextRevision = textLocale, textRevision
+                end
+                row:Show()
+                top = top + rowHeight
+            end
+        end
+        content:SetHeight(max(1, top))
+    end
+    for i = count + 1, #rows do
+        rows[i]:Hide()
+    end
+    for i = groupCount + 1, #headings do
+        headings[i]:Hide()
+    end
+    return groupCount > 0
+end
+
 function Window.IsShown() return panel ~= nil and panel:IsShown() end
 function Window.GetPopupFrame() return settingsMode and preview or panel end
 
@@ -291,66 +483,60 @@ function Window.Refresh(force)
     -- Keep labels current, but defer hidden layout work until the next opening.
     if not force and not panel:IsShown() then return end
     local visible, grid = {}, {}
+    local canReturn, canCollect = false, false
     for _, entry in ipairs(ns.Buttons.All()) do
         if entry.collected and entry.button:IsShown() then grid[#grid + 1] = entry end
         if settingsMode then
+            local isException = ns.Settings.IsException(entry.key)
+            canReturn = canReturn or not isException
+            canCollect = canCollect or isException
             if ns.Buttons.Matches(entry, query) then visible[#visible + 1] = entry end
         elseif entry.collected and entry.button:IsShown() then
             visible[#visible + 1] = entry
         end
     end
     local size = ns.Settings.GetIconSize()
-    local columns = Window.GridMetrics(#grid, ns.Settings.GetColumns(), size)
-    local key = layoutKey(visible, grid, columns, size)
+    local columns = ns.Settings.GetColumns()
+    local categoryRevision = ns.Settings.GetCategoryRevision()
+    local key = layoutKey(visible, grid, columns, size, categoryRevision)
     if not force and key == lastLayout then
         if settingsMode then
             for _, row in ipairs(rows) do
                 if row:IsShown() then refreshRowIcon(row) end
             end
         end
-        updateChrome()
+        updateChrome(canReturn, canCollect)
         placePopup(false)
         return
     end
     lastLayout = key
-    layout(#grid, size)
-    local count, activeSlots = 0, {}
-    for _, entry in ipairs(visible) do
-        if settingsMode then
-            count = count + 1
-            local row = rowAt(count)
-            row.entry = entry
-            refreshRowIcon(row)
-            row:ClearAllPoints()
-            row:SetPoint("TOPLEFT", 0, -(count - 1) * 30)
-            row.label:SetText(entry.label)
-            row.label:SetTextColor(1, entry.button:IsShown() and 0.95 or 0.6, entry.button:IsShown() and 0.85 or 0.6)
-            row:SetChecked(ns.Settings.IsException(entry.key))
-            row.move:SetText(T(not movingKey and "MOVE" or (movingKey == entry.key and "MOVE_CANCEL" or "MOVE_HERE")))
-            row.move:SetEnabled(movingKey ~= nil or #ns.Buttons.All() > 1)
-            row:Show()
+    local groups, gridWidth, gridHeight = gridGroups(grid, columns, size)
+    layout(#grid, gridWidth, gridHeight)
+    local hasHeadings = layoutSettingsRows(visible, categoryRevision)
+    local activeSlots = {}
+    for groupIndex, group in ipairs(groups) do
+        if groupIndex > 1 then placeSeparator(groupIndex - 1, gridWidth, group.top - floor(GROUP_GAP / 2)) end
+        for index, entry in ipairs(group.entries) do
+            local slot = entry.slot
+            local x = ((index - 1) % group.columns) * size
+            local y = group.top + floor((index - 1) / group.columns) * size
+            slot:ClearAllPoints()
+            slot:SetPoint("TOPLEFT", x, -y)
+            slot:SetSize(size, size)
+            ns.Collection.Size(entry, size / ns.Settings.DEFAULT_ICON_SIZE)
+            activeSlots[slot] = true
         end
     end
-    for index, entry in ipairs(grid) do
-        local slot = entry.slot
-        slot:ClearAllPoints()
-        slot:SetPoint("TOPLEFT", ((index - 1) % columns) * size, -floor((index - 1) / columns) * size)
-        slot:SetSize(size, size)
-        ns.Collection.Size(entry, size / ns.Settings.DEFAULT_ICON_SIZE)
-        activeSlots[slot] = true
+    for index = max(1, #groups), #separators do
+        separators[index]:Hide()
     end
-    if not settingsMode then count = #grid end
     -- Do not hide and re-show every button on each scan: addon OnShow/OnHide scripts
     -- may have side effects, even though the visible layout has not changed.
     for _, slot in ipairs(slots) do
         slot:SetShown(activeSlots[slot] == true)
     end
-    for i, row in ipairs(rows) do
-        row:SetShown(settingsMode and i <= count)
-    end
-    if settingsMode then content:SetHeight(max(1, count * 30)) end
-    empty:SetShown(count == 0)
-    updateChrome()
+    empty:SetShown((settingsMode and #visible == 0 and not hasHeadings) or (not settingsMode and #grid == 0))
+    updateChrome(canReturn, canCollect)
     placePopup(true)
     local range = settingsMode and max(0, content:GetHeight() - scroll:GetHeight()) or 0
     scroll:SetVerticalScroll(math.min(scroll:GetVerticalScroll(), range))
@@ -421,6 +607,59 @@ local function offsetSlider(parent, axis, top)
     offsets[#offsets + 1] = slider
 end
 
+local function createCategoryEditor(parent)
+    local function create()
+        local name = ns.Settings.AddCategory(categoryInput:GetText())
+        categoryInputInvalid = name == nil
+        if name then
+            managedCategory = name
+            categoryInput:SetText("")
+            categoryInput:ClearFocus()
+        end
+        Window.Refresh()
+    end
+    categoryInput = CreateFrame("EditBox", nil, parent, "InputBoxTemplate")
+    ns.Widgets.Layer(categoryInput, parent)
+    categoryInput:SetPoint("TOPLEFT", 8, -34)
+    categoryInput:SetSize(194, 22)
+    categoryInput:SetAutoFocus(false)
+    categoryInput:SetMaxLetters(32)
+    categoryInput:SetScript("OnEnterPressed", create)
+    categoryInput:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    categoryInput:SetScript("OnTextChanged", function(self)
+        if self.hint then self.hint:SetShown(self:GetText() == "") end
+        categoryInputInvalid = false
+        if categoryError then categoryError:Hide() end
+    end)
+    categoryInput.hint = text(categoryInput, "GameFontDisableSmall", T("CATEGORY_NAME"), 0, -5)
+    addCategory = ns.Widgets.Button(parent, T("CATEGORY_ADD"), 100)
+    addCategory:SetPoint("TOPRIGHT", 0, -34)
+    addCategory:SetScript("OnClick", create)
+
+    categoryMenu = CreateFrame("DropdownButton", nil, parent, "WowStyle1DropdownTemplate")
+    ns.Widgets.Layer(categoryMenu, parent)
+    categoryMenu:SetPoint("TOPLEFT", 0, -64)
+    categoryMenu:SetWidth(201)
+    categoryMenu:SetupMenu(function(_, root)
+        local function selected(value) return managedCategory == value end
+        local function choose(value)
+            managedCategory = value
+            Window.RefreshTexts()
+        end
+        for _, name in ipairs(ns.Settings.GetCategories()) do
+            root:CreateRadio(name, selected, choose, name)
+        end
+    end)
+    removeCategory = ns.Widgets.Button(parent, T("CATEGORY_REMOVE"), 100)
+    removeCategory:SetPoint("TOPRIGHT", 0, -64)
+    removeCategory:SetScript("OnClick", function()
+        if ns.Settings.RemoveCategory(managedCategory) then Window.Refresh() end
+    end)
+    categoryError = text(parent, "GameFontDisableSmall", T("CATEGORY_INVALID"), 0, -93)
+    categoryError:SetWidth(LEFT_WIDTH)
+    categoryError:Hide()
+end
+
 function Window.Create()
     panel = CreateFrame("Frame", "CompactAddonButtonsWindow", UIParent, "BackdropTemplate")
     panel:Hide()
@@ -469,6 +708,7 @@ function Window.Create()
     local general = section("SECTION_GENERAL", 24, 58, LEFT_WIDTH, 198)
     local position = section("SECTION_POSITION", 24, 275, LEFT_WIDTH, 228)
     local buttons = section("SECTION_BUTTONS", 372, 58, RIGHT_WIDTH, HEIGHT - 106)
+    createCategoryEditor(section("SECTION_CATEGORIES", 24, 509, LEFT_WIDTH, 124))
     local divider = buttons:CreateTexture(nil, "BACKGROUND")
     divider:SetTexture("Interface\\Buttons\\WHITE8X8")
     divider:SetVertexColor(0.5, 0.43, 0.3, 0.5)
@@ -553,6 +793,7 @@ function Window.Create()
         movingKey = nil
         preview:Hide()
         search:ClearFocus()
+        categoryInput:ClearFocus()
         GameTooltip:Hide()
     end)
 
@@ -577,6 +818,18 @@ function Window.Create()
     footer = text(buttons, "GameFontDisableSmall", T("HINT"), 0, -32)
     footer:SetWidth(RIGHT_WIDTH)
     footer:SetJustifyH("LEFT")
+    local function setAllExceptions(enabled)
+        if not settingsMode then return end
+        movingKey = nil
+        ns.App.SetAllExceptions(enabled)
+    end
+    local actionWidth = (RIGHT_WIDTH - 8) / 2
+    collectAll = ns.Widgets.Button(panel, T("COLLECT_ALL"), actionWidth)
+    collectAll:SetPoint("BOTTOMLEFT", WIDTH - RIGHT_WIDTH - 24, 14)
+    collectAll:SetScript("OnClick", function() setAllExceptions(false) end)
+    returnAll = ns.Widgets.Button(panel, T("RETURN_ALL"), actionWidth)
+    returnAll:SetPoint("BOTTOMRIGHT", -24, 14)
+    returnAll:SetScript("OnClick", function() setAllExceptions(true) end)
 end
 
 function Window.GetFrame() return panel end
@@ -592,6 +845,12 @@ function Window.RefreshTexts()
         empty:SetText(T("EMPTY"))
         previewEmpty:SetText(T("EMPTY"))
         search.hint:SetText(T("SEARCH"))
+        categoryInput.hint:SetText(T("CATEGORY_NAME"))
+        addCategory:SetText(T("CATEGORY_ADD"))
+        removeCategory:SetText(T("CATEGORY_REMOVE"))
+        categoryError:SetText(T("CATEGORY_INVALID"))
+        returnAll:SetText(T("RETURN_ALL"))
+        collectAll:SetText(T("COLLECT_ALL"))
         languageLabel:SetText(T("LANGUAGE"))
         columnsLabel:SetText(T("BUTTONS_PER_ROW"))
         sizeLabel:SetText(T("ICON_SIZE"))
@@ -603,6 +862,20 @@ function Window.RefreshTexts()
     if changed or preference ~= menuPreference then languageDropdown:GenerateMenu() end
     if changed or columns ~= menuColumns then columnsDropdown:GenerateMenu() end
     if changed or size ~= menuSize then sizeDropdown:GenerateMenu() end
+    local categories = ns.Settings.GetCategories()
+    local categoryRevision = ns.Settings.GetCategoryRevision()
+    local found = false
+    for _, category in ipairs(categories) do
+        if managedCategory == category then found = true end
+    end
+    if not found then managedCategory = categories[1] end
+    categoryMenu:SetShown(managedCategory ~= nil)
+    removeCategory:SetShown(managedCategory ~= nil)
+    categoryError:SetShown(categoryInputInvalid)
+    if managedCategory and (changed or menuCategoryRevision ~= categoryRevision or menuCategory ~= managedCategory) then
+        categoryMenu:GenerateMenu()
+    end
+    menuCategory, menuCategoryRevision = managedCategory, categoryRevision
     if manualCheck:GetChecked() ~= manual then manualCheck:SetChecked(manual) end
     for _, slider in ipairs(offsets) do
         local value = slider.axis == "X" and ns.Settings.GetPopupOffsetX() or ns.Settings.GetPopupOffsetY()

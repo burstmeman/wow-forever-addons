@@ -12,6 +12,7 @@ Settings.POPUP_ANCHORS = {
     "BOTTOM",
 }
 local db
+local categoryRevision = 0
 local legacyDirections = {
     LEFT = { -1, 0 },
     RIGHT = { 1, 0 },
@@ -69,6 +70,34 @@ local function validOffset(value)
         and value <= Settings.MAX_POPUP_OFFSET
 end
 
+local function categoryName(value)
+    if type(value) ~= "string" then return nil end
+    local name = value:match("^%s*(.-)%s*$")
+    if name ~= "" and #name <= 128 and not name:find("%c") then return name end
+end
+
+local function categoryIndex(name)
+    for index, category in ipairs(db.categories) do
+        if category == name then return index end
+    end
+end
+
+local function initializeCategories()
+    local saved = db.categories
+    db.categories = {}
+    if type(saved) == "table" then
+        for _, value in ipairs(saved) do
+            local name = categoryName(value)
+            if name and not categoryIndex(name) then db.categories[#db.categories + 1] = name end
+        end
+    end
+    if type(db.buttonCategories) ~= "table" then db.buttonCategories = {} end
+    for key, name in pairs(db.buttonCategories) do
+        if type(key) ~= "string" or not categoryIndex(name) then db.buttonCategories[key] = nil end
+    end
+    categoryRevision = categoryRevision + 1
+end
+
 function Settings.Initialize()
     if type(CompactAddonButtonsDB) ~= "table" and type(BetterAddonButtonsDB) == "table" then
         CompactAddonButtonsDB = BetterAddonButtonsDB
@@ -88,6 +117,7 @@ function Settings.Initialize()
             db.buttonOrder[key] = nil
         end
     end
+    initializeCategories()
     -- Preserve old placement data while migrating the one-axis gap to independent offsets.
     if db.popupManual ~= true then db.popupManual = false end
     local oldDirection = legacyDirections[db.popupAnchor] or legacyDirections.LEFT
@@ -134,6 +164,35 @@ function Settings.SetIconSize(value)
     if not validIconSize(value) then return false end
     db.iconSize = value
     return true
+end
+function Settings.GetCategories() return db.categories end
+function Settings.GetCategoryRevision() return categoryRevision end
+function Settings.GetButtonCategory(key) return db.buttonCategories[key] or "" end
+function Settings.AddCategory(value)
+    local name = categoryName(value)
+    if not name or categoryIndex(name) then return nil end
+    db.categories[#db.categories + 1] = name
+    categoryRevision = categoryRevision + 1
+    return name
+end
+function Settings.RemoveCategory(name)
+    local index = categoryIndex(name)
+    if not index then return false end
+    table.remove(db.categories, index)
+    for key, category in pairs(db.buttonCategories) do
+        if category == name then db.buttonCategories[key] = nil end
+    end
+    categoryRevision = categoryRevision + 1
+    return true
+end
+function Settings.SetButtonCategory(key, name)
+    if type(key) ~= "string" or (name ~= "" and not categoryIndex(name)) then return false end
+    db.buttonCategories[key] = name ~= "" and name or nil
+    return true
+end
+function Settings.RenameButtonCategory(oldKey, newKey)
+    if db.buttonCategories[oldKey] then db.buttonCategories[newKey] = db.buttonCategories[oldKey] end
+    db.buttonCategories[oldKey] = nil
 end
 function Settings.GetButtonRank(key) return db.buttonOrder[key] or math.huge end
 function Settings.RenameButtonRank(oldKey, newKey)
