@@ -5,7 +5,7 @@ addons:
     manifest: CompactAddonButtons.toc
     status: release
     release:
-      files: ['CompactAddonButtons.toc', '*.lua', 'Locales/*.lua', 'UI/*.lua', 'Media/Icon.tga', 'Media/MinimapLauncher.tga']
+      files: ['CompactAddonButtons.toc', '*.lua', 'Locales/*.lua', 'UI/*.lua', 'Media/Icon.tga', 'Media/MinimapLauncher.tga', 'Media/CABInterface.ttf']
       curseforge:
         project_id: 1804859
         game_version_type_id: 88568
@@ -24,3 +24,4 @@ addons:
         - SLASH_COMPACTADDONBUTTONS3
         - SLASH_COMPACTADDONBUTTONS4
       global_lookups: [CompactAddonButtonsScrollScrollBar]
+

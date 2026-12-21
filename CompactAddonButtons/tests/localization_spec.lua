@@ -8,16 +8,42 @@ local expected = {
     esMX = "esES",
     deDE = "deDE",
     frFR = "frFR",
-    koKR = "enUS",
+    koKR = "koKR",
 }
 assert(Settings.GetLanguage() == "auto")
 assert(CompactAddonButtons.GetLanguage() == expected[TEST_LOCALE])
-assert(#L.GetLanguages() == 5)
+assert(#L.GetLanguages() == 9)
+for locale, searchText in pairs({
+    zhCN = "搜索按钮...",
+    koKR = "버튼 검색...",
+    jaJP = "ボタンを検索...",
+    plPL = "Znajdź przycisk...",
+}) do
+    L.Use("auto", locale)
+    assert(CompactAddonButtons.GetLanguage() == locale and L.Text("SEARCH") == searchText)
+end
+L.Use("auto", "unsupported")
+assert(L.GetLocale() == "enUS")
+L.Use("auto", TEST_LOCALE)
 
 -- The menu invokes the real application use case and refreshes existing widgets.
 ns.App.Toggle(true)
 local dropdown = CompactAddonButtonsLanguage
-assert(dropdown:IsShown() and #dropdown.choices == 6)
+assert(dropdown:IsShown() and #dropdown.choices == 10)
+assert(dropdown.Text:GetFont():find("CABInterface.ttf", 1, true))
+local japanese
+for _, choice in ipairs(dropdown.choices) do
+    if choice.value == "jaJP" then japanese = choice end
+end
+assert(japanese and not japanese.initializer, "native menu rows keep the game font")
+local sample = ns.Widgets.Button(ns.Window.GetFrame(), "Zażółć gęślą jaźń", 108)
+local label = sample:GetFontString()
+assert(label:GetFont():find("CABInterface.ttf", 1, true) and label.maxLines == 1 and label.wordWrap == false)
+ns.Widgets.ButtonText(sample, "Przywróć wszystkie przyciski na minimapę")
+local _, fittedSize = label:GetFont()
+assert(fittedSize < 12 and label:GetWidth() < sample:GetWidth(), "a long caption must stay in the button")
+sample:Hide()
+
 local german
 for _, choice in ipairs(dropdown.choices) do
     if choice.value == "deDE" then german = choice end
@@ -90,7 +116,7 @@ assert(L.Text("UNKNOWN_TRANSLATION_KEY") == "UNKNOWN_TRANSLATION_KEY")
 assert(CompactAddonButtons.RegisterLocale("xxXX", "Example", { SEARCH = "Custom search" }))
 assert(L.Text("TITLE") == "Custom buttons" and L.Text("SEARCH") == "Custom search")
 assert(search.hint:GetText() == "Custom search", "late registration updates the current UI")
-assert(#L.GetLanguages() == 6, "registering more strings must not duplicate languages")
+assert(#L.GetLanguages() == 10, "registering more strings must not duplicate languages")
 assert(not CompactAddonButtons.RegisterLocale("bad", "Bad", { TITLE = 42 }))
 assert(not CompactAddonButtons.RegisterLocale("bad", "Bad", {}, { false }))
 assert(not L.IsSupported("bad"), "invalid registration must be atomic")

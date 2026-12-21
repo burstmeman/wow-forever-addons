@@ -105,6 +105,20 @@ function methods:IsVisible() return self.shown and (not self.parent or self.pare
 function methods:SetText(value)
     stats.textWrites = stats.textWrites + 1
     self.value = value
+    if self.fontString then self.fontString.value = value end
+end
+function methods:SetFont(path, size, flags) self.font = { path, size, flags } end
+function methods:GetFont() return unpack(self.font or { "Fonts\\FRIZQT__.TTF", 12, "" }) end
+function methods:GetFontString()
+    if not self.fontString then self.fontString = self:CreateFontString() end
+    return self.fontString
+end
+function methods:SetWordWrap(wrap) self.wordWrap = wrap end
+function methods:SetMaxLines(count) self.maxLines = count end
+function methods:GetUnboundedStringWidth()
+    local _, size = self:GetFont()
+    local chars = self:GetText():gsub("[\128-\191]", "")
+    return #chars * size / 2
 end
 function methods:GetText() return self.value or "" end
 function methods:SetChecked(value) self.checked = value end
@@ -151,6 +165,7 @@ function CreateFrame(kind, name, parent)
         height = 100,
     }, { __index = methods })
     frames[#frames + 1] = frame
+    if kind == "DropdownButton" then frame.Text = frame:CreateFontString() end
     if name then _G[name] = frame end
     return frame
 end
@@ -201,7 +216,11 @@ function TestUI.MouseTarget(frame)
     return target
 end
 
-function methods:SetupMenu(builder) self.menuBuilder = builder end
+function methods:SetupMenu(builder)
+    self.menuBuilder = builder
+    -- The client generates and reads the initial selection during SetupMenu.
+    self:GenerateMenu()
+end
 function methods:GenerateMenu()
     stats.menus = stats.menus + 1
     local owner = self
@@ -211,6 +230,7 @@ function methods:GenerateMenu()
         stats.choices = stats.choices + 1
         local choice = { label = label, selected = selected, choose = choose, value = value }
         function choice:SetEnabled(enabled) self.enabled = enabled end
+        function choice:AddInitializer(initializer) self.initializer = initializer end
         owner.choices[#owner.choices + 1] = choice
         if selected(value) then owner.selectedText = label end
         return choice
