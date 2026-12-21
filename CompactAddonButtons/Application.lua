@@ -2,7 +2,7 @@ local _, ns = ...
 local App = {}
 ns.App = App
 local ready, initialized, pending = false, false, false
-local orderDirty, scanChanged = false, false
+local orderDirty, scanChanged, retryCollection = false, false, false
 
 local function sortButtons()
     if not orderDirty then return end
@@ -53,12 +53,17 @@ function App.Apply()
         pending = true
         return
     end
-    pending = false
+    pending, retryCollection = false, false
     for _, entry in ipairs(ns.Buttons.All()) do
-        if ns.Settings.IsException(entry.key) then
-            ns.Collection.Release(entry)
-        else
-            ns.Collection.Collect(entry, ns.Window.CreateSlot)
+        local shouldCollect = not ns.Settings.IsException(entry.key)
+        if shouldCollect ~= (entry.collected == true) then
+            if shouldCollect then
+                ns.Collection.Collect(entry, ns.Window.CreateSlot)
+            else
+                ns.Collection.Release(entry)
+            end
+            -- A button can become protected after discovery. Retry when it can move.
+            retryCollection = retryCollection or shouldCollect ~= (entry.collected == true)
         end
     end
     ns.Window.Refresh()
@@ -77,10 +82,9 @@ function App.Scan()
     scanChanged = false
     ns.Discovery.Scan(noteDiscovered)
     sortButtons()
-    -- Opening the window refreshes it. A closed window only needs Collect when
-    -- discovery changed the catalog or combat deferred a parent change. Text
-    -- still follows language changes while the window is hidden.
-    if scanChanged or pending or ns.Window.IsShown() then
+    -- Existing buttons still refresh visibility and icons on each scan. Only
+    -- recheck placement when discovery or a deferred move can change it.
+    if scanChanged or pending or retryCollection then
         App.Apply()
     else
         ns.Window.Refresh()

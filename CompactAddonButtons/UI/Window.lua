@@ -18,7 +18,10 @@ local settingsMode = false
 local query = ""
 local movingKey
 local textLocale, textRevision, menuPreference, menuColumns, menuSize
-local lastLayout, popupManual, popupAnchor, popupOffsetX, popupOffsetY, popupX, popupY, popupScale
+local previousGrid, previousRows = {}, {}
+local gridColumns, gridSize
+local rowsFiltering, rowsMovingKey, rowsLocale, rowsRevision, rowsCategoryRevision
+local popupManual, popupAnchor, popupOffsetX, popupOffsetY, popupX, popupY, popupScale
 local WIDTH, HEIGHT = 780, 650
 local LEFT_WIDTH, RIGHT_WIDTH = 308, 384
 local PADDING, ROW_HEIGHT, CATEGORY_ROW_HEIGHT, GROUP_GAP = 3, 38, 58, 9
@@ -116,42 +119,69 @@ local function rowAt(index)
 end
 
 -- Copy the image, never reparent a region owned by another addon.
-local function iconRegion(button)
-    local candidates = { button.icon, button.Icon, button.GetNormalTexture and button:GetNormalTexture() }
-    for index = 1, 3 do
-        local candidate = candidates[index]
-        local kind = type(candidate)
-        if kind == "string" or kind == "number" then return candidate end
-        if (kind == "table" or kind == "userdata") and candidate.GetTexture and candidate:GetTexture() then
-            return candidate
-        end
-    end
-    for _, region in ipairs({ button:GetRegions() }) do
-        if region:IsObjectType("Texture") and region:GetTexture() then return region end
+local function readIcon(candidate)
+    local kind = type(candidate)
+    if kind == "string" or kind == "number" then return candidate end
+    if (kind == "table" or kind == "userdata") and candidate.GetTexture then
+        local texture = candidate:GetTexture()
+        if texture then return texture, candidate end
     end
 end
 
-local function refreshRowIcon(row)
-    local source = iconRegion(row.entry.button)
-    local texture, coords
-    if type(source) == "table" or type(source) == "userdata" then
-        texture = source:GetTexture()
-        coords = table.concat({ source:GetTexCoord() }, ",")
-    else
-        texture = source or "Interface\\Icons\\INV_Misc_QuestionMark"
-        coords = "0,1,0,1"
+local function regionIcon(...)
+    for index = 1, select("#", ...) do
+        local region = select(index, ...)
+        if region:IsObjectType("Texture") then
+            local texture = region:GetTexture()
+            if texture then return texture, region end
+        end
     end
+end
+
+local function buttonIcon(button)
+    local texture, source = readIcon(button.icon)
+    if texture then return texture, source end
+    texture, source = readIcon(button.Icon)
+    if texture then return texture, source end
+    if button.GetNormalTexture then
+        texture, source = readIcon(button:GetNormalTexture())
+        if texture then return texture, source end
+    end
+    return regionIcon(button:GetRegions())
+end
+
+local function updateIconCoords(row, ...)
+    local coords = row.iconCoords
+    local count = select("#", ...)
+    if not coords then
+        coords = {}
+        row.iconCoords = coords
+    end
+    local changed = #coords ~= count
+    for index = 1, count do
+        local value = select(index, ...)
+        if coords[index] ~= value then
+            coords[index] = value
+            changed = true
+        end
+    end
+    for index = count + 1, #coords do
+        coords[index] = nil
+    end
+    if changed then row.icon:SetTexCoord(...) end
+end
+
+local function refreshRowIcon(row)
+    local texture, source = buttonIcon(row.entry.button)
+    texture = texture or "Interface\\Icons\\INV_Misc_QuestionMark"
     if texture ~= row.iconTexture then
         row.icon:SetTexture(texture)
         row.iconTexture = texture
     end
-    if coords ~= row.iconCoords then
-        if type(source) == "table" or type(source) == "userdata" then
-            row.icon:SetTexCoord(source:GetTexCoord())
-        else
-            row.icon:SetTexCoord(0, 1, 0, 1)
-        end
-        row.iconCoords = coords
+    if source then
+        updateIconCoords(row, source:GetTexCoord())
+    else
+        updateIconCoords(row, 0, 1, 0, 1)
     end
 end
 
@@ -330,33 +360,36 @@ local function updateChrome(canReturn, canCollect)
     writeText(footer, ns.App.IsPending() and T("COMBAT") or (settingsMode and T(hint) or T("HINT")))
 end
 
-local function layoutKey(visible, grid, columns, size, categoryRevision)
-    local parts = {
-        settingsMode and "settings" or "grid",
-        tostring(columns),
-        tostring(size),
-        tostring(categoryRevision),
-        tostring(textRevision),
-        textLocale,
-        query,
-        movingKey or "",
-    }
-    for index = 1, #visible do
-        local entry = visible[index]
-        parts[#parts + 1] = entry.key
-        parts[#parts + 1] = entry.label
-        if settingsMode then
-            parts[#parts + 1] = ns.Settings.GetButtonCategory(entry.key)
-            parts[#parts + 1] = buttonStatus(entry)
-            parts[#parts + 1] = ns.Settings.IsException(entry.key) and "1" or "0"
+-- Compare actual fields instead of building a signature string on every scan.
+local function entriesChanged(previous, entries, settings)
+    local previousCount = previous.count or 0
+    local changed = previousCount ~= #entries
+    for index, entry in ipairs(entries) do
+        local category = ns.Settings.GetButtonCategory(entry.key)
+        local state = previous[index]
+        if not state then
+            state = {}
+            previous[index] = state
+        end
+        if state.entry ~= entry or state.category ~= category then
+            state.entry, state.category = entry, category
+            changed = true
+        end
+        if settings then
+            local status = buttonStatus(entry)
+            local exception = ns.Settings.IsException(entry.key)
+            if state.label ~= entry.label or state.status ~= status or state.exception ~= exception then
+                state.label, state.status, state.exception = entry.label, status, exception
+                changed = true
+            end
         end
     end
-    parts[#parts + 1] = "grid"
-    for _, entry in ipairs(grid) do
-        parts[#parts + 1] = entry.key
-        parts[#parts + 1] = ns.Settings.GetButtonCategory(entry.key)
+    for index = #entries + 1, previousCount do
+        local state = previous[index]
+        state.entry, state.category, state.label, state.status, state.exception = nil, nil, nil, nil, nil
     end
-    return table.concat(parts, "\n")
+    previous.count = #entries
+    return changed
 end
 
 local function placePopup(force)
@@ -474,45 +507,9 @@ local function layoutSettingsRows(visible, categoryRevision)
     return groupCount > 0
 end
 
-function Window.IsShown() return panel ~= nil and panel:IsShown() end
-function Window.GetPopupFrame() return settingsMode and preview or panel end
-
-function Window.Refresh(force)
-    if not panel or InCombatLockdown() then return end
-    Window.RefreshTexts()
-    -- Keep labels current, but defer hidden layout work until the next opening.
-    if not force and not panel:IsShown() then return end
-    local visible, grid = {}, {}
-    local canReturn, canCollect = false, false
-    for _, entry in ipairs(ns.Buttons.All()) do
-        if entry.collected and entry.button:IsShown() then grid[#grid + 1] = entry end
-        if settingsMode then
-            local isException = ns.Settings.IsException(entry.key)
-            canReturn = canReturn or not isException
-            canCollect = canCollect or isException
-            if ns.Buttons.Matches(entry, query) then visible[#visible + 1] = entry end
-        elseif entry.collected and entry.button:IsShown() then
-            visible[#visible + 1] = entry
-        end
-    end
-    local size = ns.Settings.GetIconSize()
-    local columns = ns.Settings.GetColumns()
-    local categoryRevision = ns.Settings.GetCategoryRevision()
-    local key = layoutKey(visible, grid, columns, size, categoryRevision)
-    if not force and key == lastLayout then
-        if settingsMode then
-            for _, row in ipairs(rows) do
-                if row:IsShown() then refreshRowIcon(row) end
-            end
-        end
-        updateChrome(canReturn, canCollect)
-        placePopup(false)
-        return
-    end
-    lastLayout = key
+local function layoutPopupGrid(grid, columns, size)
     local groups, gridWidth, gridHeight = gridGroups(grid, columns, size)
     layout(#grid, gridWidth, gridHeight)
-    local hasHeadings = layoutSettingsRows(visible, categoryRevision)
     local activeSlots = {}
     for groupIndex, group in ipairs(groups) do
         if groupIndex > 1 then placeSeparator(groupIndex - 1, gridWidth, group.top - floor(GROUP_GAP / 2)) end
@@ -535,11 +532,64 @@ function Window.Refresh(force)
     for _, slot in ipairs(slots) do
         slot:SetShown(activeSlots[slot] == true)
     end
-    empty:SetShown((settingsMode and #visible == 0 and not hasHeadings) or (not settingsMode and #grid == 0))
+end
+
+function Window.IsShown() return panel ~= nil and panel:IsShown() end
+function Window.GetPopupFrame() return settingsMode and preview or panel end
+
+function Window.Refresh(force)
+    if not panel or InCombatLockdown() then return end
+    Window.RefreshTexts()
+    -- Keep labels current, but defer hidden layout work until the next opening.
+    if not force and not panel:IsShown() then return end
+    local visible, grid = {}, {}
+    local canReturn, canCollect = false, false
+    for _, entry in ipairs(ns.Buttons.All()) do
+        if entry.collected and entry.button:IsShown() then grid[#grid + 1] = entry end
+        if settingsMode then
+            local isException = ns.Settings.IsException(entry.key)
+            canReturn = canReturn or not isException
+            canCollect = canCollect or isException
+            if ns.Buttons.Matches(entry, query) then visible[#visible + 1] = entry end
+        end
+    end
+    local size = ns.Settings.GetIconSize()
+    local columns = ns.Settings.GetColumns()
+    local categoryRevision = ns.Settings.GetCategoryRevision()
+    local gridChanged = entriesChanged(previousGrid, grid, false) or force or gridColumns ~= columns or gridSize ~= size
+    local settingsChanged = force
+    if settingsMode then
+        local filtering = query ~= ""
+        settingsChanged = entriesChanged(previousRows, visible, true)
+            or force
+            or rowsFiltering ~= filtering
+            or rowsMovingKey ~= movingKey
+            or rowsLocale ~= textLocale
+            or rowsRevision ~= textRevision
+            or rowsCategoryRevision ~= categoryRevision
+        rowsFiltering, rowsMovingKey = filtering, movingKey
+        rowsLocale, rowsRevision, rowsCategoryRevision = textLocale, textRevision, categoryRevision
+    end
+    if gridChanged then
+        gridColumns, gridSize = columns, size
+        layoutPopupGrid(grid, columns, size)
+    end
+    if settingsChanged then
+        local hasHeadings = layoutSettingsRows(visible, categoryRevision)
+        if settingsMode then
+            empty:SetShown(#visible == 0 and not hasHeadings)
+            local range = max(0, content:GetHeight() - scroll:GetHeight())
+            local top = scroll:GetVerticalScroll()
+            if top > range then scroll:SetVerticalScroll(range) end
+        end
+    elseif settingsMode then
+        for _, row in ipairs(rows) do
+            if row:IsShown() then refreshRowIcon(row) end
+        end
+    end
+    if gridChanged and not settingsMode then empty:SetShown(#grid == 0) end
     updateChrome(canReturn, canCollect)
-    placePopup(true)
-    local range = settingsMode and max(0, content:GetHeight() - scroll:GetHeight()) or 0
-    scroll:SetVerticalScroll(math.min(scroll:GetVerticalScroll(), range))
+    placePopup(gridChanged)
 end
 
 local function setMode(value)
