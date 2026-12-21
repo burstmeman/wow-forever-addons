@@ -201,7 +201,11 @@ function TestUI.MouseTarget(frame)
     return target
 end
 
-function methods:SetupMenu(builder) self.menuBuilder = builder end
+function methods:SetupMenu(builder)
+    self.menuBuilder = builder
+    -- The client generates and reads the initial selection during SetupMenu.
+    self:GenerateMenu()
+end
 function methods:GenerateMenu()
     stats.menus = stats.menus + 1
     local owner = self

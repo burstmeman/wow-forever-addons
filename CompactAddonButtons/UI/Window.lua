@@ -57,9 +57,15 @@ local function revealRow(key)
     end
 end
 
-local function rowAt(index)
-    if rows[index] then return rows[index] end
-    local row = CreateFrame("CheckButton", nil, content, "UICheckButtonTemplate")
+local function rowAt(index, entry)
+    local row = rows[index]
+    if row then
+        row.entry = entry
+        return row
+    end
+    row = CreateFrame("CheckButton", nil, content, "UICheckButtonTemplate")
+    -- SetupMenu can evaluate the selected category before the row is shown.
+    row.entry = entry
     ns.Widgets.Layer(row, content)
     row:SetSize(26, 26)
     row.icon = row:CreateTexture(nil, "ARTWORK")
@@ -459,8 +465,7 @@ local function layoutSettingsRows(visible, categoryRevision)
             end
             for _, entry in ipairs(group.entries) do
                 count = count + 1
-                local row = rowAt(count)
-                row.entry = entry
+                local row = rowAt(count, entry)
                 refreshRowIcon(row)
                 row:ClearAllPoints()
                 row.listTop, row.listHeight = top, rowHeight
