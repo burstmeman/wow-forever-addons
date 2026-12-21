@@ -8,14 +8,15 @@ local rows, slots = {}, {}
 local panel, content, gridContent, scroll, empty, footer, search
 local preview, previewEmpty
 local header, close, title, languageLabel, languageDropdown
-local columnsLabel, columnsDropdown
+local columnsLabel, columnsDropdown, sizeLabel, sizeDropdown
 local manualCheck, manualLabel
 local sections, offsets = {}, {}
 local settingsMode = false
 local query = ""
-local textLocale, textRevision, menuPreference, menuColumns
+local movingKey
+local textLocale, textRevision, menuPreference, menuColumns, menuSize
 local lastLayout, popupManual, popupAnchor, popupOffsetX, popupOffsetY, popupX, popupY, popupScale
-local WIDTH, HEIGHT, CELL = 780, 540, 32
+local WIDTH, HEIGHT = 780, 540
 local LEFT_WIDTH, RIGHT_WIDTH = 308, 384
 local PADDING = 3
 
@@ -33,9 +34,9 @@ local function rowAt(index)
     row.icon:SetSize(22, 22)
     row.icon:SetPoint("TOPLEFT", 30, -2)
     row.label = text(row, "GameFontHighlight", "", 60, -5)
-    row.label:SetWidth(RIGHT_WIDTH - 104)
+    row.label:SetWidth(RIGHT_WIDTH - 190)
     row.label:SetJustifyH("LEFT")
-    row:SetHitRectInsets(0, -(RIGHT_WIDTH - 70), 0, 0)
+    row:SetHitRectInsets(0, -(RIGHT_WIDTH - 154), 0, 0)
     row:SetScript("OnClick", function(self) ns.App.SetException(self.entry.key, self:GetChecked()) end)
     row:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
@@ -45,6 +46,23 @@ local function rowAt(index)
         GameTooltip:Show()
     end)
     row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    row.move = ns.Widgets.Button(row, "", 112)
+    row.move:SetPoint("TOPLEFT", RIGHT_WIDTH - 150, -2)
+    row.move:SetScript("OnClick", function()
+        local key = row.entry.key
+        local source = movingKey
+        if not source then
+            movingKey = key
+            Window.Refresh()
+        else
+            movingKey = nil
+            if source == key then
+                Window.Refresh()
+            else
+                ns.App.MoveButton(source, key)
+            end
+        end
+    end)
     rows[index] = row
     return row
 end
@@ -93,17 +111,19 @@ function Window.CreateSlot()
     local slot = CreateFrame("Frame", nil, gridContent)
     slot:SetFrameStrata(gridContent:GetFrameStrata())
     slot:SetFrameLevel(gridContent:GetFrameLevel() + 1)
-    slot:SetSize(CELL, CELL)
+    local size = ns.Settings.GetIconSize()
+    slot:SetSize(size, size)
     slots[#slots + 1] = slot
     return slot
 end
 
-function Window.GridMetrics(count, columnLimit)
+function Window.GridMetrics(count, columnLimit, size)
+    size = size or ns.Settings.DEFAULT_ICON_SIZE
     local columns = math.min(columnLimit, max(1, count))
     if columns < 1 then columns = 1 end
     local rows = max(1, math.ceil(count / columns))
-    local width = count == 0 and 210 or columns * CELL + PADDING * 2
-    return columns, rows, width, rows * CELL + PADDING * 2
+    local width = count == 0 and 210 or columns * size + PADDING * 2
+    return columns, rows, width, rows * size + PADDING * 2
 end
 
 -- The named side is where the window sits relative to the launcher.
@@ -146,7 +166,7 @@ function Window.PositionPopup()
     return true
 end
 
-local function layout(gridCount)
+local function layout(gridCount, size)
     panel:SetBackdropColor(0.055, 0.05, 0.045, settingsMode and 0.80 or 0.88)
     header:SetShown(settingsMode)
     close:SetShown(settingsMode)
@@ -156,6 +176,8 @@ local function layout(gridCount)
     languageDropdown:SetShown(settingsMode)
     columnsLabel:SetShown(settingsMode)
     columnsDropdown:SetShown(settingsMode)
+    sizeLabel:SetShown(settingsMode)
+    sizeDropdown:SetShown(settingsMode)
     manualCheck:SetShown(settingsMode)
     manualLabel:SetShown(settingsMode)
     for _, block in ipairs(sections) do
@@ -177,9 +199,9 @@ local function layout(gridCount)
     end
     gridContent:Show()
     preview:SetShown(settingsMode)
-    local columns, rows, width, height = Window.GridMetrics(gridCount, ns.Settings.GetColumns())
+    local columns, rows, width, height = Window.GridMetrics(gridCount, ns.Settings.GetColumns(), size)
     target:SetSize(width, height)
-    gridContent:SetSize(columns * CELL, rows * CELL)
+    gridContent:SetSize(columns * size, rows * size)
     previewEmpty:SetShown(settingsMode and gridCount == 0)
     previewEmpty:SetWidth(width - PADDING * 2)
     scroll:ClearAllPoints()
@@ -205,11 +227,20 @@ local function writeText(widget, value)
 end
 
 local function updateChrome()
-    writeText(footer, ns.App.IsPending() and T("COMBAT") or (settingsMode and T("EXCEPTIONS") or T("HINT")))
+    local hint = movingKey and "MOVE_HINT" or "EXCEPTIONS"
+    writeText(footer, ns.App.IsPending() and T("COMBAT") or (settingsMode and T(hint) or T("HINT")))
 end
 
-local function layoutKey(visible, grid, columns)
-    local parts = { settingsMode and "settings" or "grid", tostring(columns), query }
+local function layoutKey(visible, grid, columns, size)
+    local parts = {
+        settingsMode and "settings" or "grid",
+        tostring(columns),
+        tostring(size),
+        tostring(textRevision),
+        textLocale,
+        query,
+        movingKey or "",
+    }
     for index = 1, #visible do
         local entry = visible[index]
         parts[#parts + 1] = entry.key
@@ -268,8 +299,9 @@ function Window.Refresh(force)
             visible[#visible + 1] = entry
         end
     end
-    local columns = Window.GridMetrics(#grid, ns.Settings.GetColumns())
-    local key = layoutKey(visible, grid, columns)
+    local size = ns.Settings.GetIconSize()
+    local columns = Window.GridMetrics(#grid, ns.Settings.GetColumns(), size)
+    local key = layoutKey(visible, grid, columns, size)
     if not force and key == lastLayout then
         if settingsMode then
             for _, row in ipairs(rows) do
@@ -281,7 +313,7 @@ function Window.Refresh(force)
         return
     end
     lastLayout = key
-    layout(#grid)
+    layout(#grid, size)
     local count, activeSlots = 0, {}
     for _, entry in ipairs(visible) do
         if settingsMode then
@@ -294,13 +326,17 @@ function Window.Refresh(force)
             row.label:SetText(entry.label)
             row.label:SetTextColor(1, entry.button:IsShown() and 0.95 or 0.6, entry.button:IsShown() and 0.85 or 0.6)
             row:SetChecked(ns.Settings.IsException(entry.key))
+            row.move:SetText(T(not movingKey and "MOVE" or (movingKey == entry.key and "MOVE_CANCEL" or "MOVE_HERE")))
+            row.move:SetEnabled(movingKey ~= nil or #ns.Buttons.All() > 1)
             row:Show()
         end
     end
     for index, entry in ipairs(grid) do
         local slot = entry.slot
         slot:ClearAllPoints()
-        slot:SetPoint("TOPLEFT", ((index - 1) % columns) * CELL, -floor((index - 1) / columns) * CELL)
+        slot:SetPoint("TOPLEFT", ((index - 1) % columns) * size, -floor((index - 1) / columns) * size)
+        slot:SetSize(size, size)
+        ns.Collection.Size(entry, size / ns.Settings.DEFAULT_ICON_SIZE)
         activeSlots[slot] = true
     end
     if not settingsMode then count = #grid end
@@ -321,6 +357,7 @@ function Window.Refresh(force)
 end
 
 local function setMode(value)
+    movingKey = nil
     settingsMode = value
     if settingsMode then
         local point, relative, x, y = ns.Settings.GetPosition()
@@ -429,8 +466,8 @@ function Window.Create()
     close:SetPoint("TOPRIGHT", -2, -2)
     close:SetScript("OnClick", function() panel:Hide() end)
 
-    local general = section("SECTION_GENERAL", 24, 58, LEFT_WIDTH, 144)
-    local position = section("SECTION_POSITION", 24, 226, LEFT_WIDTH, 228)
+    local general = section("SECTION_GENERAL", 24, 58, LEFT_WIDTH, 198)
+    local position = section("SECTION_POSITION", 24, 275, LEFT_WIDTH, 228)
     local buttons = section("SECTION_BUTTONS", 372, 58, RIGHT_WIDTH, HEIGHT - 106)
     local divider = buttons:CreateTexture(nil, "BACKGROUND")
     divider:SetTexture("Interface\\Buttons\\WHITE8X8")
@@ -470,6 +507,19 @@ function Window.Create()
         end
     end)
 
+    sizeLabel = text(general, "GameFontHighlight", T("ICON_SIZE"), 0, -146)
+    sizeDropdown = CreateFrame("DropdownButton", "CompactAddonButtonsIconSize", general, "WowStyle1DropdownTemplate")
+    ns.Widgets.Layer(sizeDropdown, general)
+    sizeDropdown:SetPoint("TOPLEFT", 0, -164)
+    sizeDropdown:SetWidth(LEFT_WIDTH)
+    sizeDropdown:SetupMenu(function(_, root)
+        local function selected(value) return ns.Settings.GetIconSize() == value end
+        local function choose(value) ns.App.SetIconSize(value) end
+        for value = ns.Settings.MIN_ICON_SIZE, ns.Settings.MAX_ICON_SIZE, ns.Settings.ICON_SIZE_STEP do
+            root:CreateRadio(tostring(value), selected, choose, value)
+        end
+    end)
+
     manualCheck = CreateFrame("CheckButton", "CompactAddonButtonsPopupManual", position, "UICheckButtonTemplate")
     ns.Widgets.Layer(manualCheck, position)
     manualCheck:SetSize(26, 26)
@@ -500,6 +550,7 @@ function Window.Create()
     end)
     search.hint = text(search, "GameFontDisableSmall", T("SEARCH"), 0, -5)
     panel:SetScript("OnHide", function()
+        movingKey = nil
         preview:Hide()
         search:ClearFocus()
         GameTooltip:Hide()
@@ -518,7 +569,7 @@ function Window.Create()
     scroll:SetPoint("BOTTOMRIGHT", -30, 52)
     content = CreateFrame("Frame", nil, scroll)
     ns.Widgets.Layer(content, scroll)
-    content:SetSize(ns.Settings.GetColumns() * CELL, 1)
+    content:SetSize(RIGHT_WIDTH - 38, 1)
     scroll:SetScrollChild(content)
     empty = text(panel, "GameFontDisable", T("EMPTY"), 24, -130)
     empty:SetWidth(330)
@@ -533,6 +584,7 @@ function Window.RefreshTexts()
     if not panel then return end
     local locale, revision = ns.Localization.GetLocale(), ns.Localization.GetRevision()
     local preference, columns = ns.Settings.GetLanguage(), ns.Settings.GetColumns()
+    local size = ns.Settings.GetIconSize()
     local manual = ns.Settings.GetPopupManual()
     local changed = locale ~= textLocale or revision ~= textRevision
     if changed then
@@ -542,6 +594,7 @@ function Window.RefreshTexts()
         search.hint:SetText(T("SEARCH"))
         languageLabel:SetText(T("LANGUAGE"))
         columnsLabel:SetText(T("BUTTONS_PER_ROW"))
+        sizeLabel:SetText(T("ICON_SIZE"))
         manualLabel:SetText(T("POPUP_MANUAL"))
         for _, block in ipairs(sections) do
             block.title:SetText(T(block.titleKey))
@@ -549,6 +602,7 @@ function Window.RefreshTexts()
     end
     if changed or preference ~= menuPreference then languageDropdown:GenerateMenu() end
     if changed or columns ~= menuColumns then columnsDropdown:GenerateMenu() end
+    if changed or size ~= menuSize then sizeDropdown:GenerateMenu() end
     if manualCheck:GetChecked() ~= manual then manualCheck:SetChecked(manual) end
     for _, slider in ipairs(offsets) do
         local value = slider.axis == "X" and ns.Settings.GetPopupOffsetX() or ns.Settings.GetPopupOffsetY()
@@ -559,5 +613,5 @@ function Window.RefreshTexts()
         end
         writeText(slider.label, T("POPUP_OFFSET_" .. slider.axis) .. ": " .. tostring(value))
     end
-    textLocale, textRevision, menuPreference, menuColumns = locale, revision, preference, columns
+    textLocale, textRevision, menuPreference, menuColumns, menuSize = locale, revision, preference, columns, size
 end
