@@ -34,6 +34,21 @@ One local run, 3,600 poll callbacks, stands for two hours of timers with the win
 
 That small memory delta includes the tables used to measure. The times are from this mock on one machine. They do not say what the frame rate or the addon CPU will be in game. The regression checks count operations and retained memory. They do not compare timings.
 
+## Window refresh and collection
+
+An unchanged discovery scan refreshes displayed visibility and icons without reconciling collection. Collection runs after new discovery, settings changes, or a postponed move. A button that became protected after discovery can still be retried on a later scan.
+
+The settings rows and popup grid now track their layout inputs separately. Search changes only the settings list. Row icons read the preferred source texture first and compare numeric texture coordinates without rebuilding a string on each scan.
+
+A local Lua 5.1 harness run with the usual test fixtures plus 120 extra minimap buttons measured these operation counts:
+
+| Scenario | Operation | Before | After |
+| --- | --- | ---: | ---: |
+| 1,000 scans with unchanged settings open | Calls to collect an existing button | 163,000 | 0 |
+| 300 cycles of applying and clearing a search | Popup slot anchor writes | 97,200 | 0 |
+
+The same mock run took about 0.51 to 0.32 seconds for scans and 0.29 to 0.16 seconds for search. These are local timings, not in-game CPU measurements. Tests assert the skipped operations, live icon crop updates, and retry behavior rather than timing targets.
+
 ## What the tests cover
 
 `tests/run.py` runs all 16 locale and migration scenarios, then `performance_spec.lua`:

@@ -72,6 +72,11 @@ local events
 for _, frame in ipairs(frames) do
     if frame.events.PLAYER_LOGIN then events = frame end
 end
+local collectionCalls, originalCollect = 0, ns.Collection.Collect
+ns.Collection.Collect = function(...)
+    collectionCalls = collectionCalls + 1
+    return originalCollect(...)
+end
 local results = {}
 ns.Window.Close()
 results[#results + 1] = phase("idle-two-hours", 3600, function() events.scripts.OnUpdate(events, 2) end)
@@ -79,7 +84,40 @@ results[#results + 1] = phase("idle-high-fps", 36000, function() events.scripts.
 ns.App.Toggle(false)
 results[#results + 1] = phase("visible-scans", 1000, function() ns.App.Scan() end)
 ns.App.Toggle(true)
+collectionCalls = 0
 results[#results + 1] = phase("settings-preview-scans", 1000, function() ns.App.Scan() end)
+assert(collectionCalls == 0, "an unchanged visible scan must skip collection")
+ns.Collection.Collect = originalCollect
+
+local search
+for _, frame in ipairs(frames) do
+    if frame.kind == "EditBox" and frame.hint and frame.hint:GetText() == ns.Localization.Text("SEARCH") then
+        search = frame
+    end
+end
+assert(search)
+local slotAnchors, slotPoints = 0, {}
+for _, entry in ipairs(ns.Buttons.All()) do
+    local slot = entry.slot
+    if slot then
+        local originalPoint = slot.SetPoint
+        slotPoints[slot] = originalPoint
+        slot.SetPoint = function(self, ...)
+            slotAnchors = slotAnchors + 1
+            originalPoint(self, ...)
+        end
+    end
+end
+for _ = 1, 100 do
+    search:SetText("no-such-minimap-button")
+    search.scripts.OnTextChanged(search)
+    search:SetText("")
+    search.scripts.OnTextChanged(search)
+end
+assert(slotAnchors == 0, "search filtering must not reposition any popup slots")
+for slot, originalPoint in pairs(slotPoints) do
+    slot.SetPoint = originalPoint
+end
 ns.Window.Close()
 results[#results + 1] = phase("open-close", 1000, function()
     ns.App.Toggle(true)
@@ -133,6 +171,15 @@ assert(
     stable.pointWrites == 0 and stable.hooks == 0,
     "parenting a collected button to its current slot does not rewrite anchors"
 )
+
+-- A temporary protection change must still retry a deferred placement on an otherwise unchanged scan.
+entry.button.protected = true
+ns.App.SetException(entry.key, true)
+assert(entry.collected, "release must wait while a formerly collected button is protected")
+entry.button.protected = false
+ns.App.Scan()
+assert(not entry.collected and entry.button:GetParent() == entry.original.parent)
+ns.App.SetException(entry.key, false)
 
 -- Dragging has a temporary OnUpdate; combat must cancel it immediately.
 local launcher = ns.MinimapButton.GetFrame()

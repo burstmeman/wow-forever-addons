@@ -378,6 +378,10 @@ assert(TestUI.MouseTarget(iconRow) == iconRow, "list rows receive input above th
 alpha.icon:SetTexture("Interface\\Icons\\INV_Misc_Coin_02")
 ns.Window.Refresh()
 assert(iconRow.icon:GetTexture() == alpha.icon:GetTexture(), "icon changes update without a layout change")
+alpha.icon:SetTexCoord(0.15, 0.85, 0.2, 0.8)
+ns.Window.Refresh()
+assert(table.concat({ iconRow.icon:GetTexCoord() }, ",") == "0.15,0.85,0.2,0.8")
+
 local originalIcon = alpha.icon
 alpha.icon, alpha.Icon = nil, originalIcon
 ns.Window.Refresh()
