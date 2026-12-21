@@ -30,6 +30,20 @@ L.Use("auto", TEST_LOCALE)
 ns.App.Toggle(true)
 local dropdown = CompactAddonButtonsLanguage
 assert(dropdown:IsShown() and #dropdown.choices == 10)
+assert(dropdown.Text:GetFont():find("CABInterface.ttf", 1, true))
+local japanese
+for _, choice in ipairs(dropdown.choices) do
+    if choice.value == "jaJP" then japanese = choice end
+end
+assert(japanese and not japanese.initializer, "native menu rows keep the game font")
+local sample = ns.Widgets.Button(ns.Window.GetFrame(), "Zażółć gęślą jaźń", 108)
+local label = sample:GetFontString()
+assert(label:GetFont():find("CABInterface.ttf", 1, true) and label.maxLines == 1 and label.wordWrap == false)
+ns.Widgets.ButtonText(sample, "Przywróć wszystkie przyciski na minimapę")
+local _, fittedSize = label:GetFont()
+assert(fittedSize < 12 and label:GetWidth() < sample:GetWidth(), "a long caption must stay in the button")
+sample:Hide()
+
 local german
 for _, choice in ipairs(dropdown.choices) do
     if choice.value == "deDE" then german = choice end
@@ -137,3 +151,4 @@ assert(Settings.GetLanguage() == "deDE" and not ns.Window.GetFrame():IsShown())
 TestUI.SetCombat(false)
 ns.App.OnCombatEnd()
 assert(search.hint:GetText() == "Schaltfläche suchen...")
+

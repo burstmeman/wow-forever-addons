@@ -13,8 +13,8 @@ ns.Localization.Register("koKR", "한국어", {
     STATUS_MINIMAP = "미니맵에 표시 중",
     STATUS_ORIGINAL = "원래 위치에 표시 중",
     STATUS_HIDDEN = "애드온에서 숨김",
-    COLLECT_ALL = "미니맵에서 모두 숨기기",
-    RETURN_ALL = "모두 미니맵으로 되돌리기",
+    COLLECT_ALL = "모두 숨기기",
+    RETURN_ALL = "모두 미니맵으로",
     HIDDEN = "애드온에서 숨김",
     SEARCH = "버튼 검색...",
     LOCKED = "전투 중에는 창을 열 수 없습니다.",
@@ -23,7 +23,7 @@ ns.Localization.Register("koKR", "한국어", {
     MOVE = "이동",
     MOVE_HERE = "여기에 놓기",
     MOVE_CANCEL = "취소",
-    MOVE_HINT = "옮길 위치를 선택하세요. 목록을 스크롤하거나 검색할 수 있습니다.",
+    MOVE_HINT = "옮길 위치를 선택하세요. 검색하거나 스크롤할 수 있습니다.",
     BUTTONS_PER_ROW = "한 줄에 표시할 버튼 수",
     AUTO_LANGUAGE = "자동 (클라이언트 언어)",
     POPUP_MANUAL = "위치 수동 설정",
@@ -44,3 +44,4 @@ ns.Localization.Register("koKR", "한국어", {
     ANCHOR_TOP = "위",
     ANCHOR_BOTTOM = "아래",
 })
+

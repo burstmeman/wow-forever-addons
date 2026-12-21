@@ -68,6 +68,14 @@ English is the default, and the fallback. The first time you open the addon, lan
 
 Right-click the minimap button, then use Language to override automatic detection. The choice is saved per account and updates the open UI without a reload. All nine languages are available manually. If the client reports an unsupported locale, automatic mode uses English. A missing string also falls back to English, one key at a time.
 
+The settings controls use a bundled font for translated UI text across client locales. Addon-provided names and native tooltips use the game fonts. The font asset, `Media/CABInterface.ttf`, is a static subset of Noto Sans and Noto Sans CJK under the SIL Open Font License. The license and copyright notices are embedded in the font, and the license is also available in `Media/OFL.txt`.
+
+If a translation introduces new characters, rebuild the font using FontTools 4.61.1 and the pinned [Noto Sans CJK font](https://github.com/notofonts/noto-cjk/blob/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/Variable/TTF/NotoSansCJKsc-VF.ttf), [Noto Sans font](https://github.com/notofonts/noto-fonts/blob/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans/NotoSans-Regular.ttf), and the accompanying OFL text:
+
+```sh
+python CompactAddonButtons/tools/build_ui_font.py NotoSansCJKsc-VF.ttf NotoSans-Regular.ttf CompactAddonButtons/Media/OFL.txt
+```
+
 Each language is a UTF-8 Lua file under `Locales/`. To add one, register its strings in a new file and list that file in the manifest after `Locales/enUS.lua`. The rest of the addon stays as it is:
 
 ```lua
@@ -170,3 +178,4 @@ Run the same checks in the Forever client. The harness has not checked the real 
 6. Enter and leave combat with the drawer open. Watch for Lua errors, blocked actions, and taint.
 7. With more than 36 buttons, and with other column counts, the icon grid should grow and still not scroll. Also check the settings list scroll, an empty popup, Russian text, custom minimap shapes, a launcher near each screen edge, and the client's UI scale.
 8. Pick each language in the dropdown. Look for clipped labels and tooltips, reload, and confirm the choice is still selected. Switch back to automatic.
+

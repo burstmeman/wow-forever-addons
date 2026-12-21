@@ -13,7 +13,7 @@ ns.Localization.Register("deDE", "Deutsch", {
     STATUS_MINIMAP = "Auf der Minikarte",
     STATUS_ORIGINAL = "An der ursprünglichen Position",
     STATUS_HIDDEN = "Vom Addon ausgeblendet",
-    COLLECT_ALL = "Alle von der Minikarte ausblenden",
+    COLLECT_ALL = "Alle in die Übersicht",
     RETURN_ALL = "Alle auf die Minikarte",
     HIDDEN = "vom zugehörigen Addon ausgeblendet",
     SEARCH = "Schaltfläche suchen...",
@@ -23,7 +23,7 @@ ns.Localization.Register("deDE", "Deutsch", {
     MOVE = "Verschieben",
     MOVE_HERE = "Hier ablegen",
     MOVE_CANCEL = "Abbrechen",
-    MOVE_HINT = "Wähle ein Ziel. Du kannst suchen oder scrollen.",
+    MOVE_HINT = "Ziel wählen. Suche oder scrolle durch die Liste.",
     BUTTONS_PER_ROW = "Buttons pro Zeile",
     AUTO_LANGUAGE = "Automatisch (Client-Sprache)",
     POPUP_MANUAL = "Manuelle Position",
@@ -44,3 +44,4 @@ ns.Localization.Register("deDE", "Deutsch", {
     ANCHOR_TOP = "Oben",
     ANCHOR_BOTTOM = "Unten",
 })
+

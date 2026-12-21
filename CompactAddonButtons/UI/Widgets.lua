@@ -1,14 +1,32 @@
-local _, ns = ...
+local addonName, ns = ...
 local Widgets = {}
 ns.Widgets = Widgets
+local interfaceFont = "Interface\\AddOns\\" .. addonName .. "\\Media\\CABInterface.ttf"
+
+local function applyFont(region, size)
+    local _, currentSize, flags = region:GetFont()
+    region:SetFont(interfaceFont, size or currentSize or 12, flags or "")
+end
+
+function Widgets.Dropdown(parent, name)
+    local dropdown = CreateFrame("DropdownButton", name, parent, "WowStyle1DropdownTemplate")
+    Widgets.Layer(dropdown, parent)
+    applyFont(dropdown.Text, 12)
+    dropdown.Text:SetWordWrap(false)
+    dropdown.Text:SetMaxLines(1)
+    return dropdown
+end
+
+function Widgets.Radio(root, value, selected, choose, key) return root:CreateRadio(value, selected, choose, key) end
 
 function Widgets.Layer(frame, parent)
     frame:SetFrameStrata(parent:GetFrameStrata())
     frame:SetFrameLevel(parent:GetFrameLevel() + 1)
 end
 
-function Widgets.Text(parent, font, value, x, y)
+function Widgets.Text(parent, font, value, x, y, keepGameFont)
     local label = parent:CreateFontString(nil, "OVERLAY", font)
+    if not keepGameFont then applyFont(label) end
     label:SetPoint("TOPLEFT", x, y)
     label:SetText(value)
     label:SetJustifyH("LEFT")
@@ -47,10 +65,23 @@ function Widgets.Skin(frame)
     frame:SetBackdropColor(0.055, 0.05, 0.045, 0.97)
     frame:SetBackdropBorderColor(0.40, 0.33, 0.21, 0.95)
 end
+function Widgets.ButtonText(button, value)
+    local label = button:GetFontString()
+    local width = button:GetWidth() - 12
+    applyFont(label, 12)
+    label:SetWidth(width)
+    label:SetWordWrap(false)
+    label:SetMaxLines(1)
+    button:SetText(value)
+    local required = label:GetUnboundedStringWidth()
+    if required > width then applyFont(label, math.max(9, math.floor(12 * width / required))) end
+end
+
 function Widgets.Button(parent, label, width)
     local button = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
     Widgets.Layer(button, parent)
     button:SetSize(width, 22)
-    button:SetText(label)
+    Widgets.ButtonText(button, label)
     return button
 end
+

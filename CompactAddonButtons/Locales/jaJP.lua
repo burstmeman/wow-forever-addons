@@ -13,7 +13,7 @@ ns.Localization.Register("jaJP", "日本語", {
     STATUS_MINIMAP = "ミニマップに表示中",
     STATUS_ORIGINAL = "元の位置に表示中",
     STATUS_HIDDEN = "アドオン側で非表示",
-    COLLECT_ALL = "すべてミニマップから隠す",
+    COLLECT_ALL = "すべて隠す",
     RETURN_ALL = "すべてミニマップに戻す",
     HIDDEN = "アドオン側で非表示",
     SEARCH = "ボタンを検索...",
@@ -23,7 +23,7 @@ ns.Localization.Register("jaJP", "日本語", {
     MOVE = "移動",
     MOVE_HERE = "ここに置く",
     MOVE_CANCEL = "キャンセル",
-    MOVE_HINT = "移動先を選んでください。スクロールや検索もできます。",
+    MOVE_HINT = "移動先を選択。検索やスクロールもできます。",
     BUTTONS_PER_ROW = "1 行あたりのボタン数",
     AUTO_LANGUAGE = "自動（クライアントの言語）",
     POPUP_MANUAL = "位置を手動で設定",
@@ -44,3 +44,4 @@ ns.Localization.Register("jaJP", "日本語", {
     ANCHOR_TOP = "上",
     ANCHOR_BOTTOM = "下",
 })
+

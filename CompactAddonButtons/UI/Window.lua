@@ -71,7 +71,7 @@ local function rowAt(index, entry)
     row.icon = row:CreateTexture(nil, "ARTWORK")
     row.icon:SetSize(22, 22)
     row.icon:SetPoint("TOPLEFT", 30, -5)
-    row.label = text(row, "GameFontHighlight", "", 60, -5)
+    row.label = text(row, "GameFontHighlight", "", 60, -5, true)
     row.label:SetWidth(RIGHT_WIDTH - 190)
     row.label:SetHeight(16)
     row.status = text(row, "GameFontDisableSmall", "", 60, -22)
@@ -104,8 +104,7 @@ local function rowAt(index, entry)
             end
         end
     end)
-    row.category = CreateFrame("DropdownButton", nil, row, "WowStyle1DropdownTemplate")
-    ns.Widgets.Layer(row.category, row)
+    row.category = ns.Widgets.Dropdown(row, nil)
     row.category:SetPoint("TOPLEFT", RIGHT_WIDTH - 150, -30)
     row.category:SetWidth(112)
     row.category:SetupMenu(function(_, root)
@@ -115,9 +114,9 @@ local function rowAt(index, entry)
             ns.App.SetButtonCategory(key, value)
             revealRow(key)
         end
-        root:CreateRadio(T("UNCATEGORIZED"), selected, choose, "")
+        ns.Widgets.Radio(root, T("UNCATEGORIZED"), selected, choose, "")
         for _, name in ipairs(ns.Settings.GetCategories()) do
-            root:CreateRadio(name, selected, choose, name)
+            ns.Widgets.Radio(root, name, selected, choose, name)
         end
     end)
     rows[index] = row
@@ -478,7 +477,8 @@ local function layoutSettingsRows(visible, categoryRevision)
                     entry.button:IsShown() and 0.85 or 0.6
                 )
                 row:SetChecked(ns.Settings.IsException(entry.key))
-                row.move:SetText(
+                ns.Widgets.ButtonText(
+                    row.move,
                     T(not movingKey and "MOVE" or (movingKey == entry.key and "MOVE_CANCEL" or "MOVE_HERE"))
                 )
                 row.move:SetEnabled(movingKey ~= nil or #ns.Buttons.All() > 1)
@@ -691,8 +691,7 @@ local function createCategoryEditor(parent)
     addCategory:SetPoint("TOPRIGHT", 0, -34)
     addCategory:SetScript("OnClick", create)
 
-    categoryMenu = CreateFrame("DropdownButton", nil, parent, "WowStyle1DropdownTemplate")
-    ns.Widgets.Layer(categoryMenu, parent)
+    categoryMenu = ns.Widgets.Dropdown(parent, nil)
     categoryMenu:SetPoint("TOPLEFT", 0, -64)
     categoryMenu:SetWidth(201)
     categoryMenu:SetupMenu(function(_, root)
@@ -702,7 +701,7 @@ local function createCategoryEditor(parent)
             Window.RefreshTexts()
         end
         for _, name in ipairs(ns.Settings.GetCategories()) do
-            root:CreateRadio(name, selected, choose, name)
+            ns.Widgets.Radio(root, name, selected, choose, name)
         end
     end)
     removeCategory = ns.Widgets.Button(parent, T("CATEGORY_REMOVE"), 100)
@@ -754,7 +753,7 @@ function Window.Create()
         panel:StopMovingOrSizing()
         savePosition()
     end)
-    title = text(header, "GameFontNormalLarge", T("TITLE"), 16, -14)
+    title = text(header, "GameFontNormalLarge", T("TITLE"), 16, -14, true)
     close = CreateFrame("Button", nil, panel, "UIPanelCloseButton")
     ns.Widgets.Layer(close, header)
     close:SetPoint("TOPRIGHT", -2, -2)
@@ -771,47 +770,43 @@ function Window.Create()
     divider:SetSize(1, HEIGHT - 106)
 
     languageLabel = text(general, "GameFontHighlight", T("LANGUAGE"), 0, -36)
-    languageDropdown =
-        CreateFrame("DropdownButton", "CompactAddonButtonsLanguage", general, "WowStyle1DropdownTemplate")
-    ns.Widgets.Layer(languageDropdown, general)
+    languageDropdown = ns.Widgets.Dropdown(general, "CompactAddonButtonsLanguage")
     languageDropdown:SetPoint("TOPLEFT", 0, -54)
     languageDropdown:SetWidth(LEFT_WIDTH)
     languageDropdown:SetupMenu(function(_, root)
         local function selected(value) return ns.Settings.GetLanguage() == value end
         local function choose(value) ns.App.SetLanguage(value) end
-        root:CreateRadio(T("AUTO_LANGUAGE"), selected, choose, "auto")
+        ns.Widgets.Radio(root, T("AUTO_LANGUAGE"), selected, choose, "auto")
         for _, language in ipairs(ns.Localization.GetLanguages()) do
             root:CreateRadio(language.name, selected, choose, language.locale)
         end
         local preference = ns.Settings.GetLanguage()
         if preference ~= "auto" and not ns.Localization.IsSupported(preference) then
-            root:CreateRadio(preference, selected, choose, preference):SetEnabled(false)
+            ns.Widgets.Radio(root, preference, selected, choose, preference):SetEnabled(false)
         end
     end)
 
     columnsLabel = text(general, "GameFontHighlight", T("BUTTONS_PER_ROW"), 0, -92)
-    columnsDropdown = CreateFrame("DropdownButton", "CompactAddonButtonsColumns", general, "WowStyle1DropdownTemplate")
-    ns.Widgets.Layer(columnsDropdown, general)
+    columnsDropdown = ns.Widgets.Dropdown(general, "CompactAddonButtonsColumns")
     columnsDropdown:SetPoint("TOPLEFT", 0, -110)
     columnsDropdown:SetWidth(LEFT_WIDTH)
     columnsDropdown:SetupMenu(function(_, root)
         local function selected(value) return ns.Settings.GetColumns() == value end
         local function choose(value) ns.App.SetColumns(value) end
         for value = ns.Settings.MIN_COLUMNS, ns.Settings.MAX_COLUMNS do
-            root:CreateRadio(tostring(value), selected, choose, value)
+            ns.Widgets.Radio(root, tostring(value), selected, choose, value)
         end
     end)
 
     sizeLabel = text(general, "GameFontHighlight", T("ICON_SIZE"), 0, -146)
-    sizeDropdown = CreateFrame("DropdownButton", "CompactAddonButtonsIconSize", general, "WowStyle1DropdownTemplate")
-    ns.Widgets.Layer(sizeDropdown, general)
+    sizeDropdown = ns.Widgets.Dropdown(general, "CompactAddonButtonsIconSize")
     sizeDropdown:SetPoint("TOPLEFT", 0, -164)
     sizeDropdown:SetWidth(LEFT_WIDTH)
     sizeDropdown:SetupMenu(function(_, root)
         local function selected(value) return ns.Settings.GetIconSize() == value end
         local function choose(value) ns.App.SetIconSize(value) end
         for value = ns.Settings.MIN_ICON_SIZE, ns.Settings.MAX_ICON_SIZE, ns.Settings.ICON_SIZE_STEP do
-            root:CreateRadio(tostring(value), selected, choose, value)
+            ns.Widgets.Radio(root, tostring(value), selected, choose, value)
         end
     end)
 
@@ -901,11 +896,11 @@ function Window.RefreshTexts()
         previewEmpty:SetText(T("EMPTY"))
         search.hint:SetText(T("SEARCH"))
         categoryInput.hint:SetText(T("CATEGORY_NAME"))
-        addCategory:SetText(T("CATEGORY_ADD"))
-        removeCategory:SetText(T("CATEGORY_REMOVE"))
+        ns.Widgets.ButtonText(addCategory, T("CATEGORY_ADD"))
+        ns.Widgets.ButtonText(removeCategory, T("CATEGORY_REMOVE"))
         categoryError:SetText(T("CATEGORY_INVALID"))
-        returnAll:SetText(T("RETURN_ALL"))
-        collectAll:SetText(T("COLLECT_ALL"))
+        ns.Widgets.ButtonText(returnAll, T("RETURN_ALL"))
+        ns.Widgets.ButtonText(collectAll, T("COLLECT_ALL"))
         languageLabel:SetText(T("LANGUAGE"))
         columnsLabel:SetText(T("BUTTONS_PER_ROW"))
         sizeLabel:SetText(T("ICON_SIZE"))
@@ -943,3 +938,4 @@ function Window.RefreshTexts()
     end
     textLocale, textRevision, menuPreference, menuColumns, menuSize = locale, revision, preference, columns, size
 end
+

@@ -13,8 +13,8 @@ ns.Localization.Register("plPL", "Polski", {
     STATUS_MINIMAP = "Na minimapie",
     STATUS_ORIGINAL = "W pierwotnym miejscu",
     STATUS_HIDDEN = "Ukryty przez dodatek",
-    COLLECT_ALL = "Ukryj wszystkie na minimapie",
-    RETURN_ALL = "Przywróć wszystkie na minimapę",
+    COLLECT_ALL = "Ukryj na minimapie",
+    RETURN_ALL = "Przywróć na minimapę",
     HIDDEN = "ukryty przez dodatek",
     SEARCH = "Znajdź przycisk...",
     LOCKED = "Nie można otworzyć okna podczas walki.",
@@ -23,7 +23,7 @@ ns.Localization.Register("plPL", "Polski", {
     MOVE = "Przenieś",
     MOVE_HERE = "Umieść tutaj",
     MOVE_CANCEL = "Anuluj",
-    MOVE_HINT = "Wybierz miejsce docelowe. Możesz przewijać listę lub skorzystać z wyszukiwania.",
+    MOVE_HINT = "Wybierz miejsce. Możesz przewijać lub wyszukać przycisk.",
     BUTTONS_PER_ROW = "Przyciski w rzędzie",
     AUTO_LANGUAGE = "Automatycznie (język klienta)",
     POPUP_MANUAL = "Ręczne ustawianie położenia",
@@ -44,3 +44,4 @@ ns.Localization.Register("plPL", "Polski", {
     ANCHOR_TOP = "Nad",
     ANCHOR_BOTTOM = "Pod",
 })
+

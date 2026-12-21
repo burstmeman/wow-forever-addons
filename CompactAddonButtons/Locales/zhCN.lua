@@ -13,8 +13,8 @@ ns.Localization.Register("zhCN", "简体中文", {
     STATUS_MINIMAP = "在迷你地图上",
     STATUS_ORIGINAL = "在原来的位置",
     STATUS_HIDDEN = "已被所属插件隐藏",
-    COLLECT_ALL = "隐藏迷你地图上的所有插件按钮",
-    RETURN_ALL = "将所有按钮放回迷你地图",
+    COLLECT_ALL = "全部收进面板",
+    RETURN_ALL = "全部放回迷你地图",
     HIDDEN = "已被所属插件隐藏",
     SEARCH = "搜索按钮...",
     LOCKED = "战斗中无法打开窗口。",
@@ -23,7 +23,7 @@ ns.Localization.Register("zhCN", "简体中文", {
     MOVE = "移动",
     MOVE_HERE = "放在这里",
     MOVE_CANCEL = "取消",
-    MOVE_HINT = "选择目标位置，可滚动列表或搜索。",
+    MOVE_HINT = "选择目标位置，可滚动或搜索。",
     BUTTONS_PER_ROW = "每行按钮数",
     AUTO_LANGUAGE = "自动（客户端语言）",
     POPUP_MANUAL = "手动定位",
@@ -44,3 +44,4 @@ ns.Localization.Register("zhCN", "简体中文", {
     ANCHOR_TOP = "上方",
     ANCHOR_BOTTOM = "下方",
 })
+
