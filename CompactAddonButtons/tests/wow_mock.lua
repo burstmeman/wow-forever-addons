@@ -71,6 +71,8 @@ function methods:EnableMouse(enabled) self.mouseEnabled = enabled end
 function methods:IsMouseEnabled()
     return self.mouseEnabled == true or (self.mouseEnabled == nil and self.kind == "Button")
 end
+function methods:GetScale() return self.scale or 1 end
+function methods:SetScale(value) self.scale = value end
 function methods:GetEffectiveScale() return self.scale or 1 end
 function methods:GetCenter() return self.centerX or 200, self.centerY or 200 end
 function methods:GetNormalTexture() return self.texture end

@@ -1,6 +1,8 @@
 local _, ns = ...
 local Settings = {}
 ns.Settings = Settings
+Settings.DEFAULT_ICON_SIZE = 32
+Settings.MIN_ICON_SIZE, Settings.MAX_ICON_SIZE, Settings.ICON_SIZE_STEP = 24, 48, 4
 Settings.MIN_COLUMNS, Settings.MAX_COLUMNS = 1, 12
 Settings.MIN_POPUP_OFFSET, Settings.MAX_POPUP_OFFSET = -255, 256
 Settings.POPUP_ANCHORS = {
@@ -53,6 +55,13 @@ local function validColumns(value)
         and value <= Settings.MAX_COLUMNS
 end
 
+local function validIconSize(value)
+    return finite(value)
+        and value >= Settings.MIN_ICON_SIZE
+        and value <= Settings.MAX_ICON_SIZE
+        and value % Settings.ICON_SIZE_STEP == 0
+end
+
 local function validOffset(value)
     return finite(value)
         and value == math.floor(value)
@@ -72,6 +81,13 @@ function Settings.Initialize()
     if not validPosition(db.position) then db.position = { "CENTER", "CENTER", 0, 0 } end
     if type(db.language) ~= "string" then db.language = "auto" end
     if not validColumns(db.columns) then db.columns = 6 end
+    if not validIconSize(db.iconSize) then db.iconSize = Settings.DEFAULT_ICON_SIZE end
+    if type(db.buttonOrder) ~= "table" then db.buttonOrder = {} end
+    for key, rank in pairs(db.buttonOrder) do
+        if type(key) ~= "string" or not finite(rank) or rank < 1 or rank > 1000000000 or rank ~= math.floor(rank) then
+            db.buttonOrder[key] = nil
+        end
+    end
     -- Preserve old placement data while migrating the one-axis gap to independent offsets.
     if db.popupManual ~= true then db.popupManual = false end
     local oldDirection = legacyDirections[db.popupAnchor] or legacyDirections.LEFT
@@ -111,6 +127,53 @@ function Settings.GetColumns() return db.columns end
 function Settings.SetColumns(value)
     if not validColumns(value) then return false end
     db.columns = value
+    return true
+end
+function Settings.GetIconSize() return db.iconSize end
+function Settings.SetIconSize(value)
+    if not validIconSize(value) then return false end
+    db.iconSize = value
+    return true
+end
+function Settings.GetButtonRank(key) return db.buttonOrder[key] or math.huge end
+function Settings.RenameButtonRank(oldKey, newKey)
+    if db.buttonOrder[oldKey] then db.buttonOrder[newKey] = db.buttonOrder[oldKey] end
+    db.buttonOrder[oldKey] = nil
+end
+function Settings.MoveButton(entries, source, target)
+    local from, to
+    for index, entry in ipairs(entries) do
+        if entry.key == source then from = index end
+        if entry.key == target then to = index end
+    end
+    if not from or not to or from == to then return false end
+    local ranks, ordered = db.buttonOrder, {}
+    for key in pairs(ranks) do
+        ordered[#ordered + 1] = key
+    end
+    table.sort(ordered, function(a, b)
+        if ranks[a] == ranks[b] then return a < b end
+        return ranks[a] < ranks[b]
+    end)
+    -- Keep ranks for buttons whose addons have not loaded this session.
+    for index, key in ipairs(ordered) do
+        ranks[key] = index
+    end
+    local nextRank = #ordered
+    for _, entry in ipairs(entries) do
+        if not ranks[entry.key] then
+            nextRank = nextRank + 1
+            ranks[entry.key] = nextRank
+        end
+    end
+    -- Shift the intervening registered buttons without changing ranks for unloaded addons.
+    local step = from < to and 1 or -1
+    local previous = ranks[source]
+    for index = from + step, to, step do
+        local key = entries[index].key
+        ranks[key], previous = previous, ranks[key]
+    end
+    ranks[source] = previous
     return true
 end
 function Settings.GetPopupManual() return db.popupManual == true end
