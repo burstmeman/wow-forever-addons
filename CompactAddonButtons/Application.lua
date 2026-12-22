@@ -103,6 +103,7 @@ end
 function App.Toggle(settings)
     if not ready then return end
     if InCombatLockdown() then
+        if not settings and ns.Window.ToggleCombatPopup() then return end
         print("|cffffd100CompactAddonButtons:|r " .. ns.Localization.Text("LOCKED"))
         return
     end
@@ -191,8 +192,8 @@ end
 
 function App.OnCombatStart()
     if not ready then return end
-    ns.Window.Close()
     ns.MinimapButton.StopDragging()
+    ns.Window.PrepareForCombat()
 end
 
 function App.OnCombatEnd()
