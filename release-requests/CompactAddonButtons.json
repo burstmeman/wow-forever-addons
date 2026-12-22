@@ -1,9 +1,9 @@
 {
   "addon": "CompactAddonButtons",
-  "previous_version": "1.3.1",
-  "version": "1.4.0",
-  "bump": "minor",
-  "tag": "CompactAddonButtons/v1.4.0",
-  "base_sha": "843c1f0895027e043835bc8b1a29bac0f9c27400",
-  "notes": "- Added two-click icon reordering and adjustable icon sizes. - Added custom categories, button status labels, and bulk actions to move buttons between the minimap and popup. Categories have headings in settings and thin dividers in the popup. - Redrew the minimap icon, centered the cross-shaped gap, and restored the classic Blizzard border. - Reduced unnecessary work during background scans and searches. - Added Simplified Chinese, Korean, Japanese, and Polish. Fixed missing glyphs, overflowing labels, and dropdown errors."
+  "previous_version": "1.4.0",
+  "version": "1.4.1",
+  "bump": "patch",
+  "tag": "CompactAddonButtons/v1.4.1",
+  "base_sha": "d5a772225390b741128cda6b71a32e70b365fd53",
+  "notes": "Redraw minimap launcher icon;  Allow opening the popup in combat"
 }
