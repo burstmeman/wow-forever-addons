@@ -127,7 +127,7 @@ LibDBIcon names are the stable ids for exceptions. If an exception was recorded 
 
 Game controls stay on the minimap. That includes tracking, mail, zoom, queue status, the clock, and the world map. Protected buttons stay out too. A button with no name, or one sitting in an odd place, may need its own addon to register it. A random UI frame is hard to tell apart from a game control. Turn off other minimap-button collectors, or they will fight this one over parents and anchors.
 
-The drawer closes when combat starts. Opening it, and moving button parents or anchors, waits until combat ends. The launcher stays on the minimap. If you try to open the drawer in combat, the addon prints a short message.
+Left-click the launcher or use `/cab` to toggle the existing drawer during combat. Settings close when combat starts. Discovery and layout updates resume after combat. If a button makes the drawer protected, its visibility cannot be toggled during combat.
 
 ## Optional registration API
 

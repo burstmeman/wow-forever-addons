@@ -545,8 +545,8 @@ function Window.GetPopupFrame() return settingsMode and preview or panel end
 function Window.Refresh(force)
     if not panel or InCombatLockdown() then return end
     Window.RefreshTexts()
-    -- Keep labels current, but defer hidden layout work until the next opening.
-    if not force and not panel:IsShown() then return end
+    -- Keep the hidden popup ready for combat, but defer hidden settings layout.
+    if settingsMode and not force and not panel:IsShown() then return end
     local visible, grid = {}, {}
     local canReturn, canCollect = false, false
     for _, entry in ipairs(ns.Buttons.All()) do
@@ -618,8 +618,25 @@ function Window.Toggle(settings)
     panel:Show()
 end
 
+function Window.ToggleCombatPopup()
+    if settingsMode or not gridColumns or panel:IsProtected() then return false end
+    panel:SetShown(not panel:IsShown())
+    return true
+end
+
+function Window.PrepareForCombat()
+    -- PLAYER_REGEN_DISABLED fires before lockdown. Restore the popup layout
+    -- while the grid can still be moved out of the settings preview.
+    if InCombatLockdown() then return end
+    if settingsMode then
+        panel:Hide()
+        setMode(false)
+    elseif panel:IsProtected() then
+        panel:Hide()
+    end
+end
+
 function Window.Close()
-    -- Hide the drawer before allowing any protected state changes from other addons.
     if panel then panel:Hide() end
 end
 
