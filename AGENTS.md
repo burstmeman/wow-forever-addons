@@ -89,6 +89,15 @@ model is described at
   `PLAYER_REGEN_ENABLED`. Use that path. Do not touch a protected frame while
   combat lockdown is active.
 
+- On clients with secret values or object access constraints, check the
+  documented access and anchoring predicates before reading or moving a
+  foreign widget. Check secret API results before comparing, using them as
+  table keys, or persisting them. Feature-detect optional APIs; do not assume
+  only Retail exposes these restrictions.
+- If a foreign-widget hook defers layout work because of a temporary
+  restriction, retry it when access returns, even if discovery and settings
+  have not changed.
+
 ## Code conventions
 
 - Use Lua 5.1. WoW's Lua 5.1 drops libraries such as `io` and most of `os`,
