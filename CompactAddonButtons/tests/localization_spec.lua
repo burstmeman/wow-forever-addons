@@ -36,12 +36,26 @@ for _, choice in ipairs(dropdown.choices) do
     if choice.value == "jaJP" then japanese = choice end
 end
 assert(japanese and not japanese.initializer, "native menu rows keep the game font")
-local sample = ns.Widgets.Button(ns.Window.GetFrame(), "Zażółć gęślą jaźń", 108)
+local sample = ns.Widgets.Button(UIParent, "Zażółć gęślą jaźń", 108)
 local label = sample:GetFontString()
 assert(label:GetFont():find("CABInterface.ttf", 1, true) and label.maxLines == 1 and label.wordWrap == false)
 ns.Widgets.ButtonText(sample, "Przywróć wszystkie przyciski na minimapę")
 local _, fittedSize = label:GetFont()
 assert(fittedSize < 12 and label:GetWidth() < sample:GetWidth(), "a long caption must stay in the button")
+-- A native state change must not leave the button using stale text or the game font.
+local caption = sample:GetText()
+sample:SetText("")
+label:SetFont("Fonts\\FRIZQT__.TTF", 12, "")
+sample:SetEnabled(false)
+assert(sample:GetText() == caption and label:GetFont():find("CABInterface.ttf", 1, true))
+sample:SetText("")
+sample:SetEnabled(true)
+assert(sample:GetText() == caption)
+sample:Hide()
+ns.Widgets.ButtonText(sample, "Deutsch")
+sample:SetText("")
+sample:Show()
+assert(sample:GetText() == "Deutsch", "show must use the latest caption, not the original language")
 sample:Hide()
 
 local german

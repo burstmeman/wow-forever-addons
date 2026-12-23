@@ -189,8 +189,35 @@ assert(alpha:GetNumPoints() == 1 and select(2, alpha:GetPoint()) == slot)
 alpha:SetParent(Minimap)
 assert(alpha:GetParent() == slot, "external positioning must not leak a collected button")
 
+-- Recover missing native captions on the first settings open, without changing auto language.
+-- Simulate loss of the native text while hidden; the mock does not render real fonts.
+assert(ns.Settings.GetLanguage() == "auto")
+local initialCaptions = {}
+for _, frame in ipairs(frames) do
+    if frame.kind == "Button" and frame:GetText() ~= "" then
+        local caption = frame:GetText()
+        if
+            caption == ns.Localization.Text("COLLECT_ALL")
+            or caption == ns.Localization.Text("RETURN_ALL")
+            or caption == ns.Localization.Text("CATEGORY_ADD")
+        then
+            assert(not frame:IsVisible())
+            initialCaptions[frame] = caption
+            frame:SetText("")
+        end
+    end
+end
 -- Settings mode contains every discovered entry, including exceptions and addon-hidden buttons.
 ns.App.Toggle(true)
+local restored = 0
+for frame, caption in pairs(initialCaptions) do
+    assert(
+        frame:IsVisible() and frame:GetText() == caption and frame:GetFontString():GetText() == caption,
+        "first settings open must restore the localized button caption"
+    )
+    restored = restored + 1
+end
+assert(restored == 3 and ns.Settings.GetLanguage() == "auto")
 assert(ns.Window.GetFrame():IsShown() and slot:IsShown() and ns.Window.GetPopupFrame():IsVisible())
 assert(TestUI.MouseTarget(alpha) == alpha, "preview backdrop must not intercept button clicks")
 assert(

@@ -87,7 +87,22 @@ function methods:HookScript(event, fn)
     end
 end
 function methods:RegisterEvent(event) self.events[event] = true end
-function methods:Show() self.shown = true end
+function methods:Show()
+    if self.shown then return end
+    self.shown = true
+    if not self:IsVisible() then return end
+    if self.scripts.OnShow then self.scripts.OnShow(self) end
+    -- A child becomes visible when its hidden ancestor is shown.
+    for _, frame in ipairs(frames) do
+        if frame ~= self and frame.scripts.OnShow and frame:IsVisible() then
+            local parent = frame.parent
+            while parent and parent ~= self do
+                parent = parent.parent
+            end
+            if parent then frame.scripts.OnShow(frame) end
+        end
+    end
+end
 function methods:Hide()
     local shown = self.shown
     self.shown = false
@@ -122,7 +137,12 @@ function methods:GetUnboundedStringWidth()
 end
 function methods:GetText() return self.value or "" end
 function methods:SetChecked(value) self.checked = value end
-function methods:SetEnabled(enabled) self.enabled = enabled and true or false end
+function methods:SetEnabled(enabled)
+    local changed = self:IsEnabled() ~= (enabled and true or false)
+    self.enabled = enabled and true or false
+    local handler = self.scripts[enabled and "OnEnable" or "OnDisable"]
+    if changed and handler then handler(self) end
+end
 function methods:IsEnabled() return self.enabled ~= false end
 function methods:GetChecked() return self.checked end
 function methods:SetJustifyH(value) self.justifyH = value end
