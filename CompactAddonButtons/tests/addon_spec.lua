@@ -32,6 +32,17 @@ forbidden.HasAnySecretAspect = function() error("forbidden object accessed") end
 local restricted = button("RestrictedMinimapButton")
 restricted.HasAnySecretAspect = function() return true end
 restricted.GetName = function() error("secret object accessed") end
+local accessRestricted = button("AccessRestrictedMinimapButton")
+accessRestricted.HasAccessConstraints = function() return true end
+accessRestricted.GetName = function() error("access restricted object accessed") end
+local scriptRestricted = button("ScriptRestrictedMinimapButton")
+scriptRestricted.HasAnyForbiddenAspects = function() return true end
+local anchorRestricted = button("AnchorRestrictedMinimapButton")
+anchorRestricted.IsAnchoringRestricted = function() return true end
+anchorRestricted.GetPoint = function() error("anchor restricted object accessed") end
+local secretFields = button("SecretFieldsMinimapButton")
+secretFields.HasSecretValues = function() return true end
+secretFields.GetName = function() error("secret values accessed") end
 local late = button("LateMinimapButton")
 local nestedNative = button("ArbitraryNativeChild", native)
 alpha:SetScript("OnClick", function() clicked = clicked + 1 end)
@@ -81,6 +92,16 @@ assert(not CompactAddonButtons.RegisterButton("different-key", "Duplicate", cust
 assert(not CompactAddonButtons.RegisterButton(nil, "Invalid", custom))
 assert(not CompactAddonButtons.RegisterButton("forbidden", "Forbidden", forbidden))
 assert(not CompactAddonButtons.RegisterButton("restricted", "Restricted", restricted))
+local secret = {}
+issecretvalue = function(value) return value == secret or value == "secret-key" end
+assert(not CompactAddonButtons.RegisterButton("secret-key", "Key", custom))
+assert(not CompactAddonButtons.RegisterButton("secret-label", "secret-key", custom))
+assert(not CompactAddonButtons.RegisterButton("secret-frame", "Frame", secret))
+issecretvalue = nil
+local inaccessible = setmetatable({}, { __index = function() error("inaccessible table accessed") end })
+canaccesstable = function(value) return value ~= inaccessible end
+assert(not CompactAddonButtons.RegisterButton("inaccessible", "Table", inaccessible))
+canaccesstable = nil
 assert(not ns.App.IsReady(), "early registration must not create slots")
 fire("PLAYER_LOGIN")
 if TEST_LEGACY then
@@ -109,12 +130,24 @@ beta.HasAnySecretAspect = function() return true end
 local originalIsShown = beta.IsShown
 beta.IsShown = function() error("restricted button visibility accessed") end
 ns.App.Scan()
+beta:SetParent(Minimap)
+assert(beta:GetParent() == Minimap and ns.Buttons.Find(beta).needsAnchor, "restricted moves must be deferred")
 beta.IsShown = originalIsShown
 beta.HasAnySecretAspect = nil
 ns.App.Scan()
-assert(ns.Buttons.Find(beta).collected)
+assert(ns.Buttons.Find(beta).collected and beta:GetParent() == ns.Buttons.Find(beta).slot)
+assert(not ns.Buttons.Find(beta).needsAnchor, "the deferred anchor must clear after recovery")
+beta.protected = true
+assert(ns.App.SetIconSize(40))
+assert(beta:GetScale() == 1 and ns.Buttons.Find(beta).needsSize)
+beta.protected = false
+ns.App.Scan()
+assert(beta:GetScale() == 40 / ns.Settings.DEFAULT_ICON_SIZE and not ns.Buttons.Find(beta).needsSize)
+assert(ns.App.SetIconSize(ns.Settings.DEFAULT_ICON_SIZE))
 assert(not ns.Buttons.Find(nestedNative) and not ns.Buttons.Find(ns.MinimapButton.GetFrame()))
-assert(not ns.Buttons.Find(forbidden) and not ns.Buttons.Find(restricted))
+for _, excluded in ipairs({ forbidden, restricted, accessRestricted, scriptRestricted, anchorRestricted, secretFields }) do
+    assert(not ns.Buttons.Find(excluded), "restricted frames must not be discovered or hooked")
+end
 assert(not ns.Buttons.Find(plainNative), "a button without any icon is not an addon launcher")
 assert(not ns.Window.GetFrame():IsShown() and not alpha:IsVisible())
 fire("PLAYER_REGEN_DISABLED")
@@ -320,8 +353,7 @@ for _, frame in ipairs(frames) do
 end
 local closeButton
 for _, frame in ipairs(frames) do
-    local point = frame:GetPoint()
-    if frame.kind == "Button" and frame.parent == ns.Window.GetFrame() and point == "TOPRIGHT" then
+    if frame.kind == "Button" and frame.parent == ns.Window.GetFrame() and frame:GetPoint() == "TOPRIGHT" then
         closeButton = frame
     end
 end
@@ -416,8 +448,35 @@ assert(iconRow.icon:GetTexture() == alpha.icon:GetTexture(), "icon changes updat
 alpha.icon:SetTexCoord(0.15, 0.85, 0.2, 0.8)
 ns.Window.Refresh()
 assert(table.concat({ iconRow.icon:GetTexCoord() }, ",") == "0.15,0.85,0.2,0.8")
+local secretCoord = {}
+issecretvalue = function(value) return value == secretCoord end
+alpha.icon:SetTexCoord(secretCoord, 0.85, 0.2, 0.8)
+ns.App.Scan()
+assert(table.concat({ iconRow.icon:GetTexCoord() }, ",") == "0,1,0,1", "secret coordinates must not retain an old crop")
+alpha.icon:SetTexCoord(0.15, 0.85, 0.2, 0.8)
+ns.App.Scan()
+assert(table.concat({ iconRow.icon:GetTexCoord() }, ",") == "0.15,0.85,0.2,0.8")
+local originalShown = alpha.IsShown
+alpha.IsShown = function() return secretCoord end
+ns.App.Scan()
+for _, frame in ipairs(frames) do
+    assert(
+        not (frame.entry == ns.Buttons.Find(alpha) and frame:IsShown()),
+        "a secret visibility result must not be used by settings"
+    )
+end
+alpha.IsShown = originalShown
+issecretvalue = nil
+ns.App.Scan()
+for _, frame in ipairs(frames) do
+    if frame.entry and frame.entry.button == alpha and frame.icon then iconRow = frame end
+end
 
 local originalIcon = alpha.icon
+alpha.icon = { GetTexture = "not a method" }
+alpha.Icon = originalIcon
+ns.Window.Refresh()
+assert(iconRow.icon:GetTexture() == originalIcon:GetTexture(), "malformed icon fields must not prevent fallback")
 alpha.icon, alpha.Icon = nil, originalIcon
 ns.Window.Refresh()
 assert(iconRow.icon:GetTexture() == originalIcon:GetTexture(), "capitalized icon field works without lowercase icon")

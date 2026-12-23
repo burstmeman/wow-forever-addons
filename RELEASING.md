@@ -80,6 +80,8 @@ pair through `/api/game/wow/versions`. Missing or ambiguous versions fail
 instead of falling back to another flavor or patch. For multi-target addons,
 the manifest Interface list must match the configured versions at packaging
 and before a new upload; older archives cannot silently acquire new targets.
+Resolve all target versions before creating a new draft or attaching the ZIP.
+An existing success receipt still allows recovery if the catalog has changed.
 Flavor IDs follow the upstream [WoW packager](https://github.com/BigWigsMods/packager/blob/master/release.sh).
 
 A new addon uses the same workflow. After you register it, add its own
@@ -97,8 +99,8 @@ The `files` list is Python globs, relative to the addon directory.
 - A media or font file needs an exact path, not a glob. A preview or a source
   image nearby is not packed just because it is nearby.
 - The ZIP has one root folder, named like the addon directory.
-- CompactAddonButtons packs its manifest, 16 Lua files, two runtime TGA
-  textures, and LICENSE. README files, preview PNGs, tests, and CI tooling
+- CompactAddonButtons packs its manifest, the runtime Lua files, two TGA
+  textures, a bundled font, and LICENSE. README files, preview PNGs, tests, and CI tooling
   stay out.
 
 ## One-time secret

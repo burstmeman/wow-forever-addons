@@ -27,6 +27,7 @@ read_globals = {
     "GetCursorPosition",
     "InCombatLockdown",
     "issecretvalue",
+    "canaccesstable",
     "LibStub",
     "hooksecurefunc",
     "UISpecialFrames",

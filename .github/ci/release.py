@@ -67,9 +67,10 @@ def release_files(addon, version):
             files[relative.as_posix()] = safe.read_bytes()
     if addon["manifest"] not in files:
         raise ValueError("The configured manifest is missing from the ZIP")
-    validate_interfaces(addon, files[addon["manifest"]].decode("utf-8-sig"))
+    manifest = files[addon["manifest"]].decode("utf-8-sig")
+    validate_interfaces(addon, manifest)
     dependencies = set()
-    for entry in files[addon["manifest"]].decode("utf-8-sig").splitlines():
+    for entry in manifest.splitlines():
         entry = entry.strip()
         if entry and not entry.startswith("#") and entry not in files:
             raise ValueError(f"Manifest dependency is missing from the ZIP: {entry}")
@@ -164,6 +165,8 @@ def request_json(url, token, header, method="GET", payload=None, content_type="a
 
 
 def resolve_versions(rows, config):
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        raise ValueError("Invalid CurseForge version catalog")
     result = []
     for type_id, name in curseforge_targets(config):
         matches = [row for row in rows if row.get("name") == name and row.get("gameVersionTypeID") == type_id]
@@ -243,18 +246,15 @@ def publish(output, expected_tag=None):
         return request_json(api + path, github_token, "Authorization", method, payload)
 
     release = find_release(github, info["tag"])
-    if release is None:
-        release = github("/releases", "POST", {"tag_name": info["tag"], "name": f"{addon['name']} {version}",
-            "body": f"Release of {addon['name']} {version}.", "draft": True,
-            "prerelease": channel(addon, version) != "release"})
     assets = []
-    page = 1
-    while True:
-        batch = github(f"/releases/{release['id']}/assets?per_page=100&page={page}")
-        assets.extend(batch)
-        if len(batch) < 100:
-            break
-        page += 1
+    if release is not None:
+        page = 1
+        while True:
+            batch = github(f"/releases/{release['id']}/assets?per_page=100&page={page}")
+            assets.extend(batch)
+            if len(batch) < 100:
+                break
+            page += 1
     cf = addon["release"]["curseforge"]
     receipt_name = f"curseforge-{cf['project_id']}-{info['sha256']}.json"
     pending_name = f"curseforge-pending-{cf['project_id']}.json"
@@ -268,11 +268,18 @@ def publish(output, expected_tag=None):
         return
     if any(a["name"] == pending_name for a in assets):
         raise ValueError("A previous upload has an uncertain outcome. Inspect CurseForge and the pending receipt before retrying; no duplicate POST will be sent")
-    if release.get("immutable"):
+    if release is not None and release.get("immutable"):
         raise ValueError("GitHub Release is already immutable and has no CurseForge receipt. Assets cannot be added; use a new addon version and keep its release as a draft until deployment finishes. No CurseForge upload was sent")
 
     with zipfile.ZipFile(archive) as bundle:
         validate_interfaces(addon, bundle.read(f"{Path(addon['path']).name}/{addon['manifest']}").decode("utf-8-sig"))
+
+    rows = request_json(CURSEFORGE + "/api/game/wow/versions", cf_token, "X-Api-Token")
+    game_versions = resolve_versions(rows, cf)
+    if release is None:
+        release = github("/releases", "POST", {"tag_name": info["tag"], "name": f"{addon['name']} {version}",
+            "body": f"Release of {addon['name']} {version}.", "draft": True,
+            "prerelease": channel(addon, version) != "release"})
 
     def asset(name, content, content_type):
         return request_json(f"https://uploads.github.com/repos/{repo}/releases/{release['id']}/assets?name=" + urllib.parse.quote(name, safe=""),
@@ -284,8 +291,7 @@ def publish(output, expected_tag=None):
             raise ValueError("Existing GitHub ZIP has a different or unavailable digest; refusing to overwrite")
     else:
         asset(archive.name, archive.read_bytes(), "application/zip")
-    rows = request_json(CURSEFORGE + "/api/game/wow/versions", cf_token, "X-Api-Token")
-    metadata = {"displayName": f"{addon['name']} {version}", "gameVersions": resolve_versions(rows, cf),
+    metadata = {"displayName": f"{addon['name']} {version}", "gameVersions": game_versions,
                 "releaseType": channel(addon, version, release.get("prerelease", False)),
                 "changelogType": "markdown", "changelog": release.get("body") or f"Release {version}"}
     pending = asset(pending_name, json.dumps({**info, "project_id": cf["project_id"]}).encode(), "application/json")

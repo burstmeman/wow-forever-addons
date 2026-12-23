@@ -40,27 +40,32 @@ local native = {
     FeedbackUIButton = true,
 }
 
-function Discovery.IsExcluded(button)
-    if not ns.Compatibility.CanManage(button) then return true end
+function Discovery.Inspect(button)
+    if not ns.Compatibility.CanManage(button) then return false end
     local name = button:GetName()
-    return not ns.Compatibility.IsPublic(name)
-        or (
-            name
-            and (
-                native[name]
-                or name:find("^Blizzard")
-                or name:find("^CompactAddonButtons")
-                or name:find("^BetterAddonButtons")
-            )
+    if not ns.Compatibility.IsPublic(name) then return false end
+    if
+        name
+        and (
+            native[name]
+            or name:find("^Blizzard")
+            or name:find("^CompactAddonButtons")
+            or name:find("^BetterAddonButtons")
         )
+    then
+        return false
+    end
+    return true, name
 end
 
 local function libButtons(register)
     local lib = LibStub and LibStub("LibDBIcon-1.0", true)
     if not lib or not lib.GetButtonList or not lib.GetMinimapButton then return end
     for _, name in ipairs(lib:GetButtonList()) do
-        local button = lib:GetMinimapButton(name)
-        register("lib:" .. name, name, button)
+        if ns.Compatibility.IsPublic(name) and type(name) == "string" then
+            local button = lib:GetMinimapButton(name)
+            register("lib:" .. name, name, button)
+        end
     end
 end
 
@@ -121,8 +126,8 @@ local function visit(parent, depth, register)
     local count = packInto(buffer, parent:GetChildren())
     for index = 1, count do
         local child = buffer[index]
-        if not Discovery.IsExcluded(child) then
-            local name = child:GetName()
+        local eligible, name = Discovery.Inspect(child)
+        if eligible then
             -- Buttons already in the catalog keep their label. Their children can still be new.
             if child:IsObjectType("Button") and name and not ns.Buttons.Find(child) then
                 local lower = name:lower()

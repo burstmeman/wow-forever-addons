@@ -46,7 +46,7 @@ def curseforge_targets(config):
         if type(type_id) is not int or type_id <= 0:
             raise ValueError("curseforge.game_version_type_id must be a positive integer")
         if not isinstance(versions, list) or not versions or not all(
-            isinstance(v, str) and re.fullmatch(r"[0-9]+\.[0-9]{1,2}\.[0-9]{1,2}", v) for v in versions
+            isinstance(v, str) and re.fullmatch(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]?)\.(?:0|[1-9][0-9]?)", v) for v in versions
         ):
             raise ValueError("curseforge.game_versions must list exact game version names")
         for version in versions:
@@ -162,8 +162,9 @@ def validate(addons, files):
         manifest = inside(root, addon["manifest"])
         if not manifest.is_file():
             raise ValueError(f"Missing manifest: {manifest}")
-        validate_interfaces(addon, manifest.read_text(encoding="utf-8-sig"))
-        if not re.search(r"^## Version:\s*\S+", manifest.read_text(encoding="utf-8-sig"), re.M):
+        text = manifest.read_text(encoding="utf-8-sig")
+        validate_interfaces(addon, text)
+        if not re.search(r"^## Version:\s*\S+", text, re.M):
             raise ValueError(f"Missing version in {manifest}")
         requirements = (addon.get("tests") or {}).get("requirements")
         if requirements and not inside(root, requirements).is_file():

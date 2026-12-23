@@ -183,7 +183,7 @@ Localization checks cover the dropdown callbacks, text that updates immediately,
 
 Run the same checks in each supported client. The harness has not checked the real layout, real callbacks from other addons, or taint and protected frames. Before a release:
 
-1. Confirm `/dump select(4, GetBuildInfo())` reports `16001`.
+1. Confirm `/dump select(4, GetBuildInfo())` reports the Interface for the client under test (see the supported clients table).
 2. Enable several addons that have minimap buttons. Only this addon's button, plus the exceptions you chose, should stay on the minimap.
 3. Open the drawer. Try left-click, right-click, and the tooltip on each collected button.
 4. Toggle exceptions, move the settings window and the launcher, reload, and check that those choices are still there. The icon popup should open beside the launcher, not at the saved settings position.

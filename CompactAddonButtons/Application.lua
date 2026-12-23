@@ -10,8 +10,10 @@ local function sortButtons()
     orderDirty = false
 end
 
+local function requestCollectionRetry() retryCollection = true end
+
 local function register(key, label, button)
-    if ns.Discovery.IsExcluded(button) then return false end
+    if not ns.Discovery.Inspect(button) then return false end
     local existing = ns.Buttons.Find(button)
     if existing then
         -- A button found before LibDBIcon loads keeps a frame: key. When the
@@ -31,7 +33,7 @@ local function register(key, label, button)
     local entry = ns.Buttons.Add(key, label, button)
     if not entry then return false end
     orderDirty = true
-    ns.Collection.Watch(entry)
+    ns.Collection.Watch(entry, requestCollectionRetry)
     return true
 end
 
@@ -62,9 +64,11 @@ function App.Apply()
             else
                 ns.Collection.Release(entry)
             end
-            -- A button can become protected after discovery. Retry when it can move.
-            retryCollection = retryCollection or shouldCollect ~= (entry.collected == true)
+        elseif entry.needsAnchor then
+            ns.Collection.Anchor(entry)
         end
+        -- A button can become restricted after discovery or during an external move.
+        retryCollection = retryCollection or entry.needsAnchor == true or shouldCollect ~= (entry.collected == true)
     end
     ns.Window.Refresh()
 end
@@ -170,7 +174,13 @@ function App.SetPopup(anchor, x, y)
 end
 
 function App.RegisterButton(key, label, button)
-    if not ns.Compatibility.IsPublic(button) then return false end
+    if
+        not ns.Compatibility.IsPublic(key)
+        or not ns.Compatibility.IsPublic(label)
+        or not ns.Compatibility.IsPublic(button)
+    then
+        return false
+    end
     local buttonType = type(button)
     if
         type(key) ~= "string"
