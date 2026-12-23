@@ -66,30 +66,38 @@ function Widgets.Skin(frame)
     frame:SetBackdropBorderColor(0.40, 0.33, 0.21, 0.95)
 end
 function Widgets.ButtonText(button, value)
-    button.localizedCaption = value
-    button:SetText(value)
-    local label = button:GetFontString()
-    local width = button:GetWidth() - 12
+    local label = button.caption
+    local width = label:GetWidth()
     applyFont(label, 12)
-    label:SetWidth(width)
-    label:SetWordWrap(false)
-    label:SetMaxLines(1)
+    label:SetText(value)
     local required = label:GetUnboundedStringWidth()
     if required > width then applyFont(label, math.max(9, math.floor(12 * width / required))) end
 end
 
--- Reapply the intended caption after hidden initialization and native font-state changes.
-local function refreshCaption(button)
-    if button:IsVisible() then Widgets.ButtonText(button, button.localizedCaption) end
+local function colorCaption(button)
+    if button:IsEnabled() then
+        button.caption:SetTextColor(1, 0.82, 0)
+    else
+        button.caption:SetTextColor(0.5, 0.5, 0.5)
+    end
 end
 
-function Widgets.Button(parent, label, width)
+function Widgets.Button(parent, value, width)
     local button = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
     Widgets.Layer(button, parent)
     button:SetSize(width, 22)
-    Widgets.ButtonText(button, label)
-    button:HookScript("OnShow", refreshCaption)
-    button:HookScript("OnEnable", refreshCaption)
-    button:HookScript("OnDisable", refreshCaption)
+    -- Keep localized captions separate from the template's state-managed text.
+    button:SetText("")
+    local label = button:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    label:SetPoint("CENTER", button, "CENTER", 0, 0)
+    label:SetWidth(width - 12)
+    label:SetJustifyH("CENTER")
+    label:SetWordWrap(false)
+    label:SetMaxLines(1)
+    button.caption = label
+    Widgets.ButtonText(button, value)
+    colorCaption(button)
+    button:HookScript("OnEnable", colorCaption)
+    button:HookScript("OnDisable", colorCaption)
     return button
 end

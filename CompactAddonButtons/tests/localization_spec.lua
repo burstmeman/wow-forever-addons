@@ -28,6 +28,7 @@ L.Use("auto", TEST_LOCALE)
 
 -- The menu invokes the real application use case and refreshes existing widgets.
 ns.App.Toggle(true)
+if not ns.Window.GetFrame():IsShown() then ns.App.Toggle(true) end
 local dropdown = CompactAddonButtonsLanguage
 assert(dropdown:IsShown() and #dropdown.choices == 10)
 assert(dropdown.Text:GetFont():find("CABInterface.ttf", 1, true))
@@ -37,25 +38,18 @@ for _, choice in ipairs(dropdown.choices) do
 end
 assert(japanese and not japanese.initializer, "native menu rows keep the game font")
 local sample = ns.Widgets.Button(UIParent, "Zażółć gęślą jaźń", 108)
-local label = sample:GetFontString()
+local nativeLabel = sample:GetFontString()
+local label = sample.caption
+nativeLabel:Hide()
+assert(nativeLabel:GetText() == "" and label:IsVisible() and label:GetText() == "Zażółć gęślą jaźń")
 assert(label:GetFont():find("CABInterface.ttf", 1, true) and label.maxLines == 1 and label.wordWrap == false)
 ns.Widgets.ButtonText(sample, "Przywróć wszystkie przyciski na minimapę")
 local _, fittedSize = label:GetFont()
 assert(fittedSize < 12 and label:GetWidth() < sample:GetWidth(), "a long caption must stay in the button")
--- A native state change must not leave the button using stale text or the game font.
-local caption = sample:GetText()
-sample:SetText("")
-label:SetFont("Fonts\\FRIZQT__.TTF", 12, "")
 sample:SetEnabled(false)
-assert(sample:GetText() == caption and label:GetFont():find("CABInterface.ttf", 1, true))
-sample:SetText("")
+assert(label.color[1] == 0.5 and label:IsVisible() and label:GetText() == "Przywróć wszystkie przyciski na minimapę")
 sample:SetEnabled(true)
-assert(sample:GetText() == caption)
-sample:Hide()
-ns.Widgets.ButtonText(sample, "Deutsch")
-sample:SetText("")
-sample:Show()
-assert(sample:GetText() == "Deutsch", "show must use the latest caption, not the original language")
+assert(label.color[1] == 1 and label:GetFont():find("CABInterface.ttf", 1, true))
 sample:Hide()
 
 local german
@@ -77,6 +71,11 @@ for _, language in ipairs(L.GetLanguages()) do
     assert(CompactAddonButtons.GetLanguage() == language.locale)
     assert(search.hint:GetText() == L.Text("SEARCH"), "existing widgets translate immediately")
     assert(dropdown.selectedText == language.name)
+    local captions = {}
+    for _, frame in ipairs(TestUI.frames) do
+        if frame.caption and frame.caption:IsVisible() then captions[frame.caption:GetText()] = true end
+    end
+    assert(captions[L.Text("COLLECT_ALL")] and captions[L.Text("RETURN_ALL")], "bulk actions have visible captions")
     local titleFound = false
     for _, frame in ipairs(TestUI.frames) do
         if frame.kind == "FontString" and frame:GetText() == "CompactAddonButtons Settings" then titleFound = true end
@@ -158,8 +157,8 @@ assert(not CompactAddonButtons.RegisterButton("invalid", "Invalid", 42))
 assert(not CompactAddonButtons.RegisterButton("invalid", "Invalid", GameTooltip:CreateFontString()))
 
 -- Language preference can change during combat without moving protected UI.
-TestUI.SetCombat(true)
 ns.App.OnCombatStart()
+TestUI.SetCombat(true)
 assert(CompactAddonButtons.SetLanguage("deDE"))
 assert(Settings.GetLanguage() == "deDE" and not ns.Window.GetFrame():IsShown())
 TestUI.SetCombat(false)

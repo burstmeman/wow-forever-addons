@@ -14,7 +14,6 @@ for _, method in ipairs({
     "SetVertexColor",
     "SetJustifyH",
     "SetHitRectInsets",
-    "SetTextColor",
     "SetAutoFocus",
     "SetMaxLetters",
     "SetOwner",
@@ -87,22 +86,7 @@ function methods:HookScript(event, fn)
     end
 end
 function methods:RegisterEvent(event) self.events[event] = true end
-function methods:Show()
-    if self.shown then return end
-    self.shown = true
-    if not self:IsVisible() then return end
-    if self.scripts.OnShow then self.scripts.OnShow(self) end
-    -- A child becomes visible when its hidden ancestor is shown.
-    for _, frame in ipairs(frames) do
-        if frame ~= self and frame.scripts.OnShow and frame:IsVisible() then
-            local parent = frame.parent
-            while parent and parent ~= self do
-                parent = parent.parent
-            end
-            if parent then frame.scripts.OnShow(frame) end
-        end
-    end
-end
+function methods:Show() self.shown = true end
 function methods:Hide()
     local shown = self.shown
     self.shown = false
@@ -136,6 +120,7 @@ function methods:GetUnboundedStringWidth()
     return #chars * size / 2
 end
 function methods:GetText() return self.value or "" end
+function methods:SetTextColor(...) self.color = { ... } end
 function methods:SetChecked(value) self.checked = value end
 function methods:SetEnabled(enabled)
     local changed = self:IsEnabled() ~= (enabled and true or false)

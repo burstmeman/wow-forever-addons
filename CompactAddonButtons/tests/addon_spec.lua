@@ -189,36 +189,24 @@ assert(alpha:GetNumPoints() == 1 and select(2, alpha:GetPoint()) == slot)
 alpha:SetParent(Minimap)
 assert(alpha:GetParent() == slot, "external positioning must not leak a collected button")
 
--- Recover missing native captions on the first settings open, without changing auto language.
--- Simulate loss of the native text while hidden; the mock does not render real fonts.
-assert(ns.Settings.GetLanguage() == "auto")
-local initialCaptions = {}
+-- Settings mode contains every discovered entry, including exceptions and addon-hidden buttons.
+-- Simulate a native caption that stays hidden when settings first appear.
 for _, frame in ipairs(frames) do
-    if frame.kind == "Button" and frame:GetText() ~= "" then
-        local caption = frame:GetText()
-        if
-            caption == ns.Localization.Text("COLLECT_ALL")
-            or caption == ns.Localization.Text("RETURN_ALL")
-            or caption == ns.Localization.Text("CATEGORY_ADD")
-        then
-            assert(not frame:IsVisible())
-            initialCaptions[frame] = caption
-            frame:SetText("")
-        end
+    if frame.kind == "Button" and frame:GetParent() and frame:GetParent() ~= UIParent then
+        frame:GetFontString():Hide()
     end
 end
--- Settings mode contains every discovered entry, including exceptions and addon-hidden buttons.
 ns.App.Toggle(true)
-local restored = 0
-for frame, caption in pairs(initialCaptions) do
-    assert(
-        frame:IsVisible() and frame:GetText() == caption and frame:GetFontString():GetText() == caption,
-        "first settings open must restore the localized button caption"
-    )
-    restored = restored + 1
-end
-assert(restored == 3 and ns.Settings.GetLanguage() == "auto")
 assert(ns.Window.GetFrame():IsShown() and slot:IsShown() and ns.Window.GetPopupFrame():IsVisible())
+local firstCaptions = {}
+for _, frame in ipairs(frames) do
+    if frame.kind == "FontString" and frame:GetParent().kind == "Button" and frame:IsVisible() then
+        firstCaptions[frame:GetText()] = true
+    end
+end
+for _, key in ipairs({ "CATEGORY_ADD", "COLLECT_ALL", "RETURN_ALL", "MOVE" }) do
+    assert(firstCaptions[ns.Localization.Text(key)], "localized caption visible on first settings open: " .. key)
+end
 assert(TestUI.MouseTarget(alpha) == alpha, "preview backdrop must not intercept button clicks")
 assert(
     ns.Window.GetFrame():GetWidth() == 780 and ns.Window.GetFrame():GetHeight() == 650,
@@ -578,14 +566,14 @@ local function rowFor(button)
 end
 local selected = assert(rowFor(alpha))
 selected.move.scripts.OnClick()
-assert(selected.move:GetText() == ns.Localization.Text("MOVE_CANCEL"))
+assert(selected.move.caption:GetText() == ns.Localization.Text("MOVE_CANCEL"))
 selected.move.scripts.OnClick()
-assert(selected.move:GetText() == ns.Localization.Text("MOVE"))
+assert(selected.move.caption:GetText() == ns.Localization.Text("MOVE"))
 selected.move.scripts.OnClick()
 search:SetText("beta")
 search.scripts.OnTextChanged(search)
 local destination = assert(rowFor(beta))
-assert(destination.move:GetText() == ns.Localization.Text("MOVE_HERE"))
+assert(destination.move.caption:GetText() == ns.Localization.Text("MOVE_HERE"))
 destination.move.scripts.OnClick()
 search:SetText("")
 search.scripts.OnTextChanged(search)
@@ -618,8 +606,8 @@ assert(rowFor(hidden).status:GetText() == T("STATUS_MINIMAP"))
 hidden:Hide()
 local returnAll, collectAll
 for _, frame in ipairs(frames) do
-    if frame.kind == "Button" and frame:GetText() == T("RETURN_ALL") then returnAll = frame end
-    if frame.kind == "Button" and frame:GetText() == T("COLLECT_ALL") then collectAll = frame end
+    if frame.caption and frame.caption:GetText() == T("RETURN_ALL") then returnAll = frame end
+    if frame.caption and frame.caption:GetText() == T("COLLECT_ALL") then collectAll = frame end
 end
 assert(returnAll and returnAll:IsVisible() and returnAll:IsEnabled())
 ns.App.SetException(alphaEntry.key, false)
@@ -655,7 +643,7 @@ local categoryInput, deleteCategory
 for _, frame in ipairs(frames) do
     if frame.kind == "EditBox" and frame.hint and frame.hint:GetText() == T("CATEGORY_NAME") then
         categoryInput = frame
-    elseif frame.kind == "Button" and frame:GetText() == T("CATEGORY_REMOVE") then
+    elseif frame.caption and frame.caption:GetText() == T("CATEGORY_REMOVE") then
         deleteCategory = frame
     end
 end
