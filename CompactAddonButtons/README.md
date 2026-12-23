@@ -2,11 +2,24 @@
 
 ![Compact Addon Buttons icon](icon.png)
 
-A drawer for minimap buttons in World of Warcraft: Forever, Interface 16001. It does not need other addons or libraries.
+A drawer for minimap buttons in World of Warcraft. It does not need other addons or libraries.
+
+## Supported clients
+
+| Client | Interface |
+| --- | --- |
+| Forever 1.60.1 | 16001 |
+| Retail 12.1.7 | 120107 |
+| Mists of Pandaria Classic 5.5.4 | 50504 |
+| Classic Era / Hardcore 1.15.9 | 11509 |
+| Anniversary 2.5.6 | 20506 |
+| Titan Reforged 3.80.2 | 38002 |
+
+These targets track current client branches, not retired historical builds. The shared addon skips protected, forbidden and secret-aspect frames rather than attempting to bypass client restrictions. The Lua harness cannot certify actual in-game behavior.
 
 ## Installation
 
-Copy the whole `CompactAddonButtons` folder into the Forever client's `Interface/AddOns/` directory. The manifest has to land at `Interface/AddOns/CompactAddonButtons/CompactAddonButtons.toc`. Do not wrap the folder in another folder. Restart the client, or reload the UI, and enable Compact Addon Buttons in the addon list.
+Copy the whole `CompactAddonButtons` folder into your client's `Interface/AddOns/` directory. The manifest has to land at `Interface/AddOns/CompactAddonButtons/CompactAddonButtons.toc`. Do not wrap the folder in another folder. Restart the client, or reload the UI, and enable Compact Addon Buttons in the addon list.
 
 You can leave out the `tests` directory and this README. They are for development.
 
@@ -168,7 +181,7 @@ The suite also covers:
 
 Localization checks cover the dropdown callbacks, text that updates immediately, fallback per missing key, complete dictionaries, a saved manual choice, bad registrations, metadata kept apart from the caller's table, packs that load late, and a language change during combat.
 
-Run the same checks in the Forever client. The harness has not checked the real layout, real callbacks from other addons, or taint and protected frames. Before a release:
+Run the same checks in each supported client. The harness has not checked the real layout, real callbacks from other addons, or taint and protected frames. Before a release:
 
 1. Confirm `/dump select(4, GetBuildInfo())` reports `16001`.
 2. Enable several addons that have minimap buttons. Only this addon's button, plus the exceptions you chose, should stay on the minimap.

@@ -13,7 +13,7 @@ import urllib.request
 import uuid
 import zipfile
 
-from addons import ROOT, git, inside, registry, run_tests
+from addons import ROOT, curseforge_targets, git, inside, registry, run_tests, validate_interfaces
 from lua_minify import minify
 
 CURSEFORGE = "https://wow.curseforge.com"
@@ -67,6 +67,7 @@ def release_files(addon, version):
             files[relative.as_posix()] = safe.read_bytes()
     if addon["manifest"] not in files:
         raise ValueError("The configured manifest is missing from the ZIP")
+    validate_interfaces(addon, files[addon["manifest"]].decode("utf-8-sig"))
     dependencies = set()
     for entry in files[addon["manifest"]].decode("utf-8-sig").splitlines():
         entry = entry.strip()
@@ -164,10 +165,12 @@ def request_json(url, token, header, method="GET", payload=None, content_type="a
 
 def resolve_versions(rows, config):
     result = []
-    for name in config["game_versions"]:
-        matches = [row for row in rows if row.get("name") == name and row.get("gameVersionTypeID") == config["game_version_type_id"]]
+    for type_id, name in curseforge_targets(config):
+        matches = [row for row in rows if row.get("name") == name and row.get("gameVersionTypeID") == type_id]
         if len(matches) != 1 or type(matches[0].get("id")) is not int or matches[0]["id"] <= 0:
-            raise ValueError(f"No unambiguous CurseForge version for type {config['game_version_type_id']} / {name}; refusing a flavor fallback")
+            raise ValueError(f"No unambiguous CurseForge version for type {type_id} / {name}; refusing a flavor fallback")
+        if matches[0]["id"] in result:
+            raise ValueError("Duplicate resolved CurseForge version ID")
         result.append(matches[0]["id"])
     return result
 
@@ -267,6 +270,9 @@ def publish(output, expected_tag=None):
         raise ValueError("A previous upload has an uncertain outcome. Inspect CurseForge and the pending receipt before retrying; no duplicate POST will be sent")
     if release.get("immutable"):
         raise ValueError("GitHub Release is already immutable and has no CurseForge receipt. Assets cannot be added; use a new addon version and keep its release as a draft until deployment finishes. No CurseForge upload was sent")
+
+    with zipfile.ZipFile(archive) as bundle:
+        validate_interfaces(addon, bundle.read(f"{Path(addon['path']).name}/{addon['manifest']}").decode("utf-8-sig"))
 
     def asset(name, content, content_type):
         return request_json(f"https://uploads.github.com/repos/{repo}/releases/{release['id']}/assets?name=" + urllib.parse.quote(name, safe=""),

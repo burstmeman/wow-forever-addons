@@ -41,8 +41,9 @@ local native = {
 }
 
 function Discovery.IsExcluded(button)
+    if not ns.Compatibility.CanManage(button) then return true end
     local name = button:GetName()
-    return (button.IsProtected and button:IsProtected())
+    return not ns.Compatibility.IsPublic(name)
         or (
             name
             and (
@@ -59,7 +60,7 @@ local function libButtons(register)
     if not lib or not lib.GetButtonList or not lib.GetMinimapButton then return end
     for _, name in ipairs(lib:GetButtonList()) do
         local button = lib:GetMinimapButton(name)
-        if button then register("lib:" .. name, name, button) end
+        register("lib:" .. name, name, button)
     end
 end
 
@@ -94,11 +95,16 @@ local function packInto(buffer, ...)
 end
 
 local function hasIcon(button)
-    if button.icon or button.Icon or button:GetNormalTexture() then return true end
+    local icon = button.icon
+    if ns.Compatibility.IsPublic(icon) and icon then return true end
+    icon = button.Icon
+    if ns.Compatibility.IsPublic(icon) and icon then return true end
+    icon = button:GetNormalTexture()
+    if ns.Compatibility.IsPublic(icon) and icon then return true end
     local count = packInto(regionBuffer, button:GetRegions())
     for index = 1, count do
         local region = regionBuffer[index]
-        if region and region:IsObjectType("Texture") then return true end
+        if ns.Compatibility.IsReadable(region) and region:IsObjectType("Texture") then return true end
     end
     return false
 end
@@ -110,12 +116,12 @@ function Discovery.Label(name)
 end
 
 local function visit(parent, depth, register)
-    if not parent or depth > 3 then return end
+    if depth > 3 or not ns.Compatibility.IsReadable(parent) then return end
     local buffer = acquire()
     local count = packInto(buffer, parent:GetChildren())
     for index = 1, count do
         local child = buffer[index]
-        if child and not Discovery.IsExcluded(child) then
+        if not Discovery.IsExcluded(child) then
             local name = child:GetName()
             -- Buttons already in the catalog keep their label. Their children can still be new.
             if child:IsObjectType("Button") and name and not ns.Buttons.Find(child) then

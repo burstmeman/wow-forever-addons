@@ -126,6 +126,41 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(rows=invalid), self.assertRaises(ValueError):
                 release.resolve_versions(invalid, self.addon["release"]["curseforge"])
 
+    def multi_config(self):
+        return {"project_id": 123, "targets": [
+            {"game_version_type_id": 88568, "game_versions": ["1.60.1"]},
+            {"game_version_type_id": 517, "game_versions": ["12.1.7"]},
+        ]}
+
+    def test_multi_flavor_resolution_and_validation(self):
+        config = self.multi_config()
+        rows = [{"name": "1.60.1", "gameVersionTypeID": 88568, "id": 2},
+                {"name": "12.1.7", "gameVersionTypeID": 517, "id": 3},
+                {"name": "12.1.7", "gameVersionTypeID": 88568, "id": 4}]
+        self.assertEqual(release.resolve_versions(rows, config), [2, 3])
+        for invalid in (rows[:1], rows + [rows[1]], [rows[0], {**rows[1], "id": 2}]):
+            with self.assertRaises(ValueError):
+                release.resolve_versions(invalid, config)
+        config["targets"].append(config["targets"][0])
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            addons.curseforge_targets(config)
+
+    def test_multi_flavor_manifest_matches_release_targets(self):
+        self.addon["release"]["curseforge"] = self.multi_config()
+        for invalid in ("## Interface: 16001", "## Interface: 16001, 120107, 120107",
+                        "## Interface: 16001, 120107, 11509", ""):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                addons.validate_interfaces(self.addon, invalid)
+        addons.validate_interfaces(self.addon, "## Interface: 120107, 16001\n## Version: 1.2.3")
+
+    def test_publish_refuses_older_archive_with_new_targets(self):
+        self.setup_publish()
+        self.addon["release"]["curseforge"] = self.multi_config()
+        with self.assertRaisesRegex(ValueError, "Interface"):
+            release.publish(self.output)
+        self.assertEqual(self.uploads, [])
+        self.assertEqual(self.assets, [])
+
     def test_release_channels(self):
         self.assertEqual(release.channel(self.addon, "1.2.3"), "release")
         self.assertEqual(release.channel(self.addon, "1.2.3-beta.1"), "beta")

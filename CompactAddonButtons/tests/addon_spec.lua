@@ -25,6 +25,13 @@ local native = button("MinimapZoomIn")
 local plainNative = CreateFrame("Button", "PlainMinimapControl", Minimap)
 local protected = button("ProtectedMinimapButton")
 protected.protected = true
+local forbidden = button("ForbiddenMinimapButton")
+forbidden.IsForbidden = function() return true end
+forbidden.GetName = function() error("forbidden object accessed") end
+forbidden.HasAnySecretAspect = function() error("forbidden object accessed") end
+local restricted = button("RestrictedMinimapButton")
+restricted.HasAnySecretAspect = function() return true end
+restricted.GetName = function() error("secret object accessed") end
 local late = button("LateMinimapButton")
 local nestedNative = button("ArbitraryNativeChild", native)
 alpha:SetScript("OnClick", function() clicked = clicked + 1 end)
@@ -72,6 +79,8 @@ assert(CompactAddonButtons.RegisterButton("custom", "Custom", custom))
 assert(not CompactAddonButtons.RegisterButton("custom", "Duplicate", button("UnusualDuplicate", UIParent)))
 assert(not CompactAddonButtons.RegisterButton("different-key", "Duplicate", custom))
 assert(not CompactAddonButtons.RegisterButton(nil, "Invalid", custom))
+assert(not CompactAddonButtons.RegisterButton("forbidden", "Forbidden", forbidden))
+assert(not CompactAddonButtons.RegisterButton("restricted", "Restricted", restricted))
 assert(not ns.App.IsReady(), "early registration must not create slots")
 fire("PLAYER_LOGIN")
 if TEST_LEGACY then
@@ -96,7 +105,16 @@ assert(#ns.Buttons.All() == 5, "discover LibDBIcon, fallback, backdrop, hidden, 
 assert(ns.Buttons.Find(alpha).key == "lib:Alpha")
 assert(ns.Buttons.Find(beta).collected and ns.Buttons.Find(custom).collected)
 assert(native:GetParent() == Minimap and protected:GetParent() == Minimap)
+beta.HasAnySecretAspect = function() return true end
+local originalIsShown = beta.IsShown
+beta.IsShown = function() error("restricted button visibility accessed") end
+ns.App.Scan()
+beta.IsShown = originalIsShown
+beta.HasAnySecretAspect = nil
+ns.App.Scan()
+assert(ns.Buttons.Find(beta).collected)
 assert(not ns.Buttons.Find(nestedNative) and not ns.Buttons.Find(ns.MinimapButton.GetFrame()))
+assert(not ns.Buttons.Find(forbidden) and not ns.Buttons.Find(restricted))
 assert(not ns.Buttons.Find(plainNative), "a button without any icon is not an addon launcher")
 assert(not ns.Window.GetFrame():IsShown() and not alpha:IsVisible())
 fire("PLAYER_REGEN_DISABLED")

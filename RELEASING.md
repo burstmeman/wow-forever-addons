@@ -71,15 +71,16 @@ be in the registry. It cannot open a release request until those settings exist.
 ## Configuration
 
 An addon's `release` entry in `addons.yml` says which files may be packed, the
-CurseForge project id, the game flavor type id, and the game version names.
-CompactAddonButtons uses project 1804859, Forever type 88568, and 1.60.1.
-That game version matches Interface 16001.
+CurseForge project id and exact game flavor/version targets. CompactAddonButtons
+uses project 1804859 and a `targets` list, one group per client flavor.
+The older single-target configuration remains valid for other addons.
 
-On upload, the workflow reads `/api/game/wow/versions` and turns each exact
-`(gameVersionTypeID, name)` pair into a numeric file-version id. If that
-Forever version is missing, it does not fill in Retail, Classic, a newer
-version, or a nearby one. Type 88568 is also the Forever type used by the
-upstream [WoW packager](https://github.com/BigWigsMods/packager/blob/master/release.sh).
+On upload, the workflow resolves each exact `(gameVersionTypeID, name)`
+pair through `/api/game/wow/versions`. Missing or ambiguous versions fail
+instead of falling back to another flavor or patch. For multi-target addons,
+the manifest Interface list must match the configured versions at packaging
+and before a new upload; older archives cannot silently acquire new targets.
+Flavor IDs follow the upstream [WoW packager](https://github.com/BigWigsMods/packager/blob/master/release.sh).
 
 A new addon uses the same workflow. After you register it, add its own
 `release` block and CurseForge project id, and check the game versions and

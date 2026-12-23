@@ -21,9 +21,7 @@ local function snapshot(button)
     return saved
 end
 
-local function canChange(entry)
-    return not InCombatLockdown() and not (entry.button.IsProtected and entry.button:IsProtected())
-end
+local function canChange(entry) return not InCombatLockdown() and ns.Compatibility.CanManage(entry.button) end
 
 local function placed(button, slot)
     if button:GetParent() ~= slot or button:GetNumPoints() ~= 1 then return false end

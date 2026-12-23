@@ -26,6 +26,54 @@ def inside(root, relative):
     return resolved
 
 
+def curseforge_targets(config):
+    if not isinstance(config, dict) or type(config.get("project_id")) is not int or config["project_id"] <= 0:
+        raise ValueError("curseforge.project_id must be a positive integer")
+    fields = {"game_version_type_id", "game_versions"}
+    if set(config) == fields | {"project_id"}:
+        targets = [{key: config[key] for key in fields}]
+    elif set(config) == {"project_id", "targets"}:
+        targets = config["targets"]
+    else:
+        raise ValueError("Invalid CurseForge release configuration")
+    if not isinstance(targets, list) or not targets:
+        raise ValueError("curseforge.targets must be a nonempty list")
+    result, seen = [], set()
+    for target in targets:
+        if not isinstance(target, dict) or set(target) != fields:
+            raise ValueError("Invalid CurseForge target")
+        type_id, versions = target["game_version_type_id"], target["game_versions"]
+        if type(type_id) is not int or type_id <= 0:
+            raise ValueError("curseforge.game_version_type_id must be a positive integer")
+        if not isinstance(versions, list) or not versions or not all(
+            isinstance(v, str) and re.fullmatch(r"[0-9]+\.[0-9]{1,2}\.[0-9]{1,2}", v) for v in versions
+        ):
+            raise ValueError("curseforge.game_versions must list exact game version names")
+        for version in versions:
+            pair = (type_id, version)
+            if pair in seen:
+                raise ValueError("Duplicate CurseForge target version")
+            seen.add(pair)
+            result.append(pair)
+    return result
+
+
+def validate_interfaces(addon, text):
+    config = (addon.get("release") or {}).get("curseforge", {})
+    if "targets" not in config:
+        return
+    expected = set()
+    for _, version in curseforge_targets(config):
+        major, minor, patch = map(int, version.split("."))
+        expected.add(major * 10000 + minor * 100 + patch)
+    lines = re.findall(r"^## Interface:[ \t]*([^\r\n]+)", text, re.M)
+    if len(lines) != 1 or not re.fullmatch(r"[0-9]+(?:[ \t]*,[ \t]*[0-9]+)*[ \t]*", lines[0]):
+        raise ValueError("Manifest must declare one comma-separated Interface list")
+    actual = [int(value) for value in lines[0].split(",")]
+    if len(actual) != len(set(actual)) or set(actual) != expected:
+        raise ValueError(f"Manifest Interface list does not match CurseForge targets: expected {sorted(expected)}")
+
+
 def parse_config(text):
     data = yaml.safe_load(text)
     if not isinstance(data, dict) or set(data) != {"schema", "addons"} or data["schema"] != 1:
@@ -55,16 +103,7 @@ def parse_config(text):
                 raise ValueError("release.files must be a nonempty glob list")
             for pattern in patterns:
                 inside(ROOT / path, pattern)
-            cf = release["curseforge"]
-            if not isinstance(cf, dict) or set(cf) != {"project_id", "game_version_type_id", "game_versions"}:
-                raise ValueError("Invalid CurseForge release configuration")
-            for key in ("project_id", "game_version_type_id"):
-                if type(cf[key]) is not int or cf[key] <= 0:
-                    raise ValueError(f"curseforge.{key} must be a positive integer")
-            if not isinstance(cf["game_versions"], list) or not cf["game_versions"] or not all(
-                isinstance(v, str) and re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", v) for v in cf["game_versions"]
-            ):
-                raise ValueError("curseforge.game_versions must list exact game version names")
+            curseforge_targets(release["curseforge"])
         if addon.get("status") not in STATUSES:
             raise ValueError("Invalid addon status")
         manifest = addon.get("manifest")
@@ -123,6 +162,7 @@ def validate(addons, files):
         manifest = inside(root, addon["manifest"])
         if not manifest.is_file():
             raise ValueError(f"Missing manifest: {manifest}")
+        validate_interfaces(addon, manifest.read_text(encoding="utf-8-sig"))
         if not re.search(r"^## Version:\s*\S+", manifest.read_text(encoding="utf-8-sig"), re.M):
             raise ValueError(f"Missing version in {manifest}")
         requirements = (addon.get("tests") or {}).get("requirements")

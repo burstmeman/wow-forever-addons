@@ -36,7 +36,7 @@ local function buttonStatus(entry)
     if not entry.button:IsShown() then return "STATUS_HIDDEN" end
     if entry.collected then return "STATUS_POPUP" end
     local parent = entry.button:GetParent()
-    while parent do
+    while ns.Compatibility.IsReadable(parent) do
         if parent == Minimap or parent == MinimapBackdrop then return "STATUS_MINIMAP" end
         parent = parent:GetParent()
     end
@@ -82,7 +82,9 @@ local function rowAt(index, entry)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(self.entry.label)
         GameTooltip:AddLine(self.entry.key, 0.65, 0.65, 0.65, true)
-        if not self.entry.button:IsShown() then GameTooltip:AddLine(T("HIDDEN"), 1, 0.8, 0.3) end
+        if ns.Compatibility.IsReadable(self.entry.button) and not self.entry.button:IsShown() then
+            GameTooltip:AddLine(T("HIDDEN"), 1, 0.8, 0.3)
+        end
         GameTooltip:Show()
     end)
     row:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -125,25 +127,27 @@ end
 
 -- Copy the image, never reparent a region owned by another addon.
 local function readIcon(candidate)
+    if not ns.Compatibility.IsPublic(candidate) then return end
     local kind = type(candidate)
     if kind == "string" or kind == "number" then return candidate end
-    if (kind == "table" or kind == "userdata") and candidate.GetTexture then
+    if (kind == "table" or kind == "userdata") and ns.Compatibility.IsReadable(candidate) and candidate.GetTexture then
         local texture = candidate:GetTexture()
-        if texture then return texture, candidate end
+        if ns.Compatibility.IsPublic(texture) and texture then return texture, candidate end
     end
 end
 
 local function regionIcon(...)
     for index = 1, select("#", ...) do
         local region = select(index, ...)
-        if region:IsObjectType("Texture") then
+        if ns.Compatibility.IsReadable(region) and region:IsObjectType("Texture") then
             local texture = region:GetTexture()
-            if texture then return texture, region end
+            if ns.Compatibility.IsPublic(texture) and texture then return texture, region end
         end
     end
 end
 
 local function buttonIcon(button)
+    if not ns.Compatibility.IsReadable(button) then return end
     local texture, source = readIcon(button.icon)
     if texture then return texture, source end
     texture, source = readIcon(button.Icon)
@@ -156,6 +160,9 @@ local function buttonIcon(button)
 end
 
 local function updateIconCoords(row, ...)
+    for index = 1, select("#", ...) do
+        if not ns.Compatibility.IsPublic(select(index, ...)) then return end
+    end
     local coords = row.iconCoords
     local count = select("#", ...)
     if not coords then
@@ -550,8 +557,9 @@ function Window.Refresh(force)
     local visible, grid = {}, {}
     local canReturn, canCollect = false, false
     for _, entry in ipairs(ns.Buttons.All()) do
-        if entry.collected and entry.button:IsShown() then grid[#grid + 1] = entry end
-        if settingsMode then
+        local readable = ns.Compatibility.IsReadable(entry.button)
+        if readable and entry.collected and entry.button:IsShown() then grid[#grid + 1] = entry end
+        if readable and settingsMode then
             local isException = ns.Settings.IsException(entry.key)
             canReturn = canReturn or not isException
             canCollect = canCollect or isException
