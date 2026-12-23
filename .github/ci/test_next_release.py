@@ -7,6 +7,8 @@ import urllib.error
 import unittest
 from unittest.mock import patch
 
+import yaml
+
 import addons
 import next_release as next_release
 
@@ -21,7 +23,13 @@ class FakeAPI:
         self.pr = None
 
     def text(self, path, ref, optional=False):
+        if path == "addons.yml":
+            return self.files.get(path, yaml.safe_dump({"schema": 1, "addons": [self.addon]})) if ref == "d" * 40 else yaml.safe_dump({"schema": 1, "addons": [self.addon]})
         if path == "Example/Example.toc":
+            if "curseforge" in self.addon["release"]:
+                if ref == "d" * 40:
+                    return self.files[path]
+                return "## Interface: 120107\r\n## Version: 1.2.8\r\n"
             return "## Author: burstmeman\r\n## Version: " + ("1.2.9" if ref == "d" * 40 else "1.2.8") + "\r\nMain.lua\r\n"
         if path == "release-requests/Example.json":
             return self.files[path]
@@ -90,6 +98,39 @@ class NextReleaseTests(unittest.TestCase):
 
     def prepare(self):
         return next_release.create_request(self.api, "Example", "patch", "Fixed popup input.")
+
+    def auto_config(self):
+        self.api.addon["tests"] = {"command": ["python", "tests/run.py"]}
+        self.api.addon["release"]["curseforge"] = {
+            "project_id": 1, "keep_versions": 2,
+            "targets": [{"game_version_type_id": 517, "game_versions": ["12.1.7"]}],
+        }
+
+    def test_schedule_is_noop_when_versions_current(self):
+        self.auto_config()
+        with patch.object(next_release, "fetch_live_versions", return_value={"517": "12.1.7"}):
+            self.assertIsNone(next_release.create_request(self.api, "Example", "patch", refresh=True, only_if_changed=True))
+        self.assertEqual(self.api.commits, 0)
+        self.assertIsNone(self.api.pr)
+
+    def test_version_refresh_creates_reproducible_release(self):
+        self.auto_config()
+        with patch.object(next_release, "fetch_live_versions", return_value={"517": "12.1.8"}) as fetch:
+            next_release.create_request(self.api, "Example", "patch", refresh=True, only_if_changed=True)
+            next_release.create_request(self.api, "Example", "patch", refresh=True, only_if_changed=True)
+        fetch.assert_called_once()
+        self.assertIn("## Interface: 120108, 120107", self.api.files["Example/Example.toc"])
+        self.assertEqual(addons.parse_config(self.api.files["addons.yml"])[0]["release"]["curseforge"]["targets"][0]["game_versions"], ["12.1.8", "12.1.7"])
+        self.api.pr["merged"] = True
+        with patch.object(next_release, "fetch_live_versions", side_effect=AssertionError("Must not fetch on finalize")):
+            next_release.finalize(self.api, {"number": 1})
+        self.assertEqual(self.api.tags["Example/v1.2.9"]["object"]["sha"], "d" * 40)
+
+    def test_failed_version_fetch_creates_no_branch(self):
+        self.auto_config()
+        with patch.object(next_release, "fetch_live_versions", side_effect=ValueError("Invalid response")), self.assertRaises(ValueError):
+            next_release.create_request(self.api, "Example", "patch", refresh=True)
+        self.assertEqual(self.api.branches, {})
 
     def test_next_versions(self):
         self.assertEqual(next_release.next_version("1.2.8", "patch"), "1.2.9")

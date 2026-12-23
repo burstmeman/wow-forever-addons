@@ -21,9 +21,11 @@ On `main`, open Actions, then Next addon version, then Run workflow.
 2. Pick `patch`, `minor`, or `major`. The default is `patch`. From 1.2.8 those
    become 1.2.9, 1.3.0, and 2.0.0. If you add release notes, they become the
    changelog.
-3. Run it. It opens a pull request that changes only that addon's manifest
-   version, plus a request file under `release-requests/`. It does not publish.
-   It does not change the game install.
+3. Leave **Refresh supported live WoW client versions** enabled (the default)
+   to update client compatibility as part of the same PR, or disable it for
+   a normal release without accessing Blizzard's CDN. The PR contains the
+   version bump, optional registry/Interface changes and a release request.
+   Nothing is published until the PR is merged.
 4. Review the pull request and merge it after CI passes. A second job checks
    that the bot's pull request contains only the generated files. It then
    creates the addon tag on the merge commit, opens a draft GitHub Release,
@@ -68,6 +70,36 @@ python .github/ci/next_release.py sync
 CI fails if the dropdown is stale. An addon with no release settings can still
 be in the registry. It cannot open a release request until those settings exist.
 
+## Automatic client compatibility updates
+
+Every day at 07:23 UTC, the same workflow checks the stable client versions
+from the public Blizzard version CDN, following the approach used by
+[TOC Interface Updater](https://github.com/p3lim/toc-interface-updater).
+It opens a patch release PR only if a tracked client advances. No new PR,
+tag or upload is created for unchanged or older CDN versions.
+
+The opt-in `curseforge.keep_versions: 2` keeps up to two known versions per
+flavor (the new version and the most recent previously supported version
+within the same major). It never invents historical patches. A new major
+version replaces the previous major's versions; review the functional
+compatibility before merging. Existing versions are not pruned while the
+live client stays unchanged. Set the value to 1–5, or remove it to manage
+that addon's targets manually. Only explicitly configured flavors are tracked.
+
+`addons.yml` is the authoritative list of supported versions. The generated
+TOC Interface list and CurseForge targets must agree. Each PR records its
+observed CDN versions in the release request so finalization is deterministic
+and does not contact the CDN again. The PR is the compatibility review gate;
+a new patch number alone cannot prove that the WoW API still works.
+If the CDN is unavailable, the scheduled check fails without publishing;
+a manual release with refresh disabled remains available.
+
+The product mapping uses US live data for Forever, Retail, progression
+Classic, Era and Anniversary, and CN for Titan Reforged. No PTR or beta
+products are polled. CurseForge can add a game version later than Blizzard:
+an exact catalog miss fails before upload, and the same release can be
+retried once the catalog catches up.
+
 ## Configuration
 
 An addon's `release` entry in `addons.yml` says which files may be packed, the
@@ -79,7 +111,10 @@ On upload, the workflow resolves each exact `(gameVersionTypeID, name)`
 pair through `/api/game/wow/versions`. Missing or ambiguous versions fail
 instead of falling back to another flavor or patch. For multi-target addons,
 the manifest Interface list must match the configured versions at packaging
-and before a new upload; older archives cannot silently acquire new targets.
+and before upload. Publication reads the validated tag’s registry and manifest,
+not the latest game-version list on main. The current registry must still
+authorize the same addon path, manifest and CurseForge project. Older archives
+cannot silently acquire new targets.
 Resolve all target versions before creating a new draft or attaching the ZIP.
 An existing success receipt still allows recovery if the catalog has changed.
 Flavor IDs follow the upstream [WoW packager](https://github.com/BigWigsMods/packager/blob/master/release.sh).

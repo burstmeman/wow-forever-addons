@@ -6,16 +6,18 @@ A drawer for minimap buttons in World of Warcraft. It does not need other addons
 
 ## Supported clients
 
-| Client | Interface |
-| --- | --- |
-| Forever 1.60.1 | 16001 |
-| Retail 12.1.7 | 120107 |
-| Mists of Pandaria Classic 5.5.4 | 50504 |
-| Classic Era / Hardcore 1.15.9 | 11509 |
-| Anniversary 2.5.6 | 20506 |
-| Titan Reforged 3.80.2 | 38002 |
+- Forever
+- Retail
+- Progression Classic
+- Classic Era / Hardcore
+- Anniversary
+- Titan Reforged
 
-These targets track current client branches, not retired historical builds. The shared addon skips protected, forbidden and secret-aspect frames rather than attempting to bypass client restrictions. The Lua harness cannot certify actual in-game behavior.
+Exact supported versions are maintained in [the release registry](../addons.yml)
+and [the addon manifest](CompactAddonButtons.toc). Compatibility updates are
+automatically proposed when a tracked client advances. The shared addon skips
+protected, forbidden and secret-aspect frames rather than attempting to bypass
+client restrictions. The Lua harness cannot certify actual in-game behavior.
 
 ## Installation
 
@@ -183,7 +185,7 @@ Localization checks cover the dropdown callbacks, text that updates immediately,
 
 Run the same checks in each supported client. The harness has not checked the real layout, real callbacks from other addons, or taint and protected frames. Before a release:
 
-1. Confirm `/dump select(4, GetBuildInfo())` reports the Interface for the client under test (see the supported clients table).
+1. Confirm `/dump select(4, GetBuildInfo())` reports the Interface for the client under test (see the addon manifest).
 2. Enable several addons that have minimap buttons. Only this addon's button, plus the exceptions you chose, should stay on the minimap.
 3. Open the drawer. Try left-click, right-click, and the tooltip on each collected button.
 4. Toggle exceptions, move the settings window and the launcher, reload, and check that those choices are still there. The icon popup should open beside the launcher, not at the saved settings position.

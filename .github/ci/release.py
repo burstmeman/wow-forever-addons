@@ -13,7 +13,7 @@ import urllib.request
 import uuid
 import zipfile
 
-from addons import ROOT, curseforge_targets, git, inside, registry, run_tests, validate_interfaces
+from addons import ROOT, curseforge_targets, git, inside, parse_config, registry, run_tests, validate_interfaces
 from lua_minify import minify
 
 CURSEFORGE = "https://wow.curseforge.com"
@@ -233,6 +233,19 @@ def publish(output, expected_tag=None):
     if commit != info["commit"]:
         raise ValueError("Tag moved after packaging")
     subprocess.run(["git", "merge-base", "--is-ancestor", commit, "origin/main"], cwd=ROOT, check=True)
+    # Use the approved tag's compatibility data, not the latest main branch versions.
+    tagged_addon, _ = target(info["tag"], parse_config(git("show", f"{commit}:addons.yml")))
+    if (tagged_addon["path"], tagged_addon["manifest"], tagged_addon["release"]["curseforge"]["project_id"]) != (
+        addon["path"], addon["manifest"], addon["release"]["curseforge"]["project_id"]
+    ):
+        raise ValueError("Tagged addon destination differs from the current authorized registry")
+    addon = tagged_addon
+    manifest_path = f"{addon['path']}/{addon['manifest']}"
+    with zipfile.ZipFile(archive) as bundle:
+        manifest = bundle.read(f"{Path(addon['path']).name}/{addon['manifest']}").decode("utf-8-sig")
+        if manifest.splitlines() != git("show", f"{commit}:{manifest_path}").lstrip("\ufeff").splitlines():
+            raise ValueError("Archive manifest does not match the tagged manifest")
+        validate_interfaces(addon, manifest)
     repo = os.environ["GITHUB_REPOSITORY"]
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
         raise ValueError("Invalid repository")
@@ -270,9 +283,6 @@ def publish(output, expected_tag=None):
         raise ValueError("A previous upload has an uncertain outcome. Inspect CurseForge and the pending receipt before retrying; no duplicate POST will be sent")
     if release is not None and release.get("immutable"):
         raise ValueError("GitHub Release is already immutable and has no CurseForge receipt. Assets cannot be added; use a new addon version and keep its release as a draft until deployment finishes. No CurseForge upload was sent")
-
-    with zipfile.ZipFile(archive) as bundle:
-        validate_interfaces(addon, bundle.read(f"{Path(addon['path']).name}/{addon['manifest']}").decode("utf-8-sig"))
 
     rows = request_json(CURSEFORGE + "/api/game/wow/versions", cf_token, "X-Api-Token")
     game_versions = resolve_versions(rows, cf)

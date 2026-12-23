@@ -11,6 +11,8 @@ from unittest.mock import patch
 import urllib.error
 import zipfile
 
+import yaml
+
 import addons
 import release
 
@@ -22,6 +24,7 @@ class ReleaseTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.output = self.root / "dist"
         self.addon = {"name": "Example", "path": "Example", "manifest": "Example.toc", "status": "release",
+                      "tests": {"command": ["python", "tests/run.py"]},
                       "release": {"files": ["*.toc", "*.lua", "Media/Icon.tga"], "curseforge": {
                           "project_id": 123, "game_version_type_id": 88568, "game_versions": ["1.60.1"]}}}
         (self.root / "Example/Media").mkdir(parents=True)
@@ -153,13 +156,25 @@ class ReleaseTests(unittest.TestCase):
                 addons.validate_interfaces(self.addon, invalid)
         addons.validate_interfaces(self.addon, "## Interface: 120107, 16001\n## Version: 1.2.3")
 
-    def test_publish_refuses_older_archive_with_new_targets(self):
+    def test_publish_older_archive_keeps_tagged_targets(self):
         self.setup_publish()
         self.addon["release"]["curseforge"] = self.multi_config()
-        with self.assertRaisesRegex(ValueError, "Interface"):
+        release.publish(self.output)
+        self.assertEqual(len(self.uploads), 1)
+
+    def test_publish_refuses_changed_project(self):
+        self.setup_publish()
+        self.addon["release"]["curseforge"]["project_id"] = 456
+        with self.assertRaisesRegex(ValueError, "destination"):
             release.publish(self.output)
         self.assertEqual(self.uploads, [])
-        self.assertEqual(self.assets, [])
+
+    def test_publish_refuses_mismatched_tagged_manifest(self):
+        self.setup_publish()
+        self.tagged_manifest += "## Interface: 120107\n"
+        with self.assertRaisesRegex(ValueError, "tagged manifest"):
+            release.publish(self.output)
+        self.assertEqual(self.uploads, [])
 
     def test_multi_flavor_upload_and_receipt(self):
         self.addon["release"]["curseforge"] = self.multi_config()
@@ -225,7 +240,13 @@ class ReleaseTests(unittest.TestCase):
         self.calls = []
         self.version_rows = [{"id": 99, "name": "1.60.1", "gameVersionTypeID": 88568}]
         self.expected_version_ids = [99]
-        patch.object(release, "git", return_value="a" * 40).start()
+        self.tagged_registry = yaml.safe_dump({"schema": 1, "addons": [self.addon]})
+        self.tagged_manifest = (self.root / "Example/Example.toc").read_text(encoding="utf-8")
+        def git(*args):
+            if args[0] == "show":
+                return self.tagged_registry if args[1].endswith(":addons.yml") else self.tagged_manifest
+            return "a" * 40
+        patch.object(release, "git", side_effect=git).start()
         patch.object(release.subprocess, "run").start()
         patch.dict(os.environ, GITHUB_REPOSITORY="owner/repo", GITHUB_TOKEN="test-github", CURSE_FORGE_DEPLOYMENT_TOKEN="test-curseforge", RELEASE_TAG="Example/v1.2.3").start()
 

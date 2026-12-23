@@ -12,6 +12,21 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "addons.yml"
 STATUSES = {"release", "beta", "development", "experiment"}
+GAME_VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]?)\.(?:0|[1-9][0-9]?)")
+LIVE_PRODUCTS = {88568: ("wowf", "us"), 517: ("wow", "us"), 79434: ("wow_classic", "us"),
+                 67408: ("wow_classic_era", "us"), 73246: ("wow_anniversary", "us"),
+                 81212: ("wow_classic_titan", "cn")}
+
+
+def version_parts(version):
+    if not isinstance(version, str) or not GAME_VERSION.fullmatch(version):
+        raise ValueError("Expected an exact WoW game version")
+    return tuple(map(int, version.split(".")))
+
+
+def interface_number(version):
+    major, minor, patch = version_parts(version)
+    return major * 10000 + minor * 100 + patch
 
 
 def inside(root, relative):
@@ -32,21 +47,26 @@ def curseforge_targets(config):
     fields = {"game_version_type_id", "game_versions"}
     if set(config) == fields | {"project_id"}:
         targets = [{key: config[key] for key in fields}]
-    elif set(config) == {"project_id", "targets"}:
+    elif set(config) in ({"project_id", "targets"}, {"project_id", "targets", "keep_versions"}):
         targets = config["targets"]
+        if "keep_versions" in config and (type(config["keep_versions"]) is not int or not 1 <= config["keep_versions"] <= 5):
+            raise ValueError("curseforge.keep_versions must be between 1 and 5")
     else:
         raise ValueError("Invalid CurseForge release configuration")
     if not isinstance(targets, list) or not targets:
         raise ValueError("curseforge.targets must be a nonempty list")
-    result, seen = [], set()
+    result, seen, types = [], set(), set()
     for target in targets:
         if not isinstance(target, dict) or set(target) != fields:
             raise ValueError("Invalid CurseForge target")
         type_id, versions = target["game_version_type_id"], target["game_versions"]
         if type(type_id) is not int or type_id <= 0:
             raise ValueError("curseforge.game_version_type_id must be a positive integer")
+        if "keep_versions" in config and (type_id not in LIVE_PRODUCTS or type_id in types):
+            raise ValueError("Automatic updates require one target per known Blizzard product")
+        types.add(type_id)
         if not isinstance(versions, list) or not versions or not all(
-            isinstance(v, str) and re.fullmatch(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]?)\.(?:0|[1-9][0-9]?)", v) for v in versions
+            isinstance(v, str) and GAME_VERSION.fullmatch(v) for v in versions
         ):
             raise ValueError("curseforge.game_versions must list exact game version names")
         for version in versions:
@@ -62,10 +82,7 @@ def validate_interfaces(addon, text):
     config = (addon.get("release") or {}).get("curseforge", {})
     if "targets" not in config:
         return
-    expected = set()
-    for _, version in curseforge_targets(config):
-        major, minor, patch = map(int, version.split("."))
-        expected.add(major * 10000 + minor * 100 + patch)
+    expected = {interface_number(version) for _, version in curseforge_targets(config)}
     lines = re.findall(r"^## Interface:[ \t]*([^\r\n]+)", text, re.M)
     if len(lines) != 1 or not re.fullmatch(r"[0-9]+(?:[ \t]*,[ \t]*[0-9]+)*[ \t]*", lines[0]):
         raise ValueError("Manifest must declare one comma-separated Interface list")
