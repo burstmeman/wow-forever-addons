@@ -1,9 +1,9 @@
 {
   "addon": "CompactAddonButtons",
-  "previous_version": "1.4.0",
-  "version": "1.4.1",
+  "previous_version": "1.4.1",
+  "version": "1.4.2",
   "bump": "patch",
-  "tag": "CompactAddonButtons/v1.4.1",
-  "base_sha": "d5a772225390b741128cda6b71a32e70b365fd53",
-  "notes": "Redraw minimap launcher icon;  Allow opening the popup in combat"
+  "tag": "CompactAddonButtons/v1.4.2",
+  "base_sha": "c5161503afc38b0f7c1086b8fdd8049633f31852",
+  "notes": "Fixed an issue where button text could be missing immediately after logging into the game"
 }
