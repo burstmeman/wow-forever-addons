@@ -1,4 +1,4 @@
-## Interface: 16001
+## Interface: 16001, 120107, 50504, 11509, 20506, 38002
 ## Title: Compact Addon Buttons
 ## IconTexture: Interface\AddOns\CompactAddonButtons\Media\Icon
 ## Notes: A tidy home for addon minimap buttons, with per-button exceptions.
@@ -19,6 +19,7 @@ Locales/koKR.lua
 Locales/jaJP.lua
 Locales/plPL.lua
 Buttons.lua
+Compatibility.lua
 Collection.lua
 Discovery.lua
 UI/Widgets.lua

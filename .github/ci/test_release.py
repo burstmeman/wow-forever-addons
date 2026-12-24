@@ -11,6 +11,8 @@ from unittest.mock import patch
 import urllib.error
 import zipfile
 
+import yaml
+
 import addons
 import release
 
@@ -22,6 +24,7 @@ class ReleaseTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.output = self.root / "dist"
         self.addon = {"name": "Example", "path": "Example", "manifest": "Example.toc", "status": "release",
+                      "tests": {"command": ["python", "tests/run.py"]},
                       "release": {"files": ["*.toc", "*.lua", "Media/Icon.tga"], "curseforge": {
                           "project_id": 123, "game_version_type_id": 88568, "game_versions": ["1.60.1"]}}}
         (self.root / "Example/Media").mkdir(parents=True)
@@ -126,6 +129,89 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(rows=invalid), self.assertRaises(ValueError):
                 release.resolve_versions(invalid, self.addon["release"]["curseforge"])
 
+    def multi_config(self):
+        return {"project_id": 123, "targets": [
+            {"game_version_type_id": 88568, "game_versions": ["1.60.1"]},
+            {"game_version_type_id": 517, "game_versions": ["12.1.7"]},
+        ]}
+
+    def test_multi_flavor_resolution_and_validation(self):
+        config = self.multi_config()
+        rows = [{"name": "1.60.1", "gameVersionTypeID": 88568, "id": 2},
+                {"name": "12.1.7", "gameVersionTypeID": 517, "id": 3},
+                {"name": "12.1.7", "gameVersionTypeID": 88568, "id": 4}]
+        self.assertEqual(release.resolve_versions(rows, config), [2, 3])
+        for invalid in (rows[:1], rows + [rows[1]], [rows[0], {**rows[1], "id": 2}]):
+            with self.assertRaises(ValueError):
+                release.resolve_versions(invalid, config)
+        config["targets"].append(config["targets"][0])
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            addons.curseforge_targets(config)
+
+    def test_multi_flavor_manifest_matches_release_targets(self):
+        self.addon["release"]["curseforge"] = self.multi_config()
+        for invalid in ("## Interface: 16001", "## Interface: 16001, 120107, 120107",
+                        "## Interface: 16001, 120107, 11509", ""):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                addons.validate_interfaces(self.addon, invalid)
+        addons.validate_interfaces(self.addon, "## Interface: 120107, 16001\n## Version: 1.2.3")
+
+    def test_publish_older_archive_keeps_tagged_targets(self):
+        self.setup_publish()
+        self.addon["release"]["curseforge"] = self.multi_config()
+        release.publish(self.output)
+        self.assertEqual(len(self.uploads), 1)
+
+    def test_publish_refuses_changed_project(self):
+        self.setup_publish()
+        self.addon["release"]["curseforge"]["project_id"] = 456
+        with self.assertRaisesRegex(ValueError, "destination"):
+            release.publish(self.output)
+        self.assertEqual(self.uploads, [])
+
+    def test_publish_refuses_mismatched_tagged_manifest(self):
+        self.setup_publish()
+        self.tagged_manifest += "## Interface: 120107\n"
+        with self.assertRaisesRegex(ValueError, "tagged manifest"):
+            release.publish(self.output)
+        self.assertEqual(self.uploads, [])
+
+    def test_multi_flavor_upload_and_receipt(self):
+        self.addon["release"]["curseforge"] = self.multi_config()
+        (self.root / "Example/Example.toc").write_text(
+            "## Interface: 16001, 120107\n## Version: 1.2.3\nMain.lua\n", encoding="utf-8"
+        )
+        self.setup_publish()
+        self.version_rows.append({"id": 100, "name": "12.1.7", "gameVersionTypeID": 517})
+        self.expected_version_ids = [99, 100]
+        release.publish(self.output)
+        self.version_rows = []  # A receipt must still allow recovery after catalog changes.
+        release.publish(self.output)
+        self.assertEqual(len(self.uploads), 1)
+        self.assertTrue(self.release["immutable"])
+
+    def test_missing_target_does_not_create_release_or_assets(self):
+        self.addon["release"]["curseforge"] = self.multi_config()
+        (self.root / "Example/Example.toc").write_text(
+            "## Interface: 16001, 120107\n## Version: 1.2.3\nMain.lua\n", encoding="utf-8"
+        )
+        self.setup_publish()
+        with patch.object(release, "find_release", return_value=None):
+            with self.assertRaisesRegex(ValueError, "No unambiguous"):
+                release.publish(self.output)
+        self.assertEqual(self.assets, [])
+        self.assertEqual(self.uploads, [])
+        self.assertFalse(any(method == "POST" for _, method, _ in self.calls))
+
+    def test_invalid_version_catalog_and_noncanonical_versions(self):
+        for rows in ({}, [None], "error"):
+            with self.assertRaisesRegex(ValueError, "version catalog"):
+                release.resolve_versions(rows, self.multi_config())
+        config = self.multi_config()
+        config["targets"][0]["game_versions"] = ["1.060.1", "1.60.01"]
+        with self.assertRaisesRegex(ValueError, "exact game version"):
+            addons.curseforge_targets(config)
+
     def test_release_channels(self):
         self.assertEqual(release.channel(self.addon, "1.2.3"), "release")
         self.assertEqual(release.channel(self.addon, "1.2.3-beta.1"), "beta")
@@ -152,7 +238,15 @@ class ReleaseTests(unittest.TestCase):
         self.assets, self.uploads = [], []
         self.release = {"id": 10, "body": "Release notes", "prerelease": False, "draft": True}
         self.calls = []
-        patch.object(release, "git", return_value="a" * 40).start()
+        self.version_rows = [{"id": 99, "name": "1.60.1", "gameVersionTypeID": 88568}]
+        self.expected_version_ids = [99]
+        self.tagged_registry = yaml.safe_dump({"schema": 1, "addons": [self.addon]})
+        self.tagged_manifest = (self.root / "Example/Example.toc").read_text(encoding="utf-8")
+        def git(*args):
+            if args[0] == "show":
+                return self.tagged_registry if args[1].endswith(":addons.yml") else self.tagged_manifest
+            return "a" * 40
+        patch.object(release, "git", side_effect=git).start()
         patch.object(release.subprocess, "run").start()
         patch.dict(os.environ, GITHUB_REPOSITORY="owner/repo", GITHUB_TOKEN="test-github", CURSE_FORGE_DEPLOYMENT_TOKEN="test-curseforge", RELEASE_TAG="Example/v1.2.3").start()
 
@@ -178,11 +272,11 @@ class ReleaseTests(unittest.TestCase):
                 self.assets[:] = [a for a in self.assets if a["id"] != int(url.rsplit("/", 1)[1])]
                 return None
             if url.endswith("/api/game/wow/versions"):
-                return [{"id": 99, "name": "1.60.1", "gameVersionTypeID": 88568}]
+                return self.version_rows
             if url.endswith("/upload-file"):
                 self.assertTrue(any(a["name"].startswith("curseforge-pending-") for a in self.assets))
                 self.assertEqual(header, "X-Api-Token")
-                self.assertIn(b'"gameVersions": [99]', payload)
+                self.assertIn(json.dumps({"gameVersions": self.expected_version_ids})[1:-1].encode(), payload)
                 self.assertIn(json.dumps({"changelog": self.release["body"]})[1:-1].encode(), payload)
                 self.uploads.append(url)
                 if timeout:

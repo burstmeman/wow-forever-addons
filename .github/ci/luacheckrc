@@ -26,6 +26,8 @@ read_globals = {
     "GetMinimapShape",
     "GetCursorPosition",
     "InCombatLockdown",
+    "issecretvalue",
+    "canaccesstable",
     "LibStub",
     "hooksecurefunc",
     "UISpecialFrames",

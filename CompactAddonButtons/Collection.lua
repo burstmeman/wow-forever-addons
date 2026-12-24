@@ -21,9 +21,7 @@ local function snapshot(button)
     return saved
 end
 
-local function canChange(entry)
-    return not InCombatLockdown() and not (entry.button.IsProtected and entry.button:IsProtected())
-end
+local function canChange(entry) return not InCombatLockdown() and ns.Compatibility.CanManage(entry.button) end
 
 local function placed(button, slot)
     if button:GetParent() ~= slot or button:GetNumPoints() ~= 1 then return false end
@@ -32,7 +30,12 @@ local function placed(button, slot)
 end
 
 function Collection.Anchor(entry)
-    if entry.changing or not entry.collected or not canChange(entry) then return end
+    if entry.changing or not entry.collected then return end
+    if not canChange(entry) then
+        entry.needsAnchor = true
+        return
+    end
+    entry.needsAnchor = nil
     local button = entry.button
     -- Hooks run after the other addon has already moved the button. If that
     -- call left it centered on its slot, there is nothing to write.
@@ -52,11 +55,11 @@ end
 
 function Collection.Release(entry)
     if not entry.collected or not canChange(entry) then return end
-    entry.changing, entry.collected = true, false
+    entry.changing, entry.collected, entry.needsAnchor = true, false, nil
     local button, saved = entry.button, entry.original
     button:SetParent(saved.parent)
     if entry.scaled then button:SetScale(saved.scale) end
-    entry.scaled = nil
+    entry.scaled, entry.needsSize = nil, nil
     -- Reparenting can change stacking order; restore it after the original parent.
     button:SetFrameStrata(saved.strata)
     button:SetFrameLevel(saved.level)
@@ -84,14 +87,26 @@ function Collection.Collect(entry, createSlot)
 end
 
 function Collection.Size(entry, factor)
-    if not entry.collected or not canChange(entry) or (factor == 1 and not entry.scaled) then return end
+    if not entry.collected then return end
+    if factor == 1 and not entry.scaled then
+        entry.needsSize = nil
+        return
+    end
+    if not canChange(entry) then
+        entry.needsSize = true
+        return
+    end
+    entry.needsSize = nil
     local scale = entry.original.scale * factor
     if entry.button:GetScale() ~= scale then entry.button:SetScale(scale) end
     entry.scaled = factor ~= 1
 end
 
-function Collection.Watch(entry)
+function Collection.Watch(entry, retry)
     for _, method in ipairs({ "SetPoint", "SetParent" }) do
-        hooksecurefunc(entry.button, method, function() Collection.Anchor(entry) end)
+        hooksecurefunc(entry.button, method, function()
+            Collection.Anchor(entry)
+            if entry.needsAnchor then retry() end
+        end)
     end
 end

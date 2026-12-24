@@ -7,7 +7,7 @@ there.
 
 ## Project map
 
-This is a monorepo of World of Warcraft: Forever addons. Each addon is one
+This is a monorepo of World of Warcraft addons. Each addon is one
 directory, with its own `.toc` version, tests, and release. There is no version
 for the repository as a whole. `addons.yml` lists paths, status, tests, security
 allowances, and CurseForge settings.
@@ -55,12 +55,12 @@ are saved variables. A player may still have the compatibility name.
 
 ## Supported game versions
 
-The client is World of Warcraft: Forever. CompactAddonButtons declares
-`## Interface: 16001`. CurseForge publication uses game version type `88568`
-and the exact version name `1.60.1` from that addon's `release` entry.
+CompactAddonButtons targets the current client branches listed in its README.
+The manifest Interface list must match the exact CurseForge targets in
+`addons.yml`.
 
-- Do not assume a retail, Classic, or other-flavor API exists. Check the
-  function on Forever before you use it.
+- Do not assume an API is shared between flavors. Check the client source
+  and API documentation for each supported branch before using it.
 - For WoW API questions, read
   <https://warcraft.wiki.gg/wiki/World_of_Warcraft_API>. Each function page
   lists the signature, the behavior, and the client flavors and patches that
@@ -88,6 +88,15 @@ model is described at
 - `Application.lua` records pending work and applies it on
   `PLAYER_REGEN_ENABLED`. Use that path. Do not touch a protected frame while
   combat lockdown is active.
+
+- On clients with secret values or object access constraints, check the
+  documented access and anchoring predicates before reading or moving a
+  foreign widget. Check secret API results before comparing, using them as
+  table keys, or persisting them. Feature-detect optional APIs; do not assume
+  only Retail exposes these restrictions.
+- If a foreign-widget hook defers layout work because of a temporary
+  restriction, retry it when access returns, even if discovery and settings
+  have not changed.
 
 ## Code conventions
 
@@ -158,7 +167,7 @@ are changing. For a fix, name the path that fails. Name the files and the rule
 the change has to keep. Keep facts, assumptions, and unknowns separate.
 
 - Find the entry point the game calls, who calls it, and who owns the state.
-  Check `.toc` order, saved-variable compatibility, and the Forever API. Calling
+  Check `.toc` order, saved-variable compatibility, and the supported client APIs. Calling
   an internal function yourself does not prove the game reaches it.
 - Follow the lifecycle you touched: load, login, scan, combat start, combat
   end, and saved-data recovery, whichever apply. For work that waits, name the
@@ -176,7 +185,7 @@ the change has to keep. Keep facts, assumptions, and unknowns separate.
 
 The local Lua harness is not the WoW client. The main local evidence is the
 source and the documented client contracts. Check the behavior in World of
-Warcraft: Forever when you can. When you cannot, say which in-game behavior is
+Warcraft clients when you can. When you cannot, say which in-game behavior is
 still unchecked. Do not write as if a test covered that gap.
 
 `CompactAddonButtons/tests/wow_mock.lua` is the small UI double for this
@@ -212,7 +221,7 @@ Also check the edges you touched:
 - A shared `.github/` change: CI selects every addon.
 
 Pull request CI runs the registry tests, the addon suite, Luacheck, secret
-scanning, and workflow analysis. It does not load the addon in the Forever
+scanning, and workflow analysis. It does not load the addon in a real WoW
 client, so it cannot prove frame strata, protected-frame behavior, or real
 minimap discovery. Do not say a check passed unless you ran it, or GitHub
 shows it as passed.
