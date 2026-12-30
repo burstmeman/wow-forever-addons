@@ -14,7 +14,6 @@ for _, method in ipairs({
     "SetVertexColor",
     "SetJustifyH",
     "SetHitRectInsets",
-    "SetTextColor",
     "SetAutoFocus",
     "SetMaxLetters",
     "SetOwner",
@@ -121,8 +120,14 @@ function methods:GetUnboundedStringWidth()
     return #chars * size / 2
 end
 function methods:GetText() return self.value or "" end
+function methods:SetTextColor(...) self.color = { ... } end
 function methods:SetChecked(value) self.checked = value end
-function methods:SetEnabled(enabled) self.enabled = enabled and true or false end
+function methods:SetEnabled(enabled)
+    local changed = self:IsEnabled() ~= (enabled and true or false)
+    self.enabled = enabled and true or false
+    local handler = self.scripts[enabled and "OnEnable" or "OnDisable"]
+    if changed and handler then handler(self) end
+end
 function methods:IsEnabled() return self.enabled ~= false end
 function methods:GetChecked() return self.checked end
 function methods:SetJustifyH(value) self.justifyH = value end
