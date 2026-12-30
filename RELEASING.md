@@ -70,40 +70,42 @@ python .github/ci/next_release.py sync
 CI fails if the dropdown is stale. An addon with no release settings can still
 be in the registry. It cannot open a release request until those settings exist.
 
-## Automatic client compatibility updates
+## Client version notifications and compatibility updates
 
-Every day at 07:23 UTC, the same workflow checks the stable client versions
-from the public Blizzard version CDN, following the approach used by
-[TOC Interface Updater](https://github.com/p3lim/toc-interface-updater).
-It opens a patch release PR only if a tracked client advances. No new PR,
-tag or upload is created for unchanged or older CDN versions.
+Every Monday at 07:23 UTC, the separate **Check live WoW client versions**
+workflow checks full stable build numbers from the public Blizzard version
+CDN. It compares them to the last reviewed `tests/wow_contracts.json` build
+for each configured client. A strictly newer build opens one GitHub tracking
+issue per addon/flavor/build, including same-patch build changes. Existing
+issues with the same title or durable marker (including closed issues) are
+not reopened, duplicated, or updated. An unchanged or older build does
+nothing. The workflow only has `issues: write` and `contents: read`; it does
+not compare source APIs, run the simulator, open release PRs, bump versions,
+tag, or upload. Run it manually on `main` if an immediate check is needed.
 
-The opt-in `curseforge.keep_versions: 2` keeps up to two known versions per
-flavor (the new version and the most recent previously supported version
-within the same major). It never invents historical patches. A new major
-version replaces the previous major's versions; review the functional
-compatibility before merging. Existing versions are not pruned while the
-live client stays unchanged. Set the value to 1–5, or remove it to manage
-that addon's targets manually. Only explicitly configured flavors are tracked.
+When preparing a release, leave **Refresh supported live WoW client versions**
+enabled to update the selected addon's target versions as part of the manual
+release PR. The opt-in `curseforge.keep_versions` specifies how many known
+versions to retain per flavor, within the current major. It never invents
+historical patches or downgrades on CDN lag. CompactAddonButtons uses `1` and
+tracks exactly the current Forever, Retail and MoP patch versions.
 
 `addons.yml` is the authoritative list of supported versions. The generated
-TOC Interface list and CurseForge targets must agree. Each PR records its
-observed CDN versions in the release request so finalization is deterministic
-and does not contact the CDN again. The PR and release build both enforce the live API-contract and headless
-compatibility gates described in [CI.md](CI.md#client-compatibility-gate).
-CompactAddonButtons tracks exactly one current version of each of Forever,
-Retail, and MoP. The daily CI run checks the full build even if the patch and
-Interface have not changed. A missing mirror build or relevant contract drift
-blocks publication. A normal release without a version refresh does not
-bypass the compatibility gate.
-If the CDN is unavailable, the scheduled check fails without publishing;
-a manual release with refresh disabled remains available.
+TOC Interface list and CurseForge targets must agree. Each release PR records
+its observed patch versions in the release request so finalization is
+deterministic. Applicable PR CI and release build both enforce the live
+API-contract and headless compatibility gates described in
+[CI.md](CI.md#client-compatibility-gate). A missing or mismatched mirror build,
+stale target patch, unavailable CDN, or relevant contract drift blocks
+publication. A tracking issue means a new build was observed, not necessarily
+an API break. An unchanged relevant contract allows a new full build within
+its configured patch without updating the lock. A normal release without
+refresh does not bypass the compatibility gate.
 
-The product mapping uses US live data for Forever, Retail, progression
-Classic, Era and Anniversary, and CN for Titan Reforged. No PTR or beta
-products are polled. CurseForge can add a game version later than Blizzard:
-an exact catalog miss fails before upload, and the same release can be
-retried once the catalog catches up.
+The product mapping uses US live data for Forever, Retail and MoP. No PTR or
+beta products are polled. CurseForge can add a game version later than
+Blizzard: an exact catalog miss fails before upload, and the same release can
+be retried once the catalog catches up.
 
 ## Configuration
 

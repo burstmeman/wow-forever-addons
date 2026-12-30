@@ -1,8 +1,6 @@
 name: Next addon version
 
 on:
-  schedule:
-    - cron: "23 7 * * *"
   workflow_dispatch:
     inputs:
       addon:
@@ -42,7 +40,7 @@ concurrency:
 jobs:
   request:
     name: Prepare version bump PR
-    if: (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -65,12 +63,7 @@ jobs:
           BUMP_INPUT: ${{ inputs.bump }}
           NOTES_INPUT: ${{ inputs.notes }}
           REFRESH_INPUT: ${{ inputs.refresh }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            python .github/ci/next_release.py refresh
-          else
-            python .github/ci/next_release.py request
-          fi
+        run: python .github/ci/next_release.py request
 
   finalize:
     name: Tag merged release PR

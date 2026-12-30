@@ -61,9 +61,13 @@ Which addon gets tested:
 
 Addons with `tests.compatibility: true` must have a reviewed
 `tests/wow_contracts.json` and `tests/headless_spec.lua`. CI and the release
-build require both gates, including the actual minified ZIP. The daily CI run
-also checks for full live build changes even when the Interface value stays
-unchanged.
+build require both gates, including the actual minified ZIP. There is no
+scheduled full CI. The lightweight weekly `Check live WoW client versions`
+workflow only compares full live build numbers with the reviewed lock. It
+opens at most one tracking issue per addon/flavor/new build, checking closed
+and open issues alike. It does not fetch UI source, run headless tests, or
+prepare a release. Contract comparison and headless tests run in regular CI
+for selected addons and in the release build.
 
 - `wow_contracts.py verify --addon CompactAddonButtons` reads the stable
   Blizzard CDN's complete build number and checks that the matching current

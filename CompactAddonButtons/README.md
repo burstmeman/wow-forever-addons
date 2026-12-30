@@ -11,8 +11,9 @@ A drawer for minimap buttons in World of Warcraft. It does not need other addons
 - Mists of Pandaria Classic
 
 Exact supported versions are maintained in [the release registry](../addons.yml)
-and [the addon manifest](CompactAddonButtons.toc). Compatibility updates are
-automatically proposed when a tracked client advances. The shared addon skips
+and [the addon manifest](CompactAddonButtons.toc). New full client builds are
+tracked by weekly GitHub issues; compatibility changes are reviewed before a
+release. The shared addon skips
 protected, forbidden and secret-aspect frames rather than attempting to bypass
 client restrictions. CI verifies the selected live build API contracts and executes the packaged
 addon in three pinned headless UI simulator profiles; see [CI.md](../CI.md#client-compatibility-gate).
