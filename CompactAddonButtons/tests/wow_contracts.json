@@ -1,0 +1,2507 @@
+{
+  "inventory": {
+    "events": [
+      "ADDON_LOADED",
+      "PLAYER_LOGIN",
+      "PLAYER_REGEN_DISABLED",
+      "PLAYER_REGEN_ENABLED"
+    ],
+    "globals": [
+      "CreateFrame",
+      "GameTooltip",
+      "GetCursorPosition",
+      "GetLocale",
+      "GetMinimapShape",
+      "InCombatLockdown",
+      "LibStub",
+      "Minimap",
+      "MinimapBackdrop",
+      "UIParent",
+      "UISpecialFrames",
+      "canaccesstable",
+      "hooksecurefunc",
+      "issecretvalue"
+    ],
+    "methods": [
+      "AddLine",
+      "ClearAllPoints",
+      "ClearFocus",
+      "CreateFontString",
+      "CreateRadio",
+      "CreateTexture",
+      "EnableMouse",
+      "GenerateMenu",
+      "GetButtonList",
+      "GetCenter",
+      "GetChecked",
+      "GetChildren",
+      "GetEffectiveScale",
+      "GetFont",
+      "GetFrameLevel",
+      "GetFrameStrata",
+      "GetHeight",
+      "GetMinimapButton",
+      "GetName",
+      "GetNormalTexture",
+      "GetNumPoints",
+      "GetParent",
+      "GetPoint",
+      "GetRegions",
+      "GetScale",
+      "GetScript",
+      "GetTexCoord",
+      "GetText",
+      "GetTexture",
+      "GetThumbTexture",
+      "GetUnboundedStringWidth",
+      "GetValue",
+      "GetVerticalScroll",
+      "GetWidth",
+      "HasAccessConstraints",
+      "HasAnyForbiddenAspects",
+      "HasAnySecretAspect",
+      "HasFixedFrameLevel",
+      "HasFixedFrameStrata",
+      "HasSecretValues",
+      "Hide",
+      "HookScript",
+      "IsAnchoringRestricted",
+      "IsAnchoringSecret",
+      "IsEnabled",
+      "IsForbidden",
+      "IsObjectType",
+      "IsProtected",
+      "IsShown",
+      "RegisterEvent",
+      "RegisterForClicks",
+      "RegisterForDrag",
+      "SetAutoFocus",
+      "SetBackdrop",
+      "SetBackdropBorderColor",
+      "SetBackdropColor",
+      "SetChecked",
+      "SetClampedToScreen",
+      "SetEnabled",
+      "SetFixedFrameLevel",
+      "SetFixedFrameStrata",
+      "SetFont",
+      "SetFrameLevel",
+      "SetFrameStrata",
+      "SetHeight",
+      "SetHighlightTexture",
+      "SetHitRectInsets",
+      "SetJustifyH",
+      "SetMaxLetters",
+      "SetMaxLines",
+      "SetMinMaxValues",
+      "SetMovable",
+      "SetOrientation",
+      "SetOwner",
+      "SetParent",
+      "SetPoint",
+      "SetScale",
+      "SetScript",
+      "SetScrollChild",
+      "SetShown",
+      "SetSize",
+      "SetTexCoord",
+      "SetText",
+      "SetTextColor",
+      "SetTexture",
+      "SetThumbTexture",
+      "SetValue",
+      "SetValueStep",
+      "SetVertexColor",
+      "SetVerticalScroll",
+      "SetWidth",
+      "SetWordWrap",
+      "SetupMenu",
+      "Show",
+      "StartMoving",
+      "StopMovingOrSizing"
+    ],
+    "templates": [
+      "BackdropTemplate",
+      "GameFontDisable",
+      "GameFontDisableSmall",
+      "GameFontHighlight",
+      "GameFontNormal",
+      "GameFontNormalLarge",
+      "InputBoxTemplate",
+      "UICheckButtonTemplate",
+      "UIPanelButtonTemplate",
+      "UIPanelCloseButton",
+      "UIPanelScrollFrameTemplate",
+      "WowStyle1DropdownTemplate"
+    ]
+  },
+  "profiles": {
+    "517": {
+      "build": "12.1.7.71586",
+      "contract": {
+        "api": {
+          "ADDON_LOADED": {
+            "AddOnsDocumentation.lua:AddonLoaded": [
+              "c4dcbf25959ccc0187ace23c4c2275681c35213aa3cb7474bcef42592f5dcbf4"
+            ]
+          },
+          "ClearAllPoints": {
+            "SimpleLineAPIDocumentation.lua:ClearAllPoints": [
+              "46d404fcea481fb4bcb22943f20dc1999d3196ad23692c6cdf88caa13e82e862"
+            ],
+            "SimpleScriptRegionResizingAPIDocumentation.lua:ClearAllPoints": [
+              "5ff1b03058221d401a24cf2eb4aef18aaed67d53fc00f99da2f632d1cc7ad36f"
+            ]
+          },
+          "ClearFocus": {
+            "FrameAPISimpleCheckoutDocumentation.lua:ClearFocus": [
+              "fbd025f60f9e2ec25b42d528aa1697c6485b450b89e414d981ac3d0f5b0155b5"
+            ],
+            "SimpleBrowserAPIDocumentation.lua:ClearFocus": [
+              "fbd025f60f9e2ec25b42d528aa1697c6485b450b89e414d981ac3d0f5b0155b5"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:ClearFocus": [
+              "f8d656ed9b4c1cea23c886de84d57a8ff4cfd2093d227d3fc7d327be21822486"
+            ],
+            "TargetScriptDocumentation.lua:ClearFocus": [
+              "9b036221e8fd93a5ee4c43b10104d0630b9d4d0ccad07d52ee57cc33e29e7ed2"
+            ]
+          },
+          "CreateFontString": {
+            "SimpleFrameAPIDocumentation.lua:CreateFontString": [
+              "23f501d4f18d879bae5d8eb8db482a33605bda1f952e5800514e8b5f5a794a27"
+            ]
+          },
+          "CreateTexture": {
+            "SimpleFrameAPIDocumentation.lua:CreateTexture": [
+              "042c091f26a6cd6d00a63377e872dbb6cf2c5bd39b5433be2bd06e98411cc6e4"
+            ]
+          },
+          "EnableMouse": {
+            "SimpleScriptRegionAPIDocumentation.lua:EnableMouse": [
+              "085de5d6530eb4ab5ce8d039e1b6f58751eeae100b81d88694846b230ff56254"
+            ]
+          },
+          "GetCenter": {
+            "SimpleScriptRegionAPIDocumentation.lua:GetCenter": [
+              "98b6794189b54daafcd1d1e26ab723937386fe1821964da372b9b09a6d45daaf"
+            ]
+          },
+          "GetChecked": {
+            "SimpleCheckboxAPIDocumentation.lua:GetChecked": [
+              "1108b5174fe569e63e1404d486b3694782d82b1ef5cb51d53c1220507798ea02"
+            ]
+          },
+          "GetChildren": {
+            "SimpleFrameAPIDocumentation.lua:GetChildren": [
+              "c892cc4d342b64f37957fd49a0b7569a9d080769042be05a4c29b7f349ccc899"
+            ]
+          },
+          "GetCursorPosition": {
+            "InputDocumentation.lua:GetCursorPosition": [
+              "94ea8097f2aa507d32357e5e053ef0534f35c485bdd11c7a732db9cf4fd71596"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:GetCursorPosition": [
+              "a22c3d769ad97bbdddab15b5a0de24b2335b9919809e2f5f7511e38c2fad418b"
+            ]
+          },
+          "GetEffectiveScale": {
+            "SimpleFrameAPIDocumentation.lua:GetEffectiveScale": [
+              "55d473bf3ebbe5a68e33ea03ca306d62db84b4790a4f98512e5f96a5e1b2062d"
+            ],
+            "SimpleRegionAPIDocumentation.lua:GetEffectiveScale": [
+              "55d473bf3ebbe5a68e33ea03ca306d62db84b4790a4f98512e5f96a5e1b2062d"
+            ]
+          },
+          "GetFont": {
+            "SimpleEditBoxAPIDocumentation.lua:GetFont": [
+              "6b865eef50083198fc73d267e559976359d054c9e6d9d2b4640db68773cedd07"
+            ],
+            "SimpleFontAPIDocumentation.lua:GetFont": [
+              "d66b6df4e8e3e69f3583adb84f23ce25a345a42a287ea6f357365a36041d6402"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:GetFont": [
+              "c15b905130dad7b9358e99ef115bc3354b89709d04f1dc7e801c6079b0fece2f"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:GetFont": [
+              "f22502c71aaa383843efb429ae895e8aee441cd4fd5bd04af302b3eee040b976"
+            ],
+            "SimpleMessageFrameAPIDocumentation.lua:GetFont": [
+              "d66b6df4e8e3e69f3583adb84f23ce25a345a42a287ea6f357365a36041d6402"
+            ]
+          },
+          "GetFrameLevel": {
+            "SimpleFrameAPIDocumentation.lua:GetFrameLevel": [
+              "8c3ff88d72bb69785c51ac183f6c5db6f3ec4f3cc28a2e1cace5b83fb32f61bf"
+            ]
+          },
+          "GetFrameStrata": {
+            "SimpleFrameAPIDocumentation.lua:GetFrameStrata": [
+              "ea7bece800ea8bed23cebcb6a58a6c579b30620b9e0af0ff7b1eee2ad88e4181"
+            ]
+          },
+          "GetHeight": {
+            "SimpleScriptRegionAPIDocumentation.lua:GetHeight": [
+              "b66da15c6070d8c25f766a9bbb198bcbc989267ea648c4a37a310d140edccfb6"
+            ]
+          },
+          "GetLocale": {
+            "LocaleDocumentation.lua:GetLocale": [
+              "6f66a1a591202e3d7454997fdd27caa481c5bab14531175d72eec0130ec8eecd"
+            ],
+            "LuaLocaleContextAPIDocumentation.lua:GetLocale": [
+              "04ed1b258b4137d1aeb9bacacd8da5e8a6c21405b4a39d26bb196bf2478eb3a2"
+            ]
+          },
+          "GetName": {
+            "ContributionCollectorDocumentation.lua:GetName": [
+              "f376987134bd81469e332f637e3481a2c1cdb6e36bb9175396e206bccc7b8ab6"
+            ],
+            "PetBattlesDocumentation.lua:GetName": [
+              "fb27c26489d0c4119caa4e1a8ee7e3a0a2ea8702fcadddb96874fa19672214e1"
+            ],
+            "PlayerLocationDocumentation.lua:GetName": [
+              "0a138674256d8f9f1c1a29969abf99a520523f933144c0a90b44b607317a7397"
+            ],
+            "SimpleFrameScriptObjectAPIDocumentation.lua:GetName": [
+              "b453a9c80a075c63f9b5ac1f09044a8996a14b0a6b20e0a8a351b82b51ffb43c"
+            ]
+          },
+          "GetNormalTexture": {
+            "SimpleButtonAPIDocumentation.lua:GetNormalTexture": [
+              "d80f768609deab185bb8308f56f7edf4cc0f6b194a8df88c86e6b3ce98bfaf67"
+            ]
+          },
+          "GetNumPoints": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:GetNumPoints": [
+              "7a6739c4c2dec5ff5bf282f18904da420c157e7110278a033f28610bbdf90ada"
+            ]
+          },
+          "GetParent": {
+            "SimpleObjectAPIDocumentation.lua:GetParent": [
+              "b8f9f2aa59e669d5d5c3494ee1d177e16fc75ca3992a3f85ced8f6670cea7e10"
+            ]
+          },
+          "GetPoint": {
+            "LuaColorCurveObjectAPIDocumentation.lua:GetPoint": [
+              "e69a99b3f83ee788dbfe2fd4b20183776bd30352366e7c7265f2536604b68d33"
+            ],
+            "LuaCurveObjectAPIDocumentation.lua:GetPoint": [
+              "6123d9d2abc9b890d24bfc53e5ce4cde524516832dfe920d53af0df1fdbc2966"
+            ],
+            "SimpleScriptRegionResizingAPIDocumentation.lua:GetPoint": [
+              "876b1e82063d75b0ab16a4263b1a9fc7e431bf2e4bcec2e7049442933f7d6a83"
+            ]
+          },
+          "GetRegions": {
+            "SimpleFrameAPIDocumentation.lua:GetRegions": [
+              "ca266a3f699beecc3e37948eb8f6f1b698755c5fa070a9f57fa1b351f3bef723"
+            ]
+          },
+          "GetScale": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:GetScale": [
+              "58ba7d177c02e856694e306a72307543fe484810d10e6d36c6065094b4f756c2"
+            ],
+            "SimpleAnimScaleAPIDocumentation.lua:GetScale": [
+              "1b2f0d8c6dbd492cea362b8810634895acea4233f770f6051136f29e7a8d7703"
+            ],
+            "SimpleFrameAPIDocumentation.lua:GetScale": [
+              "4692b5615a3455289bb65e2839483e0956c0074cf992fd832d95f972aa21050c"
+            ],
+            "SimpleRegionAPIDocumentation.lua:GetScale": [
+              "ae3271a712aaf4579819fece9f39727567dd2e920cadc5c461799fb82dcdd665"
+            ]
+          },
+          "GetScript": {
+            "SimpleAnimAPIDocumentation.lua:GetScript": [
+              "204cae98ffb671423395dac0115b886785ccba7fc517a546fc4c7bb769eb5ad2"
+            ],
+            "SimpleAnimGroupAPIDocumentation.lua:GetScript": [
+              "204cae98ffb671423395dac0115b886785ccba7fc517a546fc4c7bb769eb5ad2"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:GetScript": [
+              "204cae98ffb671423395dac0115b886785ccba7fc517a546fc4c7bb769eb5ad2"
+            ]
+          },
+          "GetTexCoord": {
+            "SimpleTextureBaseAPIDocumentation.lua:GetTexCoord": [
+              "d5d24345137bd92b0904913b8fbd9185429eb6964688759fbac46793d8aed722"
+            ]
+          },
+          "GetText": {
+            "GossipInfoDocumentation.lua:GetText": [
+              "090fe0ad8968745d01bbc64004c8eba16302d92115aa09c02d747ed58beec7d6"
+            ],
+            "SimpleButtonAPIDocumentation.lua:GetText": [
+              "70cc36e9beefdf1f98597b5925fc3f4ddf46bfbb0874309a92fb8261e5914814"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:GetText": [
+              "70cc36e9beefdf1f98597b5925fc3f4ddf46bfbb0874309a92fb8261e5914814"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:GetText": [
+              "70cc36e9beefdf1f98597b5925fc3f4ddf46bfbb0874309a92fb8261e5914814"
+            ]
+          },
+          "GetTexture": {
+            "SimpleTextureBaseAPIDocumentation.lua:GetTexture": [
+              "afa238d5f3eb92a7b0d0adc9291d02db9b760e76fe1593cc538e0e9b36ae1b4f"
+            ]
+          },
+          "GetThumbTexture": {
+            "SimpleSliderAPIDocumentation.lua:GetThumbTexture": [
+              "668f63272ec7133fe36886a86da255b8bfeaadc8ccbd6bcd366b9e8df1655b3f"
+            ]
+          },
+          "GetUnboundedStringWidth": {
+            "SimpleFontStringAPIDocumentation.lua:GetUnboundedStringWidth": [
+              "05688a666f4bea33b92956793eee8bfb28d9d839536f3289b5d4a4784d5389f9"
+            ]
+          },
+          "GetValue": {
+            "SimpleSliderAPIDocumentation.lua:GetValue": [
+              "2c01839f2d4f926159881ab7ff18075f222bc5e5d70fc54f68bd9026fb7912f9"
+            ],
+            "SimpleStatusBarAPIDocumentation.lua:GetValue": [
+              "a1c7f503419dc315c00364b7e5ab2babea2bc3fc59828b997131c9e37dcd98af"
+            ]
+          },
+          "GetVerticalScroll": {
+            "SimpleScrollFrameAPIDocumentation.lua:GetVerticalScroll": [
+              "584bc9961e6488a1d2c2e095df5ea8455a2e2b591355d81a299ee78f9f1698fe"
+            ]
+          },
+          "GetWidth": {
+            "SimpleScriptRegionAPIDocumentation.lua:GetWidth": [
+              "b4d83094c1116425b6450f4720374651549953e41b9fae45db99cded4ed61977"
+            ]
+          },
+          "HasAccessConstraints": {
+            "SimpleFrameScriptObjectAPIDocumentation.lua:HasAccessConstraints": [
+              "5c4f94d9195d6c9cab5480ea7cf9baff7c63f6963722f56d1f017595006e9117"
+            ]
+          },
+          "HasAnyForbiddenAspects": {
+            "SimpleFrameScriptObjectAPIDocumentation.lua:HasAnyForbiddenAspects": [
+              "63e05665d86424f38dacd4d7cb60caa848e41f980609db065742e3d3f87f5ac9"
+            ]
+          },
+          "HasAnySecretAspect": {
+            "SimpleFrameScriptObjectAPIDocumentation.lua:HasAnySecretAspect": [
+              "d1d8999394372c55791c5ec9da5527247f43c53add47c1acdd9d2f37343a4e36"
+            ]
+          },
+          "HasFixedFrameLevel": {
+            "SimpleFrameAPIDocumentation.lua:HasFixedFrameLevel": [
+              "642c6e6f055cfe2a4d45baedbeb55f9fc2440431a5ef9bfe8dcc04fd6dd9d35c"
+            ]
+          },
+          "HasFixedFrameStrata": {
+            "SimpleFrameAPIDocumentation.lua:HasFixedFrameStrata": [
+              "54c5292adda4f319a732a749280c2fedee88291b9130870a61811cbd3b1fd74d"
+            ]
+          },
+          "HasSecretValues": {
+            "DurationTextBindingObjectAPIDocumentation.lua:HasSecretValues": [
+              "451fe60cafae55591795a2a2b0f0d0100c1d2df0f993ea4c1633e73aa1d88a15"
+            ],
+            "LuaCurveObjectBaseAPIDocumentation.lua:HasSecretValues": [
+              "47f2bafb11b8b9d15dadfad8565bf8140c8b1c5e7b8b64d226c2d19aa0724415"
+            ],
+            "LuaDurationObjectAPIDocumentation.lua:HasSecretValues": [
+              "c38668a549d7078114168f3ababa9ee572ce801e15679b3db959ecf6843b0673"
+            ],
+            "SimpleFrameScriptObjectAPIDocumentation.lua:HasSecretValues": [
+              "8f5174eaf8e037b2538dae73a577803c8babf95ade48c41869067ee5c683aeb5"
+            ],
+            "UnitHealPredictionCalculatorAPIDocumentation.lua:HasSecretValues": [
+              "19948ad772a29d8fe9d9425710d0e728bae59ec53a81821baf29a0fdb1f6e1e2"
+            ]
+          },
+          "Hide": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:Hide": [
+              "338a838dca78e36bea0ad99a5a32e3e4ee75382b8581cf36053fa4a060500dac"
+            ],
+            "SimpleFrameAPIDocumentation.lua:Hide": [
+              "87219f72ce66adcf4ea7926fabd64719e524d0f6dc2272dc9ecd2d9c0c7c97a4"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:Hide": [
+              "338a838dca78e36bea0ad99a5a32e3e4ee75382b8581cf36053fa4a060500dac"
+            ]
+          },
+          "HookScript": {
+            "SimpleAnimAPIDocumentation.lua:HookScript": [
+              "06b2a43b2c6600ac2faa04ba7c840457669b7eb55f4bb8353a79e5b59f3c39db"
+            ],
+            "SimpleAnimGroupAPIDocumentation.lua:HookScript": [
+              "06b2a43b2c6600ac2faa04ba7c840457669b7eb55f4bb8353a79e5b59f3c39db"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:HookScript": [
+              "06b2a43b2c6600ac2faa04ba7c840457669b7eb55f4bb8353a79e5b59f3c39db"
+            ]
+          },
+          "InCombatLockdown": {
+            "RestrictedActionsDocumentation.lua:InCombatLockdown": [
+              "68a0e4992cb926e4f4e423ae53edc2dfd3ccf2f8f3c799686689690502af2f49"
+            ]
+          },
+          "IsAnchoringRestricted": {
+            "SimpleScriptRegionAPIDocumentation.lua:IsAnchoringRestricted": [
+              "95ca52f6383c5951f7b0df9623a4d7e66f49ce30df0781c462c175e850aee3ec"
+            ]
+          },
+          "IsAnchoringSecret": {
+            "SimpleScriptRegionAPIDocumentation.lua:IsAnchoringSecret": [
+              "006a4867d3491e708ebbc102f67b6655463d999663ffaeac7a3b89fb37f4217b"
+            ]
+          },
+          "IsEnabled": {
+            "AddOnProfilerDocumentation.lua:IsEnabled": [
+              "ca6571419112968d6e8028dcb88f62cd649097401fb9aecabd1bf00fff0c9285"
+            ],
+            "ClubDocumentation.lua:IsEnabled": [
+              "36d4de3eabb311144d1b9a04a835a68b20cfa72fffd25a370d8f6a897ce6ca19"
+            ],
+            "ClubFinderDocumentation.lua:IsEnabled": [
+              "de344ef7e77aef2aa6d8c19e95a68db6f7de567df12a89e32ce10491536e6150"
+            ],
+            "CombatAudioAlertDocumentation.lua:IsEnabled": [
+              "de344ef7e77aef2aa6d8c19e95a68db6f7de567df12a89e32ce10491536e6150"
+            ],
+            "DiscordDocumentation.lua:IsEnabled": [
+              "a6b039ed4afd1e89a38833eea0c607c97f0b834820c24ced2b00fa7aa60d0757"
+            ],
+            "DurationTextBindingObjectAPIDocumentation.lua:IsEnabled": [
+              "8205b79588095151d37040149889033cbc4ae1ac231de09c1b2be8272d953cca"
+            ],
+            "GamePadDocumentation.lua:IsEnabled": [
+              "a6b039ed4afd1e89a38833eea0c607c97f0b834820c24ced2b00fa7aa60d0757"
+            ],
+            "PhotoSharingUIDocumentation.lua:IsEnabled": [
+              "a6b039ed4afd1e89a38833eea0c607c97f0b834820c24ced2b00fa7aa60d0757"
+            ],
+            "SimpleButtonAPIDocumentation.lua:IsEnabled": [
+              "0b4fb4cfb4e5b4adea353fd9eebc0c6dd92f51bcd8d09e820cba2056a0c8cffd"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:IsEnabled": [
+              "afcc0b420fbaeaad23047eb9785578669cee2c63ad02f6acf279c05de729d6fe"
+            ],
+            "SimpleSliderAPIDocumentation.lua:IsEnabled": [
+              "1939981df4ff17ece40753d48ac7b95704f4709a2d68714bf9251bcf4836b46d"
+            ],
+            "StorePublicUIDocumentation.lua:IsEnabled": [
+              "a6b039ed4afd1e89a38833eea0c607c97f0b834820c24ced2b00fa7aa60d0757"
+            ],
+            "VoiceChatDocumentation.lua:IsEnabled": [
+              "de344ef7e77aef2aa6d8c19e95a68db6f7de567df12a89e32ce10491536e6150"
+            ]
+          },
+          "IsForbidden": {
+            "SimpleFrameScriptObjectAPIDocumentation.lua:IsForbidden": [
+              "2ceec70a553149d6e7e9b9eb9e0375f5c810d2df9f62bc8ce08762c55dd93959"
+            ]
+          },
+          "IsObjectType": {
+            "SimpleFrameScriptObjectAPIDocumentation.lua:IsObjectType": [
+              "c77949dde82ab7c9bc4acc1a22358345fc77c34cadec15f42179a7a32da05084"
+            ]
+          },
+          "IsProtected": {
+            "SimpleScriptRegionAPIDocumentation.lua:IsProtected": [
+              "ce745a4bdc3b547047d984c5a9272535503dc146272a6fd4b88466c1f404edd0"
+            ]
+          },
+          "IsShown": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:IsShown": [
+              "00747467da69abff868475e8f6860a29d7af32e2bc9e49b0151c76b43fa64d21"
+            ],
+            "SimpleFrameAPIDocumentation.lua:IsShown": [
+              "1a20de392550568c5db87d29a0620a5fdfad7771e0ed53aeeb7b17addd36d16a"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:IsShown": [
+              "1a20de392550568c5db87d29a0620a5fdfad7771e0ed53aeeb7b17addd36d16a"
+            ]
+          },
+          "PLAYER_LOGIN": {
+            "SystemDocumentation.lua:PlayerLogin": [
+              "3c32890d702011442af0f4587fa4a0ba76b3af73dc00e37d153f4e47cf7f21fa"
+            ]
+          },
+          "PLAYER_REGEN_DISABLED": {
+            "UnitDocumentation.lua:PlayerRegenDisabled": [
+              "51553c1546bffae9b1ccdae546ee5fcf4fb732a932a983f6579946380e2731c7"
+            ]
+          },
+          "PLAYER_REGEN_ENABLED": {
+            "UnitDocumentation.lua:PlayerRegenEnabled": [
+              "19417b924de1f9815338f195860bccfac716e6d5f1d7485283d022343610fb9a"
+            ]
+          },
+          "RegisterEvent": {
+            "SimpleFrameAPIDocumentation.lua:RegisterEvent": [
+              "ebe0baf6980a2112a4bcb925f395baf67c213349506a96529238795669ac22e4"
+            ]
+          },
+          "RegisterForClicks": {
+            "SimpleButtonAPIDocumentation.lua:RegisterForClicks": [
+              "7969e25477435bc51ee83e458fb208c03f49d721bf84d47b8bf1d779415a7f6e"
+            ]
+          },
+          "RegisterForDrag": {
+            "SimpleFrameAPIDocumentation.lua:RegisterForDrag": [
+              "2d6bb8a5fcd01890f6bd13070de327f7a6cba0b41d04a1a2dd2c4904f7ab589d"
+            ]
+          },
+          "SetAutoFocus": {
+            "SimpleEditBoxAPIDocumentation.lua:SetAutoFocus": [
+              "f5613ad426e72c8c40e89bbc4ac76dbbbd6aeb31c8bcb3a37f75b3c1f8ea7e3d"
+            ]
+          },
+          "SetChecked": {
+            "SimpleCheckboxAPIDocumentation.lua:SetChecked": [
+              "371e83e5c6c0f060341079ce74421baa5e5ff4b508aa1e19c3e0e5a78625deb0"
+            ]
+          },
+          "SetClampedToScreen": {
+            "SimpleFrameAPIDocumentation.lua:SetClampedToScreen": [
+              "e5801a41687c9e3e8ad573e19c166f9bc5e6fc1d1f13d707af29fd9b5ff69ab4"
+            ]
+          },
+          "SetEnabled": {
+            "DurationTextBindingObjectAPIDocumentation.lua:SetEnabled": [
+              "d87a7b562449b9432a2ab18d60f343131cc75cddbd4fa7aa3f6cb12a835df40c"
+            ],
+            "SimpleButtonAPIDocumentation.lua:SetEnabled": [
+              "d7e02559037f3a9d5b23104c3e00ec387169464305c4b8e176264b3d959474dc"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:SetEnabled": [
+              "806fd795c191ff42878952e653e014f51d385780679b04e864c2020287758d29"
+            ],
+            "SimpleSliderAPIDocumentation.lua:SetEnabled": [
+              "a520cf539ce75b8758ea3e3700402c888dcd2e200d9306d627d2cfd7c94c859f"
+            ]
+          },
+          "SetFixedFrameLevel": {
+            "SimpleFrameAPIDocumentation.lua:SetFixedFrameLevel": [
+              "9d99b92d4af94a6e01abb29315f1cd1934aa2ea4676c4cea0438ea4e6b86dd4d"
+            ]
+          },
+          "SetFixedFrameStrata": {
+            "SimpleFrameAPIDocumentation.lua:SetFixedFrameStrata": [
+              "386efea5aaa34d8ef44b22a9cb5c947e8027c3687beaeb45102546f824b344a8"
+            ]
+          },
+          "SetFont": {
+            "SimpleEditBoxAPIDocumentation.lua:SetFont": [
+              "2677d132d1a3ad0bedbbda65d42cdc394a16b6ffb048cfbedd7ab31aaebbb34a"
+            ],
+            "SimpleFontAPIDocumentation.lua:SetFont": [
+              "2b05ca161701ce492b6302786ad4a587ce064e580cd7e4e0ce831e983dcf2d98"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:SetFont": [
+              "3b05a4bfcef00df68c0f8635abee19baaf2694769526a446d5d4148393190478"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:SetFont": [
+              "19c9e1ff2d64d6ff7a2b7e2ed64ba2c95b386f217d026a3fd868f9e2d610da40"
+            ],
+            "SimpleMessageFrameAPIDocumentation.lua:SetFont": [
+              "2b05ca161701ce492b6302786ad4a587ce064e580cd7e4e0ce831e983dcf2d98"
+            ]
+          },
+          "SetFrameLevel": {
+            "SimpleFrameAPIDocumentation.lua:SetFrameLevel": [
+              "3a1bee0ae3ad24524f4c7b3c9517a2ffc5e7254574831e3810b3c6b3d3055d39"
+            ]
+          },
+          "SetFrameStrata": {
+            "SimpleFrameAPIDocumentation.lua:SetFrameStrata": [
+              "71a2e44ff25ab09efffdeb74e2d41db535797f54068956b28622b8bcc062a176"
+            ]
+          },
+          "SetHeight": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:SetHeight": [
+              "2c3160d279f1e63da961cb37517f29cf633a4cca1b042feaf29645bdafad9c87"
+            ]
+          },
+          "SetHighlightTexture": {
+            "SimpleButtonAPIDocumentation.lua:SetHighlightTexture": [
+              "b99965dbb15826372fa1510e560fbd849a3126955a8d05293d0226bfbd1af7a4"
+            ]
+          },
+          "SetHitRectInsets": {
+            "SimpleFrameAPIDocumentation.lua:SetHitRectInsets": [
+              "4a1d4fbf2410e4051ccc34cb31dc8a0903c885ccc1d62187bd0a74d3040eb37d"
+            ]
+          },
+          "SetJustifyH": {
+            "SimpleEditBoxAPIDocumentation.lua:SetJustifyH": [
+              "d6924305ec47a303b22c5c9099cd57a4eacb4e770ee142e657adf2363b9d8bc5"
+            ],
+            "SimpleFontAPIDocumentation.lua:SetJustifyH": [
+              "d6924305ec47a303b22c5c9099cd57a4eacb4e770ee142e657adf2363b9d8bc5"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:SetJustifyH": [
+              "d6924305ec47a303b22c5c9099cd57a4eacb4e770ee142e657adf2363b9d8bc5"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:SetJustifyH": [
+              "80afdf92e896b40f76e744eb2e27e0bee838b2c03fa2b707b55a6a27e685c0a2"
+            ],
+            "SimpleMessageFrameAPIDocumentation.lua:SetJustifyH": [
+              "d6924305ec47a303b22c5c9099cd57a4eacb4e770ee142e657adf2363b9d8bc5"
+            ]
+          },
+          "SetMaxLetters": {
+            "SimpleEditBoxAPIDocumentation.lua:SetMaxLetters": [
+              "c6f38f9d54f3f66ff8b52cb7be39d40f53035531fe0c23370214fb8346493923"
+            ]
+          },
+          "SetMaxLines": {
+            "SimpleFontStringAPIDocumentation.lua:SetMaxLines": [
+              "116ea359f2cfb0c1f3c51b94e0f6f0cb145421680b21f102c2c992da2a3b17aa"
+            ]
+          },
+          "SetMinMaxValues": {
+            "SimpleSliderAPIDocumentation.lua:SetMinMaxValues": [
+              "906216f912c039c72512b44a848cc5ae968c453e6f35272e5d62b430ee729aa9"
+            ],
+            "SimpleStatusBarAPIDocumentation.lua:SetMinMaxValues": [
+              "211fac22d12430d2371eccca9e140891a70d7105d243068ba4e46a3d498311d1"
+            ]
+          },
+          "SetMovable": {
+            "SimpleFrameAPIDocumentation.lua:SetMovable": [
+              "2b26f2f0fdcbb5176f4cd7519e07c0ec61f73f485b5e0527774cc2da0a9a6fed"
+            ]
+          },
+          "SetOrientation": {
+            "SimpleSliderAPIDocumentation.lua:SetOrientation": [
+              "254da17254240378e0303364b06b976a7f41ce51441670b71f37131157c62281"
+            ],
+            "SimpleStatusBarAPIDocumentation.lua:SetOrientation": [
+              "254da17254240378e0303364b06b976a7f41ce51441670b71f37131157c62281"
+            ]
+          },
+          "SetParent": {
+            "SimpleAnimAPIDocumentation.lua:SetParent": [
+              "43301510576a2554acff88860b406666be0f825a6d17fa3c517a2e2d1353db13"
+            ],
+            "SimpleControlPointAPIDocumentation.lua:SetParent": [
+              "8c107c5f92655d9eff913d91f9203afdc681b5da6a9a8c26eeb458098f6585f1"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:SetParent": [
+              "291d7934766ee7ef371c412e3ccce00028a63a618526e60461170297ccefa0d8"
+            ]
+          },
+          "SetPoint": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:SetPoint": [
+              "c5f9f0637ddd5b13b5776bb67974e343c4347f4794ae0e6387e7d7423fa10414"
+            ]
+          },
+          "SetScale": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:SetScale": [
+              "c6fff7892838cbc74c7acf17bded427ffbf97ae43826082e2111ebf6909e96be"
+            ],
+            "SimpleAnimScaleAPIDocumentation.lua:SetScale": [
+              "a2dd1aea9629098f097c833139fdd4ebbe6e4abafc358ebed8e30cb33431f113"
+            ],
+            "SimpleFrameAPIDocumentation.lua:SetScale": [
+              "6150e6fc518f99cb65c291fc71f31eb3c5c967f7c4d7eaa4645655319ac47c51"
+            ],
+            "SimpleRegionAPIDocumentation.lua:SetScale": [
+              "6150e6fc518f99cb65c291fc71f31eb3c5c967f7c4d7eaa4645655319ac47c51"
+            ]
+          },
+          "SetScript": {
+            "SimpleAnimAPIDocumentation.lua:SetScript": [
+              "bb53fda412e54076c17c0116a64856ff2bd1f896e4e09d1044ee77168e86d3c7"
+            ],
+            "SimpleAnimGroupAPIDocumentation.lua:SetScript": [
+              "bb53fda412e54076c17c0116a64856ff2bd1f896e4e09d1044ee77168e86d3c7"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:SetScript": [
+              "bb53fda412e54076c17c0116a64856ff2bd1f896e4e09d1044ee77168e86d3c7"
+            ]
+          },
+          "SetScrollChild": {
+            "SimpleScrollFrameAPIDocumentation.lua:SetScrollChild": [
+              "cf0e82a23419c7d23cdaefe00918cb85cb9c9f4e7f71c7a0189c809cac7c1ed8"
+            ]
+          },
+          "SetShown": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:SetShown": [
+              "3c988272031c0160fdb1293fa695c05f5a9a418e0eac998ae7b93576b12390a1"
+            ],
+            "SimpleFrameAPIDocumentation.lua:SetShown": [
+              "fff4ffbd90a578b03b95f6bc68a3439ef770716128cc3f97276178f6b8270817"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:SetShown": [
+              "b42e859eb0ad0113875fcb5203026c9b79614ce9d4406e08fe4826c9915fd226"
+            ]
+          },
+          "SetSize": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:SetSize": [
+              "c8389bc39eeccf002c32786932b74725ecf87fd21fd183146dddf959bdfb0334"
+            ]
+          },
+          "SetTexCoord": {
+            "SimpleTextureBaseAPIDocumentation.lua:SetTexCoord": [
+              "aac876a48b60957358a658e98d39970109a525a9da6e50152cce3ff34d0c544e"
+            ]
+          },
+          "SetText": {
+            "FrameAPITooltipDocumentation.lua:SetText": [
+              "a429ddd1f4416942a9a7c5dd18f4035715d148bf5facb1d7ff46ab12e0afc7ed"
+            ],
+            "SimpleButtonAPIDocumentation.lua:SetText": [
+              "f81f9782088d7b085ea33f7fabdd51dda878fa734fcf3b891754b16278b27164"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:SetText": [
+              "9e1a0922dbb4855e5a1e8f886033e3008863365781e49ac2390c4ef0c9587171"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:SetText": [
+              "02dd48612dcc192e38e209d81badf3e29702763a20baf27cbe5845291039cd63"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:SetText": [
+              "97c708f009a4786fca07af9e8bb85461b7b8f4453fcaa26845e1172f4066b1a2"
+            ]
+          },
+          "SetTextColor": {
+            "SimpleEditBoxAPIDocumentation.lua:SetTextColor": [
+              "966d905b4af57b2bdf997385967a66c35a170570a06808faa814f67845d638b3"
+            ],
+            "SimpleFontAPIDocumentation.lua:SetTextColor": [
+              "966d905b4af57b2bdf997385967a66c35a170570a06808faa814f67845d638b3"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:SetTextColor": [
+              "a95910df0fd1dd6196b590d9d942fcf837ade2578d7fcaa6618f72accc873e24"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:SetTextColor": [
+              "11641dda3b8dc7be87e9b056a8fd2cab88e3a453edfb58edf593f93934f85cdf"
+            ],
+            "SimpleMessageFrameAPIDocumentation.lua:SetTextColor": [
+              "966d905b4af57b2bdf997385967a66c35a170570a06808faa814f67845d638b3"
+            ]
+          },
+          "SetTexture": {
+            "SimpleTextureBaseAPIDocumentation.lua:SetTexture": [
+              "59a0623267e75e655e0f326ddc14941a24e799ae084477b6901d8c8525ad08f0"
+            ]
+          },
+          "SetThumbTexture": {
+            "SimpleSliderAPIDocumentation.lua:SetThumbTexture": [
+              "ebb96d78ec9d839b970a21de2746d76a11337f7ad432737578257c7dcc9eb5ff"
+            ]
+          },
+          "SetValue": {
+            "SimpleSliderAPIDocumentation.lua:SetValue": [
+              "f4b0f4d0c0e5b940f5b09b7857178dfa1fb45b4c04df0bd553bb1dfecf62b80f"
+            ],
+            "SimpleStatusBarAPIDocumentation.lua:SetValue": [
+              "c7a1d07a281087c8ce27add991b213819c1d0fc65866f4d3dbc4433bdd07be0f"
+            ]
+          },
+          "SetValueStep": {
+            "SimpleSliderAPIDocumentation.lua:SetValueStep": [
+              "3e4dd3ee3c3506896e168004b56b25d2c09525692542ec12517a825fcc4c2f6f"
+            ]
+          },
+          "SetVertexColor": {
+            "SimpleRegionAPIDocumentation.lua:SetVertexColor": [
+              "3eb1485730afde7acafd176504406dbee4abe1c64efb5d087b7c321bc0c19865"
+            ]
+          },
+          "SetVerticalScroll": {
+            "SimpleScrollFrameAPIDocumentation.lua:SetVerticalScroll": [
+              "81629aeb7ad84247127aea53e4680bc584df3f860bb9e8fd8566d30fc1303af9"
+            ]
+          },
+          "SetWidth": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:SetWidth": [
+              "4e843b2d952ab1225adea294a2db7e624eced0a49ca2cb0452c1d5be01f38ca7"
+            ]
+          },
+          "SetWordWrap": {
+            "SimpleFontStringAPIDocumentation.lua:SetWordWrap": [
+              "7764af1962ece2bd5b76934951c5dfd641c565feba888d2211a3d84c2172085e"
+            ]
+          },
+          "Show": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:Show": [
+              "10ad21a9caf1b267d56451bea748f783514d03da45229c1218d2a0eb354138fd"
+            ],
+            "SimpleFrameAPIDocumentation.lua:Show": [
+              "e7a6af73b845764439b2809d35628bb57b34d8e059873439b5bb30e8e5191827"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:Show": [
+              "10ad21a9caf1b267d56451bea748f783514d03da45229c1218d2a0eb354138fd"
+            ]
+          },
+          "StartMoving": {
+            "SimpleFrameAPIDocumentation.lua:StartMoving": [
+              "bea7c70beb803ffec54a058d46178d49d6d38b83049dc47ebe79dd29a2204dfb"
+            ]
+          },
+          "StopMovingOrSizing": {
+            "SimpleFrameAPIDocumentation.lua:StopMovingOrSizing": [
+              "724791233e9a244eb9e025daee19bdd1c42f5d18a0aa64b9f9ee4d19fd76cb2a"
+            ]
+          },
+          "canaccesstable": {
+            "FrameScriptDocumentation.lua:canaccesstable": [
+              "ccb1026972deaececd06f15471505906d65284d07a257b65205e72e040d117e4"
+            ]
+          },
+          "issecretvalue": {
+            "FrameScriptDocumentation.lua:issecretvalue": [
+              "ef4bf2e06339e919b5f91490cb68eb62fefac6e72cd444b2dadc1da1f04339a0"
+            ]
+          }
+        },
+        "implementation": {
+          "Blizzard_GameTooltip/HealthBar.lua": "e65dd8e3fc570ca554e7d0de4ba0a40b793cf88d60f5fd9b9a93e2d55e8e94c4",
+          "Blizzard_GameTooltip/Mainline/GameTooltip.lua": "41d804719b067a8f39e015de1338eaa1c6147619a708d91d51f1d81efeb23488",
+          "Blizzard_GameTooltip/Shared/GameTooltipConstants.lua": "cb0063f33fb3805be9c193243d04d8bcfa8d159dde1374eba3640fc8988aaff6",
+          "Blizzard_GameTooltip/WoWHack/GameTooltipWoWHackAuras.lua": "b93a01176f7c65acdd56208e26238a15be6aba8d8574fbbe52363a3151ecc1d7",
+          "Blizzard_GameTooltip/WoWHack/GameTooltipWoWHackDressUpButton.lua": "c92d7a293d5376ab461e40bcad91ca63a5373a0a9cb6b4cd992c9cc51a793f40",
+          "Blizzard_Menu/11_0_0_MenuImplementationGuide.lua": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "Blizzard_Menu/Cata/MenuVariants.lua": "cbdd2939f3077e99392eaeaad6c80decd10a354c32b8d88df44338a0dad085d3",
+          "Blizzard_Menu/Compositor.lua": "5a0d123a50705448d87ed1c75799e3f3d537989af01d1118d779fbcb06f1c5b7",
+          "Blizzard_Menu/DropdownButton.lua": "afc0b390eacb9276424d9e9ab135b45872442c390530984d1f1ddf6eb0c9d412",
+          "Blizzard_Menu/Mainline/MenuConstants.lua": "d2c235d66cff93d6da3536171e399949016c3c2a004bf1b745ee3b65e1e7b358",
+          "Blizzard_Menu/Mainline/MenuTemplates.lua": "074e4c4c46f3a3896890b57a2b62b1e9f3214132bffa4e6bb39976a9b61756f6",
+          "Blizzard_Menu/Mainline/MenuVariants.lua": "0f06b0c860414b994b36a28c97cb019a5162292f0c9efea12e18375de726c59a",
+          "Blizzard_Menu/Menu.lua": "ae58ff6703ee498cfb0d54cdba4b8644c257467b7765a6c4a9b2a8cf4e27dca9",
+          "Blizzard_Menu/MenuConstants.lua": "632e72d0b4232dba6448b403ade9279e159f09dca6b70b1df4b573a396742dc2",
+          "Blizzard_Menu/MenuTemplates.lua": "b9b9c238879e835ccd7899793d5ebbfe6f09ded48ea72048753faa9cb199b10c",
+          "Blizzard_Menu/MenuUtil.lua": "5e8e18a0d0b8fcecdc4615c7daad55c062308c1b7cb4d330603c25e5126f8cc4",
+          "Blizzard_Menu/MenuVariants.lua": "e963d9406a1b9fc28f2d916dcf8069b5f602577c9a186069267a33b1f29ecffa",
+          "Blizzard_Menu/Vanilla/MenuVariants.lua": "155341b3cc15d9e65e8867dffaeb0799b7f0faba53a1d0ddf9636d80b80aab9f",
+          "Blizzard_Minimap/Camelot/AddonCompartment.lua": "bce48b4603efbc44a889e1a02caa632133e22f98c09c153bd097a155c907fe53",
+          "Blizzard_Minimap/Camelot/Diel.lua": "053f6f43b15f055dd6e15d39a49baf15b52e7a73a4fb1ad2e0357b3264937fbd",
+          "Blizzard_Minimap/Camelot/GameTimeFrame.lua": "483cc52264403f0723db55eb5a440a7cd4845cfaad03f024d8c353fb38e2ab7e",
+          "Blizzard_Minimap/Camelot/Minimap.lua": "6ae9cd0a2a445915d50b8adcd1f8fde90d203278056a39909b9a0bde884cf6c5",
+          "Blizzard_Minimap/Camelot/MinimapConstants.lua": "04de854dd275f1ab4afee32f77010a4588812ba0ca72dcb7ed05b2d5abb2629d",
+          "Blizzard_Minimap/Camelot/MinimapInstanceDifficulty.lua": "a381dc089eabec56dd98893fd3fc9c8ac44c05e2611411d8edbaaf8e91f60139",
+          "Blizzard_Minimap/Camelot/MinimapTrackingButton.lua": "b8d821d84c88a3fc8b896b8ebb45ae9b6e065bfd6d6e60582b20b57a35620a0d",
+          "Blizzard_Minimap/Camelot/MinimapZoneTextButton.lua": "5164d98bcaff98b6de14a48d4a5ece0a87b4910365c1fc25c14c301ab9a09e62",
+          "Blizzard_Minimap/Mainline/AddonCompartment.lua": "5e23a4dbd2e09ed871af03166006dead8bd40e712299e5ef403c75be5729508a",
+          "Blizzard_Minimap/Mainline/GameTime.lua": "760bc9e85ed0df85ae928b5922ecb8697977bb2ee0662394b890daf313b24669",
+          "Blizzard_Minimap/Mainline/Minimap.lua": "852be299e8dd6277eee2144076ce406962403489c4d7c7454fdbb6c2b2336b72",
+          "Blizzard_Minimap/Mainline/MinimapConstants.lua": "9d340a2dccc2d1d68c17b1eaf11daf7ca904c86f46730ef7f94c0a9c3a207044",
+          "Blizzard_Minimap/Shared/ExternalEventURLMinimapButton.lua": "f94e9db75d812c487049d80f0f44df76171504800bc92400a465cad77139b9d0",
+          "Blizzard_Minimap/Shared/MinimapButtonTemplate.lua": "b87814a7130f614f8ffde9b0df7aab33dc0c8312df5f8f5e0660ab6199aae4a5",
+          "Blizzard_Minimap/WoWHack/InstanceDifficultyOverrides.lua": "5b84c2a98f88aae085cb2b8c5ad21dca533073e1210b4cbda7450cb166b8863f",
+          "Blizzard_SharedXML/Backdrop.lua": "f84b326fd848db1075995e7e353d7f4f0cdc19f228f756f63f629f745f19d5a6"
+        },
+        "xml": {
+          "BackdropTemplate": {
+            "Blizzard_SharedXML/Backdrop.xml": "714370d03094142b4d6711740cc1b437df125231d8f7ab271fe16234d48af7b5"
+          },
+          "GameFontDisable": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8b9611550a820101893165fdb9f44ae5ee77e19a134dde50a0c63509e6533240"
+          },
+          "GameFontDisableSmall": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8b9611550a820101893165fdb9f44ae5ee77e19a134dde50a0c63509e6533240"
+          },
+          "GameFontHighlight": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8b9611550a820101893165fdb9f44ae5ee77e19a134dde50a0c63509e6533240"
+          },
+          "GameFontNormal": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8b9611550a820101893165fdb9f44ae5ee77e19a134dde50a0c63509e6533240"
+          },
+          "GameFontNormalLarge": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8b9611550a820101893165fdb9f44ae5ee77e19a134dde50a0c63509e6533240"
+          },
+          "InputBoxTemplate": {
+            "Blizzard_SharedXML/Shared/InputBox/InputBoxTemplates.xml": "1362aaf5884a6b0ae213a429b9a464230bce5c75b2de54cf3471cf0052fa3505"
+          },
+          "UICheckButtonTemplate": {
+            "Blizzard_SharedXML/Shared/Button/CheckButtonTemplates.xml": "a52e29e44750e81154ce423e1b16f1d2c8126ce893275c8d22070240d55eab4e"
+          },
+          "UIPanelButtonTemplate": {
+            "Blizzard_SharedXML/Mainline/SharedUIPanelTemplates.xml": "5426825dd0db6b6ae0c0b63121f2a3d74882f90265605eb100a2239fdbe9522b"
+          },
+          "UIPanelCloseButton": {
+            "Blizzard_SharedXML/Mainline/SharedUIPanelTemplates.xml": "5426825dd0db6b6ae0c0b63121f2a3d74882f90265605eb100a2239fdbe9522b"
+          },
+          "UIPanelScrollFrameTemplate": {
+            "Blizzard_SharedXML/SecureScrollTemplates.xml": "ebfd8115b5d9ebaff971331ba53f8eeecc84c9e0aac91a4684b22b230c624450"
+          },
+          "WowStyle1DropdownTemplate": {
+            "Blizzard_Menu/Mainline/MenuTemplates.xml": "84b003613828aebbabc22f085819002de11b2216de4af719152693e8c65dbdd7"
+          }
+        }
+      },
+      "revision": "1b7e7107d1f403ecbffa334516e711861f8eb15e"
+    },
+    "79434": {
+      "build": "5.5.4.71317",
+      "contract": {
+        "api": {
+          "ADDON_LOADED": {
+            "AddOnsDocumentation.lua:AddonLoaded": [
+              "c4dcbf25959ccc0187ace23c4c2275681c35213aa3cb7474bcef42592f5dcbf4"
+            ]
+          },
+          "ClearAllPoints": {
+            "SimpleLineAPIDocumentation.lua:ClearAllPoints": [
+              "46d404fcea481fb4bcb22943f20dc1999d3196ad23692c6cdf88caa13e82e862"
+            ],
+            "SimpleScriptRegionResizingAPIDocumentation.lua:ClearAllPoints": [
+              "5ff1b03058221d401a24cf2eb4aef18aaed67d53fc00f99da2f632d1cc7ad36f"
+            ]
+          },
+          "ClearFocus": {
+            "FrameAPISimpleCheckoutDocumentation.lua:ClearFocus": [
+              "fbd025f60f9e2ec25b42d528aa1697c6485b450b89e414d981ac3d0f5b0155b5"
+            ],
+            "SimpleBrowserAPIDocumentation.lua:ClearFocus": [
+              "fbd025f60f9e2ec25b42d528aa1697c6485b450b89e414d981ac3d0f5b0155b5"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:ClearFocus": [
+              "fbd025f60f9e2ec25b42d528aa1697c6485b450b89e414d981ac3d0f5b0155b5"
+            ],
+            "TargetScriptDocumentation.lua:ClearFocus": [
+              "9b036221e8fd93a5ee4c43b10104d0630b9d4d0ccad07d52ee57cc33e29e7ed2"
+            ]
+          },
+          "CreateFontString": {
+            "SimpleFrameAPIDocumentation.lua:CreateFontString": [
+              "71c231afdb89cca10a9416b09e5b4cdbe919616e991209e54be6431e8ffb7a09"
+            ]
+          },
+          "CreateTexture": {
+            "SimpleFrameAPIDocumentation.lua:CreateTexture": [
+              "49af3b0406c51c6855b145037c27734302e5a5f7e29de11ec05eca53d6538fc1"
+            ]
+          },
+          "EnableMouse": {
+            "SimpleScriptRegionAPIDocumentation.lua:EnableMouse": [
+              "abaaf1b7f79816be157b5c6146f9fc226751674d33f0890be603d21c2e94f3d4"
+            ]
+          },
+          "GetCenter": {
+            "SimpleScriptRegionAPIDocumentation.lua:GetCenter": [
+              "76bd830f2927975bd0aa2638077958583b7459053fa40295f3a154f6a82943f8"
+            ]
+          },
+          "GetChecked": {
+            "SimpleCheckboxAPIDocumentation.lua:GetChecked": [
+              "1108b5174fe569e63e1404d486b3694782d82b1ef5cb51d53c1220507798ea02"
+            ]
+          },
+          "GetChildren": {
+            "SimpleFrameAPIDocumentation.lua:GetChildren": [
+              "b1b06c6da82862a0b841fc41c3d6fbc7c4c0c666a584368882e85c25941e9529"
+            ]
+          },
+          "GetCursorPosition": {
+            "InputDocumentation.lua:GetCursorPosition": [
+              "94ea8097f2aa507d32357e5e053ef0534f35c485bdd11c7a732db9cf4fd71596"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:GetCursorPosition": [
+              "954697c527a4a71d0a1d850ba6e423c0c57ac2b64fa1f50e7dba6cdf7a09cf8f"
+            ]
+          },
+          "GetEffectiveScale": {
+            "SimpleFrameAPIDocumentation.lua:GetEffectiveScale": [
+              "1197267a967da0bde04242868a6e50094bb030f41868c447d4c1c52384162732"
+            ],
+            "SimpleRegionAPIDocumentation.lua:GetEffectiveScale": [
+              "1197267a967da0bde04242868a6e50094bb030f41868c447d4c1c52384162732"
+            ]
+          },
+          "GetFont": {
+            "SimpleEditBoxAPIDocumentation.lua:GetFont": [
+              "6b865eef50083198fc73d267e559976359d054c9e6d9d2b4640db68773cedd07"
+            ],
+            "SimpleFontAPIDocumentation.lua:GetFont": [
+              "d66b6df4e8e3e69f3583adb84f23ce25a345a42a287ea6f357365a36041d6402"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:GetFont": [
+              "c15b905130dad7b9358e99ef115bc3354b89709d04f1dc7e801c6079b0fece2f"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:GetFont": [
+              "f113ea5352c385aeb76b76f840ebc1563fccead60c36fa731f91beb10ce52771"
+            ],
+            "SimpleMessageFrameAPIDocumentation.lua:GetFont": [
+              "d66b6df4e8e3e69f3583adb84f23ce25a345a42a287ea6f357365a36041d6402"
+            ]
+          },
+          "GetFrameLevel": {
+            "SimpleFrameAPIDocumentation.lua:GetFrameLevel": [
+              "40295c3ff6b82d01376dd5e6eb49b81ba4e2df9be6e49d6f284e7bb508ba6ae8"
+            ]
+          },
+          "GetFrameStrata": {
+            "SimpleFrameAPIDocumentation.lua:GetFrameStrata": [
+              "5cf4cead331206a0105977ad9e1e588913718546e4b05525000c4752087381fa"
+            ]
+          },
+          "GetHeight": {
+            "SimpleScriptRegionAPIDocumentation.lua:GetHeight": [
+              "6b100bafaea8a2e1d6b2394c1a14e81fb380607e139722200e1f5286244da55e"
+            ]
+          },
+          "GetLocale": {
+            "LocaleDocumentation.lua:GetLocale": [
+              "6f66a1a591202e3d7454997fdd27caa481c5bab14531175d72eec0130ec8eecd"
+            ]
+          },
+          "GetName": {
+            "PetBattlesDocumentation.lua:GetName": [
+              "4793486037ddb09b61bbaf01a0cc48be933a52bfe271f95ebc9cc0713ee99ecc"
+            ],
+            "PlayerLocationDocumentation.lua:GetName": [
+              "af24768a20878c16fbf97ac0051b673a796244e4fe1b3c499a604f34f4ced7e7"
+            ],
+            "SimpleFrameScriptObjectAPIDocumentation.lua:GetName": [
+              "9ad099e6dec164829031c9f9937c1db0e9444922d3c613d4ed741807df9f388f"
+            ]
+          },
+          "GetNormalTexture": {
+            "SimpleButtonAPIDocumentation.lua:GetNormalTexture": [
+              "d80f768609deab185bb8308f56f7edf4cc0f6b194a8df88c86e6b3ce98bfaf67"
+            ]
+          },
+          "GetNumPoints": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:GetNumPoints": [
+              "7a6739c4c2dec5ff5bf282f18904da420c157e7110278a033f28610bbdf90ada"
+            ]
+          },
+          "GetParent": {
+            "SimpleObjectAPIDocumentation.lua:GetParent": [
+              "f022cf5b2f46a2168f0e611cb2a14f0af3c17611e5f2cf8af66fea4cff4d4c2f"
+            ]
+          },
+          "GetPoint": {
+            "LuaColorCurveObjectAPIDocumentation.lua:GetPoint": [
+              "5ad959a6392aada17dc1a19d28ad409ec3a2563745a1f3a736377b21bf97ee6c"
+            ],
+            "LuaCurveObjectAPIDocumentation.lua:GetPoint": [
+              "abbc85b22bfb24d755cc3110b572c3516f03aa7224a1c3c9da4e283fc096e6e2"
+            ],
+            "SimpleScriptRegionResizingAPIDocumentation.lua:GetPoint": [
+              "6d0869d178507f72146e94427a18e7c4f44e03bacf536d0d602d03b9eead0553"
+            ]
+          },
+          "GetRegions": {
+            "SimpleFrameAPIDocumentation.lua:GetRegions": [
+              "5655d65bb05790357fcebb0a16801a0a4b1a4fbeef6c3349c9f931a1f4e61604"
+            ]
+          },
+          "GetScale": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:GetScale": [
+              "58ba7d177c02e856694e306a72307543fe484810d10e6d36c6065094b4f756c2"
+            ],
+            "SimpleAnimScaleAPIDocumentation.lua:GetScale": [
+              "1b2f0d8c6dbd492cea362b8810634895acea4233f770f6051136f29e7a8d7703"
+            ],
+            "SimpleFrameAPIDocumentation.lua:GetScale": [
+              "f1e2b348797c6d26fd953740d4bcf24904636b3d88d7f402a734be8523a3ccf4"
+            ],
+            "SimpleRegionAPIDocumentation.lua:GetScale": [
+              "58ba7d177c02e856694e306a72307543fe484810d10e6d36c6065094b4f756c2"
+            ]
+          },
+          "GetScript": {
+            "SimpleAnimAPIDocumentation.lua:GetScript": [
+              "5e14df93f78ee3dea4955e9a76ae44c6e5e4faea05a675c929be2c5600f6bbd6"
+            ],
+            "SimpleAnimGroupAPIDocumentation.lua:GetScript": [
+              "5e14df93f78ee3dea4955e9a76ae44c6e5e4faea05a675c929be2c5600f6bbd6"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:GetScript": [
+              "5e14df93f78ee3dea4955e9a76ae44c6e5e4faea05a675c929be2c5600f6bbd6"
+            ]
+          },
+          "GetTexCoord": {
+            "SimpleTextureBaseAPIDocumentation.lua:GetTexCoord": [
+              "62907664fd782a2ecd57866286bb9c9f12e5785405c427b63ac7527f8626b54a"
+            ]
+          },
+          "GetText": {
+            "GossipInfoDocumentation.lua:GetText": [
+              "090fe0ad8968745d01bbc64004c8eba16302d92115aa09c02d747ed58beec7d6"
+            ],
+            "SimpleButtonAPIDocumentation.lua:GetText": [
+              "f629f83dab4755ef9bb21f9147a4656249d258c838f568472ac8cdff86c7cc48"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:GetText": [
+              "f629f83dab4755ef9bb21f9147a4656249d258c838f568472ac8cdff86c7cc48"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:GetText": [
+              "f629f83dab4755ef9bb21f9147a4656249d258c838f568472ac8cdff86c7cc48"
+            ]
+          },
+          "GetTexture": {
+            "SimpleTextureBaseAPIDocumentation.lua:GetTexture": [
+              "afa238d5f3eb92a7b0d0adc9291d02db9b760e76fe1593cc538e0e9b36ae1b4f"
+            ]
+          },
+          "GetThumbTexture": {
+            "SimpleSliderAPIDocumentation.lua:GetThumbTexture": [
+              "668f63272ec7133fe36886a86da255b8bfeaadc8ccbd6bcd366b9e8df1655b3f"
+            ]
+          },
+          "GetUnboundedStringWidth": {
+            "SimpleFontStringAPIDocumentation.lua:GetUnboundedStringWidth": [
+              "15b683567c1f875022c5ffd6dbd77614c6ad2ddd371462d690acf62b3be4001e"
+            ]
+          },
+          "GetValue": {
+            "SimpleSliderAPIDocumentation.lua:GetValue": [
+              "2c01839f2d4f926159881ab7ff18075f222bc5e5d70fc54f68bd9026fb7912f9"
+            ],
+            "SimpleStatusBarAPIDocumentation.lua:GetValue": [
+              "2c01839f2d4f926159881ab7ff18075f222bc5e5d70fc54f68bd9026fb7912f9"
+            ]
+          },
+          "GetVerticalScroll": {
+            "SimpleScrollFrameAPIDocumentation.lua:GetVerticalScroll": [
+              "0392d3bc628d7a425715c2335a043a7281ebf80583d14f46e48149bf80ae4b52"
+            ]
+          },
+          "GetWidth": {
+            "SimpleScriptRegionAPIDocumentation.lua:GetWidth": [
+              "bb61719730ae78e8f579f4063ac9a646f7952d6cfc661a858cf5f4fe88f53824"
+            ]
+          },
+          "HasAccessConstraints": {},
+          "HasAnyForbiddenAspects": {},
+          "HasAnySecretAspect": {
+            "SimpleFrameScriptObjectAPIDocumentation.lua:HasAnySecretAspect": [
+              "c8a1dd0a169f1d2183252ae2db2757c00c29a3d6d0774f30e59427e573dce0df"
+            ]
+          },
+          "HasFixedFrameLevel": {
+            "SimpleFrameAPIDocumentation.lua:HasFixedFrameLevel": [
+              "642c6e6f055cfe2a4d45baedbeb55f9fc2440431a5ef9bfe8dcc04fd6dd9d35c"
+            ]
+          },
+          "HasFixedFrameStrata": {
+            "SimpleFrameAPIDocumentation.lua:HasFixedFrameStrata": [
+              "54c5292adda4f319a732a749280c2fedee88291b9130870a61811cbd3b1fd74d"
+            ]
+          },
+          "HasSecretValues": {
+            "DurationTextBindingObjectAPIDocumentation.lua:HasSecretValues": [
+              "48492165d576987605796a9110e46f6dcb8c33628b555eabcd86f41602493f9f"
+            ],
+            "LuaCurveObjectBaseAPIDocumentation.lua:HasSecretValues": [
+              "18f71654d0215f8d669f1a59a483cbd8820b8a8e042355972fde0781e51b20f7"
+            ],
+            "LuaDurationObjectAPIDocumentation.lua:HasSecretValues": [
+              "af8d3073a73c56dcd16bb3292cb5fa8b661d20fa4632e012c54c7f239a5fa33c"
+            ],
+            "SimpleFrameScriptObjectAPIDocumentation.lua:HasSecretValues": [
+              "7394f26e34b1327888050a29e39e45121c852d1e5468038a24d54c0a743270ff"
+            ],
+            "UnitHealPredictionCalculatorAPIDocumentation.lua:HasSecretValues": [
+              "971ef035b48535af7b54022f4a6fd768c5338a22e6a936b7dac3769d598a7696"
+            ]
+          },
+          "Hide": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:Hide": [
+              "338a838dca78e36bea0ad99a5a32e3e4ee75382b8581cf36053fa4a060500dac"
+            ],
+            "SimpleFrameAPIDocumentation.lua:Hide": [
+              "87219f72ce66adcf4ea7926fabd64719e524d0f6dc2272dc9ecd2d9c0c7c97a4"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:Hide": [
+              "338a838dca78e36bea0ad99a5a32e3e4ee75382b8581cf36053fa4a060500dac"
+            ]
+          },
+          "HookScript": {
+            "SimpleAnimAPIDocumentation.lua:HookScript": [
+              "24aa5652df078919684e0c143e5d9da7eb1a8df6aaf8a0ef28a479b49a4ab43c"
+            ],
+            "SimpleAnimGroupAPIDocumentation.lua:HookScript": [
+              "24aa5652df078919684e0c143e5d9da7eb1a8df6aaf8a0ef28a479b49a4ab43c"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:HookScript": [
+              "24aa5652df078919684e0c143e5d9da7eb1a8df6aaf8a0ef28a479b49a4ab43c"
+            ]
+          },
+          "InCombatLockdown": {
+            "RestrictedActionsDocumentation.lua:InCombatLockdown": [
+              "68a0e4992cb926e4f4e423ae53edc2dfd3ccf2f8f3c799686689690502af2f49"
+            ]
+          },
+          "IsAnchoringRestricted": {
+            "SimpleScriptRegionAPIDocumentation.lua:IsAnchoringRestricted": [
+              "e254d46db68dd02e42f599d4eb6285a0b2fac15693a6ddcd7b5e829dcf806ff0"
+            ]
+          },
+          "IsAnchoringSecret": {
+            "SimpleScriptRegionAPIDocumentation.lua:IsAnchoringSecret": [
+              "7b06df25049fe77dd2f1ec9df745c51c88d32d974c9614c62314449be436ca04"
+            ]
+          },
+          "IsEnabled": {
+            "AddOnProfilerDocumentation.lua:IsEnabled": [
+              "ca6571419112968d6e8028dcb88f62cd649097401fb9aecabd1bf00fff0c9285"
+            ],
+            "ClubDocumentation.lua:IsEnabled": [
+              "36d4de3eabb311144d1b9a04a835a68b20cfa72fffd25a370d8f6a897ce6ca19"
+            ],
+            "ClubFinderDocumentation.lua:IsEnabled": [
+              "de344ef7e77aef2aa6d8c19e95a68db6f7de567df12a89e32ce10491536e6150"
+            ],
+            "CombatAudioAlertDocumentation.lua:IsEnabled": [
+              "de344ef7e77aef2aa6d8c19e95a68db6f7de567df12a89e32ce10491536e6150"
+            ],
+            "DurationTextBindingObjectAPIDocumentation.lua:IsEnabled": [
+              "8205b79588095151d37040149889033cbc4ae1ac231de09c1b2be8272d953cca"
+            ],
+            "GamePadDocumentation.lua:IsEnabled": [
+              "a6b039ed4afd1e89a38833eea0c607c97f0b834820c24ced2b00fa7aa60d0757"
+            ],
+            "PhotoSharingUIDocumentation.lua:IsEnabled": [
+              "a6b039ed4afd1e89a38833eea0c607c97f0b834820c24ced2b00fa7aa60d0757"
+            ],
+            "RecruitAFriendDocumentation.lua:IsEnabled": [
+              "a6b039ed4afd1e89a38833eea0c607c97f0b834820c24ced2b00fa7aa60d0757"
+            ],
+            "SimpleButtonAPIDocumentation.lua:IsEnabled": [
+              "afcc0b420fbaeaad23047eb9785578669cee2c63ad02f6acf279c05de729d6fe"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:IsEnabled": [
+              "afcc0b420fbaeaad23047eb9785578669cee2c63ad02f6acf279c05de729d6fe"
+            ],
+            "SimpleSliderAPIDocumentation.lua:IsEnabled": [
+              "1939981df4ff17ece40753d48ac7b95704f4709a2d68714bf9251bcf4836b46d"
+            ],
+            "StorePublicUIDocumentation.lua:IsEnabled": [
+              "a6b039ed4afd1e89a38833eea0c607c97f0b834820c24ced2b00fa7aa60d0757"
+            ],
+            "VoiceChatDocumentation.lua:IsEnabled": [
+              "de344ef7e77aef2aa6d8c19e95a68db6f7de567df12a89e32ce10491536e6150"
+            ]
+          },
+          "IsForbidden": {
+            "SimpleFrameScriptObjectAPIDocumentation.lua:IsForbidden": [
+              "2bcd0e5a1db57dc32e04549381a1955e2bee87fa68a505c327c4a5b28d77473e"
+            ]
+          },
+          "IsObjectType": {
+            "SimpleFrameScriptObjectAPIDocumentation.lua:IsObjectType": [
+              "872e11f11045db3265f669cd10762a875b64fdc94c3fb779cf7e378251f264f4"
+            ]
+          },
+          "IsProtected": {
+            "SimpleScriptRegionAPIDocumentation.lua:IsProtected": [
+              "6f1d5e538cc9e637e865e3dcdea735003c8b7fbbeccc91882520711b73bd2c9d"
+            ]
+          },
+          "IsShown": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:IsShown": [
+              "00747467da69abff868475e8f6860a29d7af32e2bc9e49b0151c76b43fa64d21"
+            ],
+            "SimpleFrameAPIDocumentation.lua:IsShown": [
+              "00747467da69abff868475e8f6860a29d7af32e2bc9e49b0151c76b43fa64d21"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:IsShown": [
+              "00747467da69abff868475e8f6860a29d7af32e2bc9e49b0151c76b43fa64d21"
+            ]
+          },
+          "PLAYER_LOGIN": {
+            "SystemDocumentation.lua:PlayerLogin": [
+              "3c32890d702011442af0f4587fa4a0ba76b3af73dc00e37d153f4e47cf7f21fa"
+            ]
+          },
+          "PLAYER_REGEN_DISABLED": {
+            "UnitDocumentation.lua:PlayerRegenDisabled": [
+              "51553c1546bffae9b1ccdae546ee5fcf4fb732a932a983f6579946380e2731c7"
+            ]
+          },
+          "PLAYER_REGEN_ENABLED": {
+            "UnitDocumentation.lua:PlayerRegenEnabled": [
+              "19417b924de1f9815338f195860bccfac716e6d5f1d7485283d022343610fb9a"
+            ]
+          },
+          "RegisterEvent": {
+            "SimpleFrameAPIDocumentation.lua:RegisterEvent": [
+              "4aa3ffb295212c9a158fd10b3bfab2ec868b1feecda29ecfec7cb3aa7a01f5f3"
+            ]
+          },
+          "RegisterForClicks": {
+            "SimpleButtonAPIDocumentation.lua:RegisterForClicks": [
+              "60fb5b971837ac4d146ae37d18aef279c6e3dc3a6472dbfd92fe9959a93a83b5"
+            ]
+          },
+          "RegisterForDrag": {
+            "SimpleFrameAPIDocumentation.lua:RegisterForDrag": [
+              "e452fc6096e5f3ef1b654d0be5c9f96bbf68150c7d3de82c827134840907d890"
+            ]
+          },
+          "SetAutoFocus": {
+            "SimpleEditBoxAPIDocumentation.lua:SetAutoFocus": [
+              "a7665f5c800d0d8781b2b6a4746e0548e965bf3831224b7695b90d34a6a38a2a"
+            ]
+          },
+          "SetChecked": {
+            "SimpleCheckboxAPIDocumentation.lua:SetChecked": [
+              "3fa4401d30ec88939b7a091c08bb749c5c5f12dc4b8504c4fcc6b400cf4e7c3d"
+            ]
+          },
+          "SetClampedToScreen": {
+            "SimpleFrameAPIDocumentation.lua:SetClampedToScreen": [
+              "54036ca0a54eb38842b2cf755505e4f8f64e79997fcc73c8eb00c17b88997149"
+            ]
+          },
+          "SetEnabled": {
+            "DurationTextBindingObjectAPIDocumentation.lua:SetEnabled": [
+              "ec66f3247da3e8eea6869078a144fce9ed3d8e13c79bb76f89acc37546011073"
+            ],
+            "SimpleButtonAPIDocumentation.lua:SetEnabled": [
+              "3bfafbfb734c2d336164d96468d3208f7aef497cdd2f26b958db16d1716bef5d"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:SetEnabled": [
+              "c8ca2bf31a7d2825a200d19fd2d66d19a00df636d6a5c4dd1d57a6f429821746"
+            ],
+            "SimpleSliderAPIDocumentation.lua:SetEnabled": [
+              "1cf76c0ffc1df7827a3ae26e56c18a9b2fc8ddc8b19c68b2bd6fb047cd0f24cb"
+            ]
+          },
+          "SetFixedFrameLevel": {
+            "SimpleFrameAPIDocumentation.lua:SetFixedFrameLevel": [
+              "415912fee283a0716d6eaa3f933c60a5ade682b720735e0141128ee327313bec"
+            ]
+          },
+          "SetFixedFrameStrata": {
+            "SimpleFrameAPIDocumentation.lua:SetFixedFrameStrata": [
+              "e67b69a037abc0df115ebb91f23c2155ba3d1f77f9c47646230ae4eb4bc4ca4e"
+            ]
+          },
+          "SetFont": {
+            "SimpleEditBoxAPIDocumentation.lua:SetFont": [
+              "942b490d7bbe555c0ef8e178778cab41f246eefeec5af2896f36334c72235c82"
+            ],
+            "SimpleFontAPIDocumentation.lua:SetFont": [
+              "4495c0d1eaac4b6c14475e1a6f26c0dbab32221e6b0aa6505f32c37a8fcd2329"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:SetFont": [
+              "8bcefa62f841b4d3bdf40c0c862ba364db0aa062d79829c657c17c99c51bc7d6"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:SetFont": [
+              "0ef88c16fa336b3a8acd5c3a39284e5caab479c3679080ac7d657d2f8c4e88b1"
+            ],
+            "SimpleMessageFrameAPIDocumentation.lua:SetFont": [
+              "4495c0d1eaac4b6c14475e1a6f26c0dbab32221e6b0aa6505f32c37a8fcd2329"
+            ]
+          },
+          "SetFrameLevel": {
+            "SimpleFrameAPIDocumentation.lua:SetFrameLevel": [
+              "59689c8f8b08e838c4d6ccb9372bf372b85ae4d44d1c641cb7cfb23f70dfbb0b"
+            ]
+          },
+          "SetFrameStrata": {
+            "SimpleFrameAPIDocumentation.lua:SetFrameStrata": [
+              "42dc5454ccb0294a733d87e77e33b955e1b40fa3617586479df281d130f94b9a"
+            ]
+          },
+          "SetHeight": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:SetHeight": [
+              "ac118a21296ec5edb48a0bae7dd5d85ae9180d7fc17191fff78185a4fb8ed6dc"
+            ]
+          },
+          "SetHighlightTexture": {
+            "SimpleButtonAPIDocumentation.lua:SetHighlightTexture": [
+              "60a03229158b95c82c7cf249e4c62d676f0c21a1e7b63f0bafb94360965b7ad3"
+            ]
+          },
+          "SetHitRectInsets": {
+            "SimpleFrameAPIDocumentation.lua:SetHitRectInsets": [
+              "e43d83c79159ac3b8c42745b3dc850c47ebcdcf522a8c2e280ee4d7af1097075"
+            ]
+          },
+          "SetJustifyH": {
+            "SimpleEditBoxAPIDocumentation.lua:SetJustifyH": [
+              "61c0a7d17f66cfcfe5ec81353c3b487f16c7c29ea2b0b316fa6ab249995e22ab"
+            ],
+            "SimpleFontAPIDocumentation.lua:SetJustifyH": [
+              "61c0a7d17f66cfcfe5ec81353c3b487f16c7c29ea2b0b316fa6ab249995e22ab"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:SetJustifyH": [
+              "61c0a7d17f66cfcfe5ec81353c3b487f16c7c29ea2b0b316fa6ab249995e22ab"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:SetJustifyH": [
+              "a406ab8e274322e5a4bc6f1af5681a6c2de5bfc133e9ea6e946af18bba1fdab7"
+            ],
+            "SimpleMessageFrameAPIDocumentation.lua:SetJustifyH": [
+              "61c0a7d17f66cfcfe5ec81353c3b487f16c7c29ea2b0b316fa6ab249995e22ab"
+            ]
+          },
+          "SetMaxLetters": {
+            "SimpleEditBoxAPIDocumentation.lua:SetMaxLetters": [
+              "21ec3fc3cf80007f0c267fa89943af63aa4be405210c438e28db96a1dc622249"
+            ]
+          },
+          "SetMaxLines": {
+            "SimpleFontStringAPIDocumentation.lua:SetMaxLines": [
+              "caeb948df53353f2ba289891cd210cf1ce2c2d606d9c2a53395ee4babee323ae"
+            ]
+          },
+          "SetMinMaxValues": {
+            "SimpleSliderAPIDocumentation.lua:SetMinMaxValues": [
+              "0e37af9a9aaca7012c848026005a644ce1109c989cafe84dbcbe915bca422cc1"
+            ],
+            "SimpleStatusBarAPIDocumentation.lua:SetMinMaxValues": [
+              "33f9eb38e2922daf8fa8324ebdace0be8bb37b59426268b48ef881a3b854b465"
+            ]
+          },
+          "SetMovable": {
+            "SimpleFrameAPIDocumentation.lua:SetMovable": [
+              "a1f620d495f55a3dfd0b9cdb1acc091bd95023147cb35bbae84c6c41f8b2963d"
+            ]
+          },
+          "SetOrientation": {
+            "SimpleSliderAPIDocumentation.lua:SetOrientation": [
+              "050552705c58740826cffbc5f73f81c4b9bc7ef385a14196536cdb792430915f"
+            ],
+            "SimpleStatusBarAPIDocumentation.lua:SetOrientation": [
+              "050552705c58740826cffbc5f73f81c4b9bc7ef385a14196536cdb792430915f"
+            ]
+          },
+          "SetParent": {
+            "SimpleAnimAPIDocumentation.lua:SetParent": [
+              "9f796123c7f93cfc22c10cc62c9532dd26d3a82549d77b9723851016460d0089"
+            ],
+            "SimpleControlPointAPIDocumentation.lua:SetParent": [
+              "777129faae0a5985024c30270418cecfb7a949615a31e09b31c0c1f6e12e3ba0"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:SetParent": [
+              "eab642a238a9499addcde3509d52638ab4997a49b3714ee79d405611d38629c4"
+            ]
+          },
+          "SetPoint": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:SetPoint": [
+              "a61a4427d143ad978f0ced514f7c33026b8ed44659f2fba66d7bbc29830f0d37"
+            ]
+          },
+          "SetScale": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:SetScale": [
+              "7cacbf76b169c1cc3ecb28112619bd26ccff5cd7ca4b439a1e30304d2b5172ab"
+            ],
+            "SimpleAnimScaleAPIDocumentation.lua:SetScale": [
+              "1cc977747b525a51edaac96b766267980b566f46377f275e50f3b5b25e36af18"
+            ],
+            "SimpleFrameAPIDocumentation.lua:SetScale": [
+              "61bac46bf93a01b618a98c03419579939055349201ca0dae6a7d56b687b672ec"
+            ],
+            "SimpleRegionAPIDocumentation.lua:SetScale": [
+              "61bac46bf93a01b618a98c03419579939055349201ca0dae6a7d56b687b672ec"
+            ]
+          },
+          "SetScript": {
+            "SimpleAnimAPIDocumentation.lua:SetScript": [
+              "a39d9bcc51c56ef8f3e27d5d50c38e591df2721715bd75e226b902bf4aaae9b5"
+            ],
+            "SimpleAnimGroupAPIDocumentation.lua:SetScript": [
+              "a39d9bcc51c56ef8f3e27d5d50c38e591df2721715bd75e226b902bf4aaae9b5"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:SetScript": [
+              "a39d9bcc51c56ef8f3e27d5d50c38e591df2721715bd75e226b902bf4aaae9b5"
+            ]
+          },
+          "SetScrollChild": {
+            "SimpleScrollFrameAPIDocumentation.lua:SetScrollChild": [
+              "6d3a00d1affb45fc583b92034e1cd444cb5d69370e972fd0e7ce0b2269032738"
+            ]
+          },
+          "SetShown": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:SetShown": [
+              "8365fd33477259407ebe1149c7fb950d2f3ed5ddbb7e0855280a32fb13ede942"
+            ],
+            "SimpleFrameAPIDocumentation.lua:SetShown": [
+              "21d18b0f4d9687955b304251af985557f7b773d7dd5dd493eee704cbe103889e"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:SetShown": [
+              "8365fd33477259407ebe1149c7fb950d2f3ed5ddbb7e0855280a32fb13ede942"
+            ]
+          },
+          "SetSize": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:SetSize": [
+              "813967aa9809602fba483307d72bf5f13392290c690d10329c263bf783e2caf8"
+            ]
+          },
+          "SetTexCoord": {
+            "SimpleTextureBaseAPIDocumentation.lua:SetTexCoord": [
+              "3945fc555ce96f28a813db60717aad661a5957f64b6c6ae305bb3a41e021e870"
+            ]
+          },
+          "SetText": {
+            "FrameAPITooltipDocumentation.lua:SetText": [
+              "f1d94b4d72d3d07e36c987c4871f86e2f73154677d43da4a09f3af9b8ae75710"
+            ],
+            "SimpleButtonAPIDocumentation.lua:SetText": [
+              "1288b62b271d1cd0665cd47d2d25c503c9497669b9bb5fe3a83afec114be9bb4"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:SetText": [
+              "2e51d22cd11a61efe4a623f493b4b2ef383f88ba76f33e107e9d2d4af2487ca0"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:SetText": [
+              "1288b62b271d1cd0665cd47d2d25c503c9497669b9bb5fe3a83afec114be9bb4"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:SetText": [
+              "2c06611ec44caa77f74524acdafbbff962b500be64f604fa241067e2d4d9310a"
+            ]
+          },
+          "SetTextColor": {
+            "SimpleEditBoxAPIDocumentation.lua:SetTextColor": [
+              "67dc70df8c82e9176794257c2e678d755268091e572405ed0c0e5c6a3bca4d34"
+            ],
+            "SimpleFontAPIDocumentation.lua:SetTextColor": [
+              "67dc70df8c82e9176794257c2e678d755268091e572405ed0c0e5c6a3bca4d34"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:SetTextColor": [
+              "67dc70df8c82e9176794257c2e678d755268091e572405ed0c0e5c6a3bca4d34"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:SetTextColor": [
+              "4190ff49865001dfb5e56b30f68c8dfe0ca3a50b993367afe25b0e00e9e91bf1"
+            ],
+            "SimpleMessageFrameAPIDocumentation.lua:SetTextColor": [
+              "67dc70df8c82e9176794257c2e678d755268091e572405ed0c0e5c6a3bca4d34"
+            ]
+          },
+          "SetTexture": {
+            "SimpleTextureBaseAPIDocumentation.lua:SetTexture": [
+              "8f430afcdd263e4ca0cc857c2e4552055090bafc85d891ec07d5d99265178422"
+            ]
+          },
+          "SetThumbTexture": {
+            "SimpleSliderAPIDocumentation.lua:SetThumbTexture": [
+              "85229e0605e969e5cde854534b4f57c0eac5dec6d3182cd759222efcd618e0f0"
+            ]
+          },
+          "SetValue": {
+            "SimpleSliderAPIDocumentation.lua:SetValue": [
+              "2d966c8fb1af18923301f37f78f1bb5caf9b933dbe763df2f48de334d5596847"
+            ],
+            "SimpleStatusBarAPIDocumentation.lua:SetValue": [
+              "317e7b96ad89b184f920bd06cb150d63331272728fc2adba6c08ceb819316821"
+            ]
+          },
+          "SetValueStep": {
+            "SimpleSliderAPIDocumentation.lua:SetValueStep": [
+              "068052d1aaf027bafe7984bdfa5bf241585be32d98dd905155c1f5be6c9dfe27"
+            ]
+          },
+          "SetVertexColor": {
+            "SimpleRegionAPIDocumentation.lua:SetVertexColor": [
+              "cf3cc215be4330d06e601a47906551e66ffdfcc14f28b6510461698f2e4e1ba5"
+            ]
+          },
+          "SetVerticalScroll": {
+            "SimpleScrollFrameAPIDocumentation.lua:SetVerticalScroll": [
+              "c069c191c65940952286e88637d9a65e3e5a276b61ee1164cd9fefbbc62c6310"
+            ]
+          },
+          "SetWidth": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:SetWidth": [
+              "2cff1a5991cfb1c9a454b41fc4b770a3f0295eeab42dfe850609ea843c61d86d"
+            ]
+          },
+          "SetWordWrap": {
+            "SimpleFontStringAPIDocumentation.lua:SetWordWrap": [
+              "ffecff6f108fc8f21b9aeacf5f21d35deaccf99d39a076c5f209807fd2d37324"
+            ]
+          },
+          "Show": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:Show": [
+              "10ad21a9caf1b267d56451bea748f783514d03da45229c1218d2a0eb354138fd"
+            ],
+            "SimpleFrameAPIDocumentation.lua:Show": [
+              "e7a6af73b845764439b2809d35628bb57b34d8e059873439b5bb30e8e5191827"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:Show": [
+              "10ad21a9caf1b267d56451bea748f783514d03da45229c1218d2a0eb354138fd"
+            ]
+          },
+          "StartMoving": {
+            "SimpleFrameAPIDocumentation.lua:StartMoving": [
+              "42040c7bc8920c0dcbd7638bb9177ab60300592fbfc14d0dc57767fac6099168"
+            ]
+          },
+          "StopMovingOrSizing": {
+            "SimpleFrameAPIDocumentation.lua:StopMovingOrSizing": [
+              "724791233e9a244eb9e025daee19bdd1c42f5d18a0aa64b9f9ee4d19fd76cb2a"
+            ]
+          },
+          "canaccesstable": {
+            "FrameScriptDocumentation.lua:canaccesstable": [
+              "a0c6f89c0bd340bdfbb125e1da8ab6e0c939a8501cb6d5f9e7eb99c9c2c3d99e"
+            ]
+          },
+          "issecretvalue": {
+            "FrameScriptDocumentation.lua:issecretvalue": [
+              "3d34c35863cb302633ba2fa10bf21b795afc850fba0619e40ad2681d1f1c44f4"
+            ]
+          }
+        },
+        "implementation": {
+          "Blizzard_GameTooltip/Classic/GameTooltip.lua": "9c03edb37b4b47fc832068d2a858386b02b82e68fd102eeae0731eeedbddb629",
+          "Blizzard_GameTooltip/HealthBar.lua": "e65dd8e3fc570ca554e7d0de4ba0a40b793cf88d60f5fd9b9a93e2d55e8e94c4",
+          "Blizzard_GameTooltip/Shared/GameTooltipConstants.lua": "cb0063f33fb3805be9c193243d04d8bcfa8d159dde1374eba3640fc8988aaff6",
+          "Blizzard_Menu/11_0_0_MenuImplementationGuide.lua": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "Blizzard_Menu/Cata/MenuVariants.lua": "cbdd2939f3077e99392eaeaad6c80decd10a354c32b8d88df44338a0dad085d3",
+          "Blizzard_Menu/Classic/MenuConstants.lua": "e741c43af90b0520ce10acc4d33d1511e0063f15fae7fe244859a71d9c2cba51",
+          "Blizzard_Menu/Classic/MenuTemplates.lua": "b6e5bfbbebd3472785668d0f8f45035291a204a2e3a28e54c33d801bfce7b09d",
+          "Blizzard_Menu/Compositor.lua": "5a0d123a50705448d87ed1c75799e3f3d537989af01d1118d779fbcb06f1c5b7",
+          "Blizzard_Menu/DropdownButton.lua": "7766cc7b8cbc75f02c94abd5f64958a06631090eb088d8c8d7c1bf59d8878fa1",
+          "Blizzard_Menu/Menu.lua": "3a6258d18966897d40d0cf12ffa9bbd4dab2c4762b8c6ce9e24190104c0d7f6c",
+          "Blizzard_Menu/MenuConstants.lua": "632e72d0b4232dba6448b403ade9279e159f09dca6b70b1df4b573a396742dc2",
+          "Blizzard_Menu/MenuTemplates.lua": "6e300d189a5585feb000656b879c38fa39be50ec855773e0582887fdaddb18a0",
+          "Blizzard_Menu/MenuUtil.lua": "7209efcddc496a1b111a8b4b88cda72735a6209a7b4e1452c609029fb9fdab14",
+          "Blizzard_Menu/MenuVariants.lua": "e963d9406a1b9fc28f2d916dcf8069b5f602577c9a186069267a33b1f29ecffa",
+          "Blizzard_Menu/Vanilla/MenuVariants.lua": "155341b3cc15d9e65e8867dffaeb0799b7f0faba53a1d0ddf9636d80b80aab9f",
+          "Blizzard_Minimap/Cata/Minimap_Overrides.lua": "6a2b4a430dd7327bdda7a5007578cb6fcebe109d0feb28efb5057109801e1e6d",
+          "Blizzard_Minimap/Classic/GameTime_NoCalendar.lua": "beac1824c4a90080acdcecdf1fbe0d0cd33463bf119998aeecd7e2cf8a912a9a",
+          "Blizzard_Minimap/Classic/GameTime_Shared.lua": "38a883da7c3584da86a0ee178c0e2447fc115bfee77b8c3b0713e260f0b81cf4",
+          "Blizzard_Minimap/Classic/Minimap.lua": "50e070ef98156ee5457c40a1297e6e8d66edb4fd2689677efe0662662d4b2262",
+          "Blizzard_Minimap/Classic/MinimapTracking_Dropdown.lua": "9de71ea3b4614f63d7a0a1dcbc6170793aee80dbf77db088545c25d3568c33ed",
+          "Blizzard_Minimap/Classic/MinimapTracking_Simple.lua": "f5f8fe5e1786e9c661e34241b37e2ac8590fbc53c06dda6c94a69f5909184369",
+          "Blizzard_Minimap/Classic/Minimap_Overrides.lua": "d7f1872a34239d88c19f23f630b51cf6e59d2ccd543e06d7e33a31e33ae679e8",
+          "Blizzard_Minimap/Mists/Minimap_Overrides.lua": "0a2895e54293e28378bf3ef75bdf5ec23134b0c0b5e49e4d5a8325990e300f4a",
+          "Blizzard_Minimap/Wrath/GameTime.lua": "0f96f123e4d4d77fb9a19d6efdf50bd1862b153bfdf4c7f464753cd120be8877",
+          "Blizzard_Minimap/Wrath/Minimap_Overrides.lua": "7ce21829e61faf750d8b591b7d8bcea33268f8f1618e74419a0f6905523c4179",
+          "Blizzard_SharedXML/Backdrop.lua": "f84b326fd848db1075995e7e353d7f4f0cdc19f228f756f63f629f745f19d5a6"
+        },
+        "xml": {
+          "BackdropTemplate": {
+            "Blizzard_SharedXML/Backdrop.xml": "714370d03094142b4d6711740cc1b437df125231d8f7ab271fe16234d48af7b5"
+          },
+          "GameFontDisable": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8d5f24ef93d32129dd4ca3e21bb80f920225a5986d9b95135bd8e3c34a28e262"
+          },
+          "GameFontDisableSmall": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8d5f24ef93d32129dd4ca3e21bb80f920225a5986d9b95135bd8e3c34a28e262"
+          },
+          "GameFontHighlight": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8d5f24ef93d32129dd4ca3e21bb80f920225a5986d9b95135bd8e3c34a28e262"
+          },
+          "GameFontNormal": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8d5f24ef93d32129dd4ca3e21bb80f920225a5986d9b95135bd8e3c34a28e262"
+          },
+          "GameFontNormalLarge": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8d5f24ef93d32129dd4ca3e21bb80f920225a5986d9b95135bd8e3c34a28e262"
+          },
+          "InputBoxTemplate": {
+            "Blizzard_SharedXML/SecureUIPanelTemplates.xml": "e9b315bf8488ea777a2464aa93ff87507ca16979af365e7325b1e71109e44ca6"
+          },
+          "UICheckButtonTemplate": {
+            "Blizzard_SharedXML/Shared/Button/CheckButtonTemplates.xml": "004f99e99c06bb38674054a0f9147eb5bc49664e57fafdf038ce2f7e0e73f41e"
+          },
+          "UIPanelButtonTemplate": {
+            "Blizzard_SharedXML/Classic/SharedUIPanelTemplates.xml": "c671d1ebe1f0091d05846ff6b55faf12c59c2113b93b69c3aaf448aef4a9bf1c"
+          },
+          "UIPanelCloseButton": {
+            "Blizzard_SharedXML/Classic/SharedUIPanelTemplates.xml": "c671d1ebe1f0091d05846ff6b55faf12c59c2113b93b69c3aaf448aef4a9bf1c"
+          },
+          "UIPanelScrollFrameTemplate": {
+            "Blizzard_SharedXML/SecureScrollTemplates.xml": "ebfd8115b5d9ebaff971331ba53f8eeecc84c9e0aac91a4684b22b230c624450"
+          },
+          "WowStyle1DropdownTemplate": {
+            "Blizzard_Menu/Classic/MenuTemplates.xml": "cf11b6890901c28f908e2bef2df64fa54f4d7a0573b2e8fe79f797cef72ce87e"
+          }
+        }
+      },
+      "revision": "ed79d945e8ae1d939ff3823170436f665a317092"
+    },
+    "88568": {
+      "build": "1.60.1.71619",
+      "contract": {
+        "api": {
+          "ADDON_LOADED": {
+            "AddOnsDocumentation.lua:AddonLoaded": [
+              "c4dcbf25959ccc0187ace23c4c2275681c35213aa3cb7474bcef42592f5dcbf4"
+            ]
+          },
+          "ClearAllPoints": {
+            "SimpleLineAPIDocumentation.lua:ClearAllPoints": [
+              "46d404fcea481fb4bcb22943f20dc1999d3196ad23692c6cdf88caa13e82e862"
+            ],
+            "SimpleScriptRegionResizingAPIDocumentation.lua:ClearAllPoints": [
+              "5ff1b03058221d401a24cf2eb4aef18aaed67d53fc00f99da2f632d1cc7ad36f"
+            ]
+          },
+          "ClearFocus": {
+            "FrameAPISimpleCheckoutDocumentation.lua:ClearFocus": [
+              "fbd025f60f9e2ec25b42d528aa1697c6485b450b89e414d981ac3d0f5b0155b5"
+            ],
+            "SimpleBrowserAPIDocumentation.lua:ClearFocus": [
+              "fbd025f60f9e2ec25b42d528aa1697c6485b450b89e414d981ac3d0f5b0155b5"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:ClearFocus": [
+              "f8d656ed9b4c1cea23c886de84d57a8ff4cfd2093d227d3fc7d327be21822486"
+            ],
+            "TargetScriptDocumentation.lua:ClearFocus": [
+              "9b036221e8fd93a5ee4c43b10104d0630b9d4d0ccad07d52ee57cc33e29e7ed2"
+            ]
+          },
+          "CreateFontString": {
+            "SimpleFrameAPIDocumentation.lua:CreateFontString": [
+              "23f501d4f18d879bae5d8eb8db482a33605bda1f952e5800514e8b5f5a794a27"
+            ]
+          },
+          "CreateTexture": {
+            "SimpleFrameAPIDocumentation.lua:CreateTexture": [
+              "042c091f26a6cd6d00a63377e872dbb6cf2c5bd39b5433be2bd06e98411cc6e4"
+            ]
+          },
+          "EnableMouse": {
+            "SimpleScriptRegionAPIDocumentation.lua:EnableMouse": [
+              "085de5d6530eb4ab5ce8d039e1b6f58751eeae100b81d88694846b230ff56254"
+            ]
+          },
+          "GetCenter": {
+            "SimpleScriptRegionAPIDocumentation.lua:GetCenter": [
+              "98b6794189b54daafcd1d1e26ab723937386fe1821964da372b9b09a6d45daaf"
+            ]
+          },
+          "GetChecked": {
+            "SimpleCheckboxAPIDocumentation.lua:GetChecked": [
+              "1108b5174fe569e63e1404d486b3694782d82b1ef5cb51d53c1220507798ea02"
+            ]
+          },
+          "GetChildren": {
+            "SimpleFrameAPIDocumentation.lua:GetChildren": [
+              "c892cc4d342b64f37957fd49a0b7569a9d080769042be05a4c29b7f349ccc899"
+            ]
+          },
+          "GetCursorPosition": {
+            "InputDocumentation.lua:GetCursorPosition": [
+              "94ea8097f2aa507d32357e5e053ef0534f35c485bdd11c7a732db9cf4fd71596"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:GetCursorPosition": [
+              "a22c3d769ad97bbdddab15b5a0de24b2335b9919809e2f5f7511e38c2fad418b"
+            ]
+          },
+          "GetEffectiveScale": {
+            "SimpleFrameAPIDocumentation.lua:GetEffectiveScale": [
+              "55d473bf3ebbe5a68e33ea03ca306d62db84b4790a4f98512e5f96a5e1b2062d"
+            ],
+            "SimpleRegionAPIDocumentation.lua:GetEffectiveScale": [
+              "55d473bf3ebbe5a68e33ea03ca306d62db84b4790a4f98512e5f96a5e1b2062d"
+            ]
+          },
+          "GetFont": {
+            "SimpleEditBoxAPIDocumentation.lua:GetFont": [
+              "6b865eef50083198fc73d267e559976359d054c9e6d9d2b4640db68773cedd07"
+            ],
+            "SimpleFontAPIDocumentation.lua:GetFont": [
+              "d66b6df4e8e3e69f3583adb84f23ce25a345a42a287ea6f357365a36041d6402"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:GetFont": [
+              "c15b905130dad7b9358e99ef115bc3354b89709d04f1dc7e801c6079b0fece2f"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:GetFont": [
+              "f22502c71aaa383843efb429ae895e8aee441cd4fd5bd04af302b3eee040b976"
+            ],
+            "SimpleMessageFrameAPIDocumentation.lua:GetFont": [
+              "d66b6df4e8e3e69f3583adb84f23ce25a345a42a287ea6f357365a36041d6402"
+            ]
+          },
+          "GetFrameLevel": {
+            "SimpleFrameAPIDocumentation.lua:GetFrameLevel": [
+              "8c3ff88d72bb69785c51ac183f6c5db6f3ec4f3cc28a2e1cace5b83fb32f61bf"
+            ]
+          },
+          "GetFrameStrata": {
+            "SimpleFrameAPIDocumentation.lua:GetFrameStrata": [
+              "ea7bece800ea8bed23cebcb6a58a6c579b30620b9e0af0ff7b1eee2ad88e4181"
+            ]
+          },
+          "GetHeight": {
+            "SimpleScriptRegionAPIDocumentation.lua:GetHeight": [
+              "b66da15c6070d8c25f766a9bbb198bcbc989267ea648c4a37a310d140edccfb6"
+            ]
+          },
+          "GetLocale": {
+            "LocaleDocumentation.lua:GetLocale": [
+              "6f66a1a591202e3d7454997fdd27caa481c5bab14531175d72eec0130ec8eecd"
+            ],
+            "LuaLocaleContextAPIDocumentation.lua:GetLocale": [
+              "04ed1b258b4137d1aeb9bacacd8da5e8a6c21405b4a39d26bb196bf2478eb3a2"
+            ]
+          },
+          "GetName": {
+            "ContributionCollectorDocumentation.lua:GetName": [
+              "f376987134bd81469e332f637e3481a2c1cdb6e36bb9175396e206bccc7b8ab6"
+            ],
+            "PetBattlesDocumentation.lua:GetName": [
+              "fb27c26489d0c4119caa4e1a8ee7e3a0a2ea8702fcadddb96874fa19672214e1"
+            ],
+            "PlayerLocationDocumentation.lua:GetName": [
+              "0a138674256d8f9f1c1a29969abf99a520523f933144c0a90b44b607317a7397"
+            ],
+            "SimpleFrameScriptObjectAPIDocumentation.lua:GetName": [
+              "b453a9c80a075c63f9b5ac1f09044a8996a14b0a6b20e0a8a351b82b51ffb43c"
+            ]
+          },
+          "GetNormalTexture": {
+            "SimpleButtonAPIDocumentation.lua:GetNormalTexture": [
+              "d80f768609deab185bb8308f56f7edf4cc0f6b194a8df88c86e6b3ce98bfaf67"
+            ]
+          },
+          "GetNumPoints": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:GetNumPoints": [
+              "7a6739c4c2dec5ff5bf282f18904da420c157e7110278a033f28610bbdf90ada"
+            ]
+          },
+          "GetParent": {
+            "SimpleObjectAPIDocumentation.lua:GetParent": [
+              "b8f9f2aa59e669d5d5c3494ee1d177e16fc75ca3992a3f85ced8f6670cea7e10"
+            ]
+          },
+          "GetPoint": {
+            "LuaColorCurveObjectAPIDocumentation.lua:GetPoint": [
+              "e69a99b3f83ee788dbfe2fd4b20183776bd30352366e7c7265f2536604b68d33"
+            ],
+            "LuaCurveObjectAPIDocumentation.lua:GetPoint": [
+              "6123d9d2abc9b890d24bfc53e5ce4cde524516832dfe920d53af0df1fdbc2966"
+            ],
+            "SimpleScriptRegionResizingAPIDocumentation.lua:GetPoint": [
+              "876b1e82063d75b0ab16a4263b1a9fc7e431bf2e4bcec2e7049442933f7d6a83"
+            ]
+          },
+          "GetRegions": {
+            "SimpleFrameAPIDocumentation.lua:GetRegions": [
+              "ca266a3f699beecc3e37948eb8f6f1b698755c5fa070a9f57fa1b351f3bef723"
+            ]
+          },
+          "GetScale": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:GetScale": [
+              "58ba7d177c02e856694e306a72307543fe484810d10e6d36c6065094b4f756c2"
+            ],
+            "SimpleAnimScaleAPIDocumentation.lua:GetScale": [
+              "1b2f0d8c6dbd492cea362b8810634895acea4233f770f6051136f29e7a8d7703"
+            ],
+            "SimpleFrameAPIDocumentation.lua:GetScale": [
+              "4692b5615a3455289bb65e2839483e0956c0074cf992fd832d95f972aa21050c"
+            ],
+            "SimpleRegionAPIDocumentation.lua:GetScale": [
+              "ae3271a712aaf4579819fece9f39727567dd2e920cadc5c461799fb82dcdd665"
+            ]
+          },
+          "GetScript": {
+            "SimpleAnimAPIDocumentation.lua:GetScript": [
+              "204cae98ffb671423395dac0115b886785ccba7fc517a546fc4c7bb769eb5ad2"
+            ],
+            "SimpleAnimGroupAPIDocumentation.lua:GetScript": [
+              "204cae98ffb671423395dac0115b886785ccba7fc517a546fc4c7bb769eb5ad2"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:GetScript": [
+              "204cae98ffb671423395dac0115b886785ccba7fc517a546fc4c7bb769eb5ad2"
+            ]
+          },
+          "GetTexCoord": {
+            "SimpleTextureBaseAPIDocumentation.lua:GetTexCoord": [
+              "d5d24345137bd92b0904913b8fbd9185429eb6964688759fbac46793d8aed722"
+            ]
+          },
+          "GetText": {
+            "GossipInfoDocumentation.lua:GetText": [
+              "090fe0ad8968745d01bbc64004c8eba16302d92115aa09c02d747ed58beec7d6"
+            ],
+            "SimpleButtonAPIDocumentation.lua:GetText": [
+              "70cc36e9beefdf1f98597b5925fc3f4ddf46bfbb0874309a92fb8261e5914814"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:GetText": [
+              "70cc36e9beefdf1f98597b5925fc3f4ddf46bfbb0874309a92fb8261e5914814"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:GetText": [
+              "70cc36e9beefdf1f98597b5925fc3f4ddf46bfbb0874309a92fb8261e5914814"
+            ]
+          },
+          "GetTexture": {
+            "SimpleTextureBaseAPIDocumentation.lua:GetTexture": [
+              "afa238d5f3eb92a7b0d0adc9291d02db9b760e76fe1593cc538e0e9b36ae1b4f"
+            ]
+          },
+          "GetThumbTexture": {
+            "SimpleSliderAPIDocumentation.lua:GetThumbTexture": [
+              "668f63272ec7133fe36886a86da255b8bfeaadc8ccbd6bcd366b9e8df1655b3f"
+            ]
+          },
+          "GetUnboundedStringWidth": {
+            "SimpleFontStringAPIDocumentation.lua:GetUnboundedStringWidth": [
+              "05688a666f4bea33b92956793eee8bfb28d9d839536f3289b5d4a4784d5389f9"
+            ]
+          },
+          "GetValue": {
+            "SimpleSliderAPIDocumentation.lua:GetValue": [
+              "2c01839f2d4f926159881ab7ff18075f222bc5e5d70fc54f68bd9026fb7912f9"
+            ],
+            "SimpleStatusBarAPIDocumentation.lua:GetValue": [
+              "a1c7f503419dc315c00364b7e5ab2babea2bc3fc59828b997131c9e37dcd98af"
+            ]
+          },
+          "GetVerticalScroll": {
+            "SimpleScrollFrameAPIDocumentation.lua:GetVerticalScroll": [
+              "584bc9961e6488a1d2c2e095df5ea8455a2e2b591355d81a299ee78f9f1698fe"
+            ]
+          },
+          "GetWidth": {
+            "SimpleScriptRegionAPIDocumentation.lua:GetWidth": [
+              "b4d83094c1116425b6450f4720374651549953e41b9fae45db99cded4ed61977"
+            ]
+          },
+          "HasAccessConstraints": {
+            "SimpleFrameScriptObjectAPIDocumentation.lua:HasAccessConstraints": [
+              "5c4f94d9195d6c9cab5480ea7cf9baff7c63f6963722f56d1f017595006e9117"
+            ]
+          },
+          "HasAnyForbiddenAspects": {
+            "SimpleFrameScriptObjectAPIDocumentation.lua:HasAnyForbiddenAspects": [
+              "63e05665d86424f38dacd4d7cb60caa848e41f980609db065742e3d3f87f5ac9"
+            ]
+          },
+          "HasAnySecretAspect": {
+            "SimpleFrameScriptObjectAPIDocumentation.lua:HasAnySecretAspect": [
+              "d1d8999394372c55791c5ec9da5527247f43c53add47c1acdd9d2f37343a4e36"
+            ]
+          },
+          "HasFixedFrameLevel": {
+            "SimpleFrameAPIDocumentation.lua:HasFixedFrameLevel": [
+              "642c6e6f055cfe2a4d45baedbeb55f9fc2440431a5ef9bfe8dcc04fd6dd9d35c"
+            ]
+          },
+          "HasFixedFrameStrata": {
+            "SimpleFrameAPIDocumentation.lua:HasFixedFrameStrata": [
+              "54c5292adda4f319a732a749280c2fedee88291b9130870a61811cbd3b1fd74d"
+            ]
+          },
+          "HasSecretValues": {
+            "DurationTextBindingObjectAPIDocumentation.lua:HasSecretValues": [
+              "451fe60cafae55591795a2a2b0f0d0100c1d2df0f993ea4c1633e73aa1d88a15"
+            ],
+            "LuaCurveObjectBaseAPIDocumentation.lua:HasSecretValues": [
+              "47f2bafb11b8b9d15dadfad8565bf8140c8b1c5e7b8b64d226c2d19aa0724415"
+            ],
+            "LuaDurationObjectAPIDocumentation.lua:HasSecretValues": [
+              "c38668a549d7078114168f3ababa9ee572ce801e15679b3db959ecf6843b0673"
+            ],
+            "SimpleFrameScriptObjectAPIDocumentation.lua:HasSecretValues": [
+              "8f5174eaf8e037b2538dae73a577803c8babf95ade48c41869067ee5c683aeb5"
+            ],
+            "UnitHealPredictionCalculatorAPIDocumentation.lua:HasSecretValues": [
+              "19948ad772a29d8fe9d9425710d0e728bae59ec53a81821baf29a0fdb1f6e1e2"
+            ]
+          },
+          "Hide": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:Hide": [
+              "338a838dca78e36bea0ad99a5a32e3e4ee75382b8581cf36053fa4a060500dac"
+            ],
+            "SimpleFrameAPIDocumentation.lua:Hide": [
+              "87219f72ce66adcf4ea7926fabd64719e524d0f6dc2272dc9ecd2d9c0c7c97a4"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:Hide": [
+              "338a838dca78e36bea0ad99a5a32e3e4ee75382b8581cf36053fa4a060500dac"
+            ]
+          },
+          "HookScript": {
+            "SimpleAnimAPIDocumentation.lua:HookScript": [
+              "06b2a43b2c6600ac2faa04ba7c840457669b7eb55f4bb8353a79e5b59f3c39db"
+            ],
+            "SimpleAnimGroupAPIDocumentation.lua:HookScript": [
+              "06b2a43b2c6600ac2faa04ba7c840457669b7eb55f4bb8353a79e5b59f3c39db"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:HookScript": [
+              "06b2a43b2c6600ac2faa04ba7c840457669b7eb55f4bb8353a79e5b59f3c39db"
+            ]
+          },
+          "InCombatLockdown": {
+            "RestrictedActionsDocumentation.lua:InCombatLockdown": [
+              "68a0e4992cb926e4f4e423ae53edc2dfd3ccf2f8f3c799686689690502af2f49"
+            ]
+          },
+          "IsAnchoringRestricted": {
+            "SimpleScriptRegionAPIDocumentation.lua:IsAnchoringRestricted": [
+              "95ca52f6383c5951f7b0df9623a4d7e66f49ce30df0781c462c175e850aee3ec"
+            ]
+          },
+          "IsAnchoringSecret": {
+            "SimpleScriptRegionAPIDocumentation.lua:IsAnchoringSecret": [
+              "006a4867d3491e708ebbc102f67b6655463d999663ffaeac7a3b89fb37f4217b"
+            ]
+          },
+          "IsEnabled": {
+            "AddOnProfilerDocumentation.lua:IsEnabled": [
+              "ca6571419112968d6e8028dcb88f62cd649097401fb9aecabd1bf00fff0c9285"
+            ],
+            "ClubDocumentation.lua:IsEnabled": [
+              "36d4de3eabb311144d1b9a04a835a68b20cfa72fffd25a370d8f6a897ce6ca19"
+            ],
+            "ClubFinderDocumentation.lua:IsEnabled": [
+              "de344ef7e77aef2aa6d8c19e95a68db6f7de567df12a89e32ce10491536e6150"
+            ],
+            "CombatAudioAlertDocumentation.lua:IsEnabled": [
+              "de344ef7e77aef2aa6d8c19e95a68db6f7de567df12a89e32ce10491536e6150"
+            ],
+            "DiscordDocumentation.lua:IsEnabled": [
+              "a6b039ed4afd1e89a38833eea0c607c97f0b834820c24ced2b00fa7aa60d0757"
+            ],
+            "DurationTextBindingObjectAPIDocumentation.lua:IsEnabled": [
+              "8205b79588095151d37040149889033cbc4ae1ac231de09c1b2be8272d953cca"
+            ],
+            "GamePadDocumentation.lua:IsEnabled": [
+              "a6b039ed4afd1e89a38833eea0c607c97f0b834820c24ced2b00fa7aa60d0757"
+            ],
+            "PhotoSharingUIDocumentation.lua:IsEnabled": [
+              "a6b039ed4afd1e89a38833eea0c607c97f0b834820c24ced2b00fa7aa60d0757"
+            ],
+            "SimpleButtonAPIDocumentation.lua:IsEnabled": [
+              "0b4fb4cfb4e5b4adea353fd9eebc0c6dd92f51bcd8d09e820cba2056a0c8cffd"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:IsEnabled": [
+              "afcc0b420fbaeaad23047eb9785578669cee2c63ad02f6acf279c05de729d6fe"
+            ],
+            "SimpleSliderAPIDocumentation.lua:IsEnabled": [
+              "1939981df4ff17ece40753d48ac7b95704f4709a2d68714bf9251bcf4836b46d"
+            ],
+            "StorePublicUIDocumentation.lua:IsEnabled": [
+              "a6b039ed4afd1e89a38833eea0c607c97f0b834820c24ced2b00fa7aa60d0757"
+            ],
+            "VoiceChatDocumentation.lua:IsEnabled": [
+              "de344ef7e77aef2aa6d8c19e95a68db6f7de567df12a89e32ce10491536e6150"
+            ]
+          },
+          "IsForbidden": {
+            "SimpleFrameScriptObjectAPIDocumentation.lua:IsForbidden": [
+              "2ceec70a553149d6e7e9b9eb9e0375f5c810d2df9f62bc8ce08762c55dd93959"
+            ]
+          },
+          "IsObjectType": {
+            "SimpleFrameScriptObjectAPIDocumentation.lua:IsObjectType": [
+              "c77949dde82ab7c9bc4acc1a22358345fc77c34cadec15f42179a7a32da05084"
+            ]
+          },
+          "IsProtected": {
+            "SimpleScriptRegionAPIDocumentation.lua:IsProtected": [
+              "ce745a4bdc3b547047d984c5a9272535503dc146272a6fd4b88466c1f404edd0"
+            ]
+          },
+          "IsShown": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:IsShown": [
+              "00747467da69abff868475e8f6860a29d7af32e2bc9e49b0151c76b43fa64d21"
+            ],
+            "SimpleFrameAPIDocumentation.lua:IsShown": [
+              "1a20de392550568c5db87d29a0620a5fdfad7771e0ed53aeeb7b17addd36d16a"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:IsShown": [
+              "1a20de392550568c5db87d29a0620a5fdfad7771e0ed53aeeb7b17addd36d16a"
+            ]
+          },
+          "PLAYER_LOGIN": {
+            "SystemDocumentation.lua:PlayerLogin": [
+              "3c32890d702011442af0f4587fa4a0ba76b3af73dc00e37d153f4e47cf7f21fa"
+            ]
+          },
+          "PLAYER_REGEN_DISABLED": {
+            "UnitDocumentation.lua:PlayerRegenDisabled": [
+              "51553c1546bffae9b1ccdae546ee5fcf4fb732a932a983f6579946380e2731c7"
+            ]
+          },
+          "PLAYER_REGEN_ENABLED": {
+            "UnitDocumentation.lua:PlayerRegenEnabled": [
+              "19417b924de1f9815338f195860bccfac716e6d5f1d7485283d022343610fb9a"
+            ]
+          },
+          "RegisterEvent": {
+            "SimpleFrameAPIDocumentation.lua:RegisterEvent": [
+              "ebe0baf6980a2112a4bcb925f395baf67c213349506a96529238795669ac22e4"
+            ]
+          },
+          "RegisterForClicks": {
+            "SimpleButtonAPIDocumentation.lua:RegisterForClicks": [
+              "7969e25477435bc51ee83e458fb208c03f49d721bf84d47b8bf1d779415a7f6e"
+            ]
+          },
+          "RegisterForDrag": {
+            "SimpleFrameAPIDocumentation.lua:RegisterForDrag": [
+              "2d6bb8a5fcd01890f6bd13070de327f7a6cba0b41d04a1a2dd2c4904f7ab589d"
+            ]
+          },
+          "SetAutoFocus": {
+            "SimpleEditBoxAPIDocumentation.lua:SetAutoFocus": [
+              "f5613ad426e72c8c40e89bbc4ac76dbbbd6aeb31c8bcb3a37f75b3c1f8ea7e3d"
+            ]
+          },
+          "SetChecked": {
+            "SimpleCheckboxAPIDocumentation.lua:SetChecked": [
+              "371e83e5c6c0f060341079ce74421baa5e5ff4b508aa1e19c3e0e5a78625deb0"
+            ]
+          },
+          "SetClampedToScreen": {
+            "SimpleFrameAPIDocumentation.lua:SetClampedToScreen": [
+              "e5801a41687c9e3e8ad573e19c166f9bc5e6fc1d1f13d707af29fd9b5ff69ab4"
+            ]
+          },
+          "SetEnabled": {
+            "DurationTextBindingObjectAPIDocumentation.lua:SetEnabled": [
+              "d87a7b562449b9432a2ab18d60f343131cc75cddbd4fa7aa3f6cb12a835df40c"
+            ],
+            "SimpleButtonAPIDocumentation.lua:SetEnabled": [
+              "d7e02559037f3a9d5b23104c3e00ec387169464305c4b8e176264b3d959474dc"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:SetEnabled": [
+              "806fd795c191ff42878952e653e014f51d385780679b04e864c2020287758d29"
+            ],
+            "SimpleSliderAPIDocumentation.lua:SetEnabled": [
+              "a520cf539ce75b8758ea3e3700402c888dcd2e200d9306d627d2cfd7c94c859f"
+            ]
+          },
+          "SetFixedFrameLevel": {
+            "SimpleFrameAPIDocumentation.lua:SetFixedFrameLevel": [
+              "9d99b92d4af94a6e01abb29315f1cd1934aa2ea4676c4cea0438ea4e6b86dd4d"
+            ]
+          },
+          "SetFixedFrameStrata": {
+            "SimpleFrameAPIDocumentation.lua:SetFixedFrameStrata": [
+              "386efea5aaa34d8ef44b22a9cb5c947e8027c3687beaeb45102546f824b344a8"
+            ]
+          },
+          "SetFont": {
+            "SimpleEditBoxAPIDocumentation.lua:SetFont": [
+              "2677d132d1a3ad0bedbbda65d42cdc394a16b6ffb048cfbedd7ab31aaebbb34a"
+            ],
+            "SimpleFontAPIDocumentation.lua:SetFont": [
+              "2b05ca161701ce492b6302786ad4a587ce064e580cd7e4e0ce831e983dcf2d98"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:SetFont": [
+              "3b05a4bfcef00df68c0f8635abee19baaf2694769526a446d5d4148393190478"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:SetFont": [
+              "19c9e1ff2d64d6ff7a2b7e2ed64ba2c95b386f217d026a3fd868f9e2d610da40"
+            ],
+            "SimpleMessageFrameAPIDocumentation.lua:SetFont": [
+              "2b05ca161701ce492b6302786ad4a587ce064e580cd7e4e0ce831e983dcf2d98"
+            ]
+          },
+          "SetFrameLevel": {
+            "SimpleFrameAPIDocumentation.lua:SetFrameLevel": [
+              "3a1bee0ae3ad24524f4c7b3c9517a2ffc5e7254574831e3810b3c6b3d3055d39"
+            ]
+          },
+          "SetFrameStrata": {
+            "SimpleFrameAPIDocumentation.lua:SetFrameStrata": [
+              "71a2e44ff25ab09efffdeb74e2d41db535797f54068956b28622b8bcc062a176"
+            ]
+          },
+          "SetHeight": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:SetHeight": [
+              "2c3160d279f1e63da961cb37517f29cf633a4cca1b042feaf29645bdafad9c87"
+            ]
+          },
+          "SetHighlightTexture": {
+            "SimpleButtonAPIDocumentation.lua:SetHighlightTexture": [
+              "b99965dbb15826372fa1510e560fbd849a3126955a8d05293d0226bfbd1af7a4"
+            ]
+          },
+          "SetHitRectInsets": {
+            "SimpleFrameAPIDocumentation.lua:SetHitRectInsets": [
+              "4a1d4fbf2410e4051ccc34cb31dc8a0903c885ccc1d62187bd0a74d3040eb37d"
+            ]
+          },
+          "SetJustifyH": {
+            "SimpleEditBoxAPIDocumentation.lua:SetJustifyH": [
+              "d6924305ec47a303b22c5c9099cd57a4eacb4e770ee142e657adf2363b9d8bc5"
+            ],
+            "SimpleFontAPIDocumentation.lua:SetJustifyH": [
+              "d6924305ec47a303b22c5c9099cd57a4eacb4e770ee142e657adf2363b9d8bc5"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:SetJustifyH": [
+              "d6924305ec47a303b22c5c9099cd57a4eacb4e770ee142e657adf2363b9d8bc5"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:SetJustifyH": [
+              "80afdf92e896b40f76e744eb2e27e0bee838b2c03fa2b707b55a6a27e685c0a2"
+            ],
+            "SimpleMessageFrameAPIDocumentation.lua:SetJustifyH": [
+              "d6924305ec47a303b22c5c9099cd57a4eacb4e770ee142e657adf2363b9d8bc5"
+            ]
+          },
+          "SetMaxLetters": {
+            "SimpleEditBoxAPIDocumentation.lua:SetMaxLetters": [
+              "c6f38f9d54f3f66ff8b52cb7be39d40f53035531fe0c23370214fb8346493923"
+            ]
+          },
+          "SetMaxLines": {
+            "SimpleFontStringAPIDocumentation.lua:SetMaxLines": [
+              "116ea359f2cfb0c1f3c51b94e0f6f0cb145421680b21f102c2c992da2a3b17aa"
+            ]
+          },
+          "SetMinMaxValues": {
+            "SimpleSliderAPIDocumentation.lua:SetMinMaxValues": [
+              "906216f912c039c72512b44a848cc5ae968c453e6f35272e5d62b430ee729aa9"
+            ],
+            "SimpleStatusBarAPIDocumentation.lua:SetMinMaxValues": [
+              "211fac22d12430d2371eccca9e140891a70d7105d243068ba4e46a3d498311d1"
+            ]
+          },
+          "SetMovable": {
+            "SimpleFrameAPIDocumentation.lua:SetMovable": [
+              "2b26f2f0fdcbb5176f4cd7519e07c0ec61f73f485b5e0527774cc2da0a9a6fed"
+            ]
+          },
+          "SetOrientation": {
+            "SimpleSliderAPIDocumentation.lua:SetOrientation": [
+              "254da17254240378e0303364b06b976a7f41ce51441670b71f37131157c62281"
+            ],
+            "SimpleStatusBarAPIDocumentation.lua:SetOrientation": [
+              "254da17254240378e0303364b06b976a7f41ce51441670b71f37131157c62281"
+            ]
+          },
+          "SetParent": {
+            "SimpleAnimAPIDocumentation.lua:SetParent": [
+              "43301510576a2554acff88860b406666be0f825a6d17fa3c517a2e2d1353db13"
+            ],
+            "SimpleControlPointAPIDocumentation.lua:SetParent": [
+              "8c107c5f92655d9eff913d91f9203afdc681b5da6a9a8c26eeb458098f6585f1"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:SetParent": [
+              "291d7934766ee7ef371c412e3ccce00028a63a618526e60461170297ccefa0d8"
+            ]
+          },
+          "SetPoint": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:SetPoint": [
+              "c5f9f0637ddd5b13b5776bb67974e343c4347f4794ae0e6387e7d7423fa10414"
+            ]
+          },
+          "SetScale": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:SetScale": [
+              "c6fff7892838cbc74c7acf17bded427ffbf97ae43826082e2111ebf6909e96be"
+            ],
+            "SimpleAnimScaleAPIDocumentation.lua:SetScale": [
+              "a2dd1aea9629098f097c833139fdd4ebbe6e4abafc358ebed8e30cb33431f113"
+            ],
+            "SimpleFrameAPIDocumentation.lua:SetScale": [
+              "6150e6fc518f99cb65c291fc71f31eb3c5c967f7c4d7eaa4645655319ac47c51"
+            ],
+            "SimpleRegionAPIDocumentation.lua:SetScale": [
+              "6150e6fc518f99cb65c291fc71f31eb3c5c967f7c4d7eaa4645655319ac47c51"
+            ]
+          },
+          "SetScript": {
+            "SimpleAnimAPIDocumentation.lua:SetScript": [
+              "bb53fda412e54076c17c0116a64856ff2bd1f896e4e09d1044ee77168e86d3c7"
+            ],
+            "SimpleAnimGroupAPIDocumentation.lua:SetScript": [
+              "bb53fda412e54076c17c0116a64856ff2bd1f896e4e09d1044ee77168e86d3c7"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:SetScript": [
+              "bb53fda412e54076c17c0116a64856ff2bd1f896e4e09d1044ee77168e86d3c7"
+            ]
+          },
+          "SetScrollChild": {
+            "SimpleScrollFrameAPIDocumentation.lua:SetScrollChild": [
+              "cf0e82a23419c7d23cdaefe00918cb85cb9c9f4e7f71c7a0189c809cac7c1ed8"
+            ]
+          },
+          "SetShown": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:SetShown": [
+              "3c988272031c0160fdb1293fa695c05f5a9a418e0eac998ae7b93576b12390a1"
+            ],
+            "SimpleFrameAPIDocumentation.lua:SetShown": [
+              "fff4ffbd90a578b03b95f6bc68a3439ef770716128cc3f97276178f6b8270817"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:SetShown": [
+              "b42e859eb0ad0113875fcb5203026c9b79614ce9d4406e08fe4826c9915fd226"
+            ]
+          },
+          "SetSize": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:SetSize": [
+              "c8389bc39eeccf002c32786932b74725ecf87fd21fd183146dddf959bdfb0334"
+            ]
+          },
+          "SetTexCoord": {
+            "SimpleTextureBaseAPIDocumentation.lua:SetTexCoord": [
+              "aac876a48b60957358a658e98d39970109a525a9da6e50152cce3ff34d0c544e"
+            ]
+          },
+          "SetText": {
+            "FrameAPITooltipDocumentation.lua:SetText": [
+              "a429ddd1f4416942a9a7c5dd18f4035715d148bf5facb1d7ff46ab12e0afc7ed"
+            ],
+            "SimpleButtonAPIDocumentation.lua:SetText": [
+              "f81f9782088d7b085ea33f7fabdd51dda878fa734fcf3b891754b16278b27164"
+            ],
+            "SimpleEditBoxAPIDocumentation.lua:SetText": [
+              "9e1a0922dbb4855e5a1e8f886033e3008863365781e49ac2390c4ef0c9587171"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:SetText": [
+              "02dd48612dcc192e38e209d81badf3e29702763a20baf27cbe5845291039cd63"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:SetText": [
+              "97c708f009a4786fca07af9e8bb85461b7b8f4453fcaa26845e1172f4066b1a2"
+            ]
+          },
+          "SetTextColor": {
+            "SimpleEditBoxAPIDocumentation.lua:SetTextColor": [
+              "966d905b4af57b2bdf997385967a66c35a170570a06808faa814f67845d638b3"
+            ],
+            "SimpleFontAPIDocumentation.lua:SetTextColor": [
+              "966d905b4af57b2bdf997385967a66c35a170570a06808faa814f67845d638b3"
+            ],
+            "SimpleFontStringAPIDocumentation.lua:SetTextColor": [
+              "a95910df0fd1dd6196b590d9d942fcf837ade2578d7fcaa6618f72accc873e24"
+            ],
+            "SimpleHTMLAPIDocumentation.lua:SetTextColor": [
+              "11641dda3b8dc7be87e9b056a8fd2cab88e3a453edfb58edf593f93934f85cdf"
+            ],
+            "SimpleMessageFrameAPIDocumentation.lua:SetTextColor": [
+              "966d905b4af57b2bdf997385967a66c35a170570a06808faa814f67845d638b3"
+            ]
+          },
+          "SetTexture": {
+            "SimpleTextureBaseAPIDocumentation.lua:SetTexture": [
+              "59a0623267e75e655e0f326ddc14941a24e799ae084477b6901d8c8525ad08f0"
+            ]
+          },
+          "SetThumbTexture": {
+            "SimpleSliderAPIDocumentation.lua:SetThumbTexture": [
+              "ebb96d78ec9d839b970a21de2746d76a11337f7ad432737578257c7dcc9eb5ff"
+            ]
+          },
+          "SetValue": {
+            "SimpleSliderAPIDocumentation.lua:SetValue": [
+              "f4b0f4d0c0e5b940f5b09b7857178dfa1fb45b4c04df0bd553bb1dfecf62b80f"
+            ],
+            "SimpleStatusBarAPIDocumentation.lua:SetValue": [
+              "c7a1d07a281087c8ce27add991b213819c1d0fc65866f4d3dbc4433bdd07be0f"
+            ]
+          },
+          "SetValueStep": {
+            "SimpleSliderAPIDocumentation.lua:SetValueStep": [
+              "3e4dd3ee3c3506896e168004b56b25d2c09525692542ec12517a825fcc4c2f6f"
+            ]
+          },
+          "SetVertexColor": {
+            "SimpleRegionAPIDocumentation.lua:SetVertexColor": [
+              "3eb1485730afde7acafd176504406dbee4abe1c64efb5d087b7c321bc0c19865"
+            ]
+          },
+          "SetVerticalScroll": {
+            "SimpleScrollFrameAPIDocumentation.lua:SetVerticalScroll": [
+              "81629aeb7ad84247127aea53e4680bc584df3f860bb9e8fd8566d30fc1303af9"
+            ]
+          },
+          "SetWidth": {
+            "SimpleScriptRegionResizingAPIDocumentation.lua:SetWidth": [
+              "4e843b2d952ab1225adea294a2db7e624eced0a49ca2cb0452c1d5be01f38ca7"
+            ]
+          },
+          "SetWordWrap": {
+            "SimpleFontStringAPIDocumentation.lua:SetWordWrap": [
+              "7764af1962ece2bd5b76934951c5dfd641c565feba888d2211a3d84c2172085e"
+            ]
+          },
+          "Show": {
+            "FrameAPIModelSceneFrameActorBaseDocumentation.lua:Show": [
+              "10ad21a9caf1b267d56451bea748f783514d03da45229c1218d2a0eb354138fd"
+            ],
+            "SimpleFrameAPIDocumentation.lua:Show": [
+              "e7a6af73b845764439b2809d35628bb57b34d8e059873439b5bb30e8e5191827"
+            ],
+            "SimpleScriptRegionAPIDocumentation.lua:Show": [
+              "10ad21a9caf1b267d56451bea748f783514d03da45229c1218d2a0eb354138fd"
+            ]
+          },
+          "StartMoving": {
+            "SimpleFrameAPIDocumentation.lua:StartMoving": [
+              "bea7c70beb803ffec54a058d46178d49d6d38b83049dc47ebe79dd29a2204dfb"
+            ]
+          },
+          "StopMovingOrSizing": {
+            "SimpleFrameAPIDocumentation.lua:StopMovingOrSizing": [
+              "724791233e9a244eb9e025daee19bdd1c42f5d18a0aa64b9f9ee4d19fd76cb2a"
+            ]
+          },
+          "canaccesstable": {
+            "FrameScriptDocumentation.lua:canaccesstable": [
+              "ccb1026972deaececd06f15471505906d65284d07a257b65205e72e040d117e4"
+            ]
+          },
+          "issecretvalue": {
+            "FrameScriptDocumentation.lua:issecretvalue": [
+              "ef4bf2e06339e919b5f91490cb68eb62fefac6e72cd444b2dadc1da1f04339a0"
+            ]
+          }
+        },
+        "implementation": {
+          "Blizzard_GameTooltip/HealthBar.lua": "e65dd8e3fc570ca554e7d0de4ba0a40b793cf88d60f5fd9b9a93e2d55e8e94c4",
+          "Blizzard_GameTooltip/Mainline/GameTooltip.lua": "41d804719b067a8f39e015de1338eaa1c6147619a708d91d51f1d81efeb23488",
+          "Blizzard_GameTooltip/Shared/GameTooltipConstants.lua": "cb0063f33fb3805be9c193243d04d8bcfa8d159dde1374eba3640fc8988aaff6",
+          "Blizzard_Menu/11_0_0_MenuImplementationGuide.lua": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "Blizzard_Menu/Cata/MenuVariants.lua": "cbdd2939f3077e99392eaeaad6c80decd10a354c32b8d88df44338a0dad085d3",
+          "Blizzard_Menu/Compositor.lua": "5a0d123a50705448d87ed1c75799e3f3d537989af01d1118d779fbcb06f1c5b7",
+          "Blizzard_Menu/DropdownButton.lua": "afc0b390eacb9276424d9e9ab135b45872442c390530984d1f1ddf6eb0c9d412",
+          "Blizzard_Menu/Mainline/MenuConstants.lua": "d2c235d66cff93d6da3536171e399949016c3c2a004bf1b745ee3b65e1e7b358",
+          "Blizzard_Menu/Mainline/MenuTemplates.lua": "074e4c4c46f3a3896890b57a2b62b1e9f3214132bffa4e6bb39976a9b61756f6",
+          "Blizzard_Menu/Mainline/MenuVariants.lua": "0f06b0c860414b994b36a28c97cb019a5162292f0c9efea12e18375de726c59a",
+          "Blizzard_Menu/Menu.lua": "ae58ff6703ee498cfb0d54cdba4b8644c257467b7765a6c4a9b2a8cf4e27dca9",
+          "Blizzard_Menu/MenuConstants.lua": "632e72d0b4232dba6448b403ade9279e159f09dca6b70b1df4b573a396742dc2",
+          "Blizzard_Menu/MenuTemplates.lua": "b9b9c238879e835ccd7899793d5ebbfe6f09ded48ea72048753faa9cb199b10c",
+          "Blizzard_Menu/MenuUtil.lua": "5e8e18a0d0b8fcecdc4615c7daad55c062308c1b7cb4d330603c25e5126f8cc4",
+          "Blizzard_Menu/MenuVariants.lua": "e963d9406a1b9fc28f2d916dcf8069b5f602577c9a186069267a33b1f29ecffa",
+          "Blizzard_Menu/Vanilla/MenuVariants.lua": "155341b3cc15d9e65e8867dffaeb0799b7f0faba53a1d0ddf9636d80b80aab9f",
+          "Blizzard_Minimap/Camelot/AddonCompartment.lua": "bce48b4603efbc44a889e1a02caa632133e22f98c09c153bd097a155c907fe53",
+          "Blizzard_Minimap/Camelot/Diel.lua": "8b04c1c355780c08ef2378c4064f67d56ae58472e6ddc5f2e5def1d230f2ea66",
+          "Blizzard_Minimap/Camelot/GameTimeFrame.lua": "483cc52264403f0723db55eb5a440a7cd4845cfaad03f024d8c353fb38e2ab7e",
+          "Blizzard_Minimap/Camelot/Minimap.lua": "3716b1551dab81f741a0dab1c129532d06e8c2e8444dda82d2783e6d870b62b6",
+          "Blizzard_Minimap/Camelot/MinimapConstants.lua": "04de854dd275f1ab4afee32f77010a4588812ba0ca72dcb7ed05b2d5abb2629d",
+          "Blizzard_Minimap/Camelot/MinimapInstanceDifficulty.lua": "a381dc089eabec56dd98893fd3fc9c8ac44c05e2611411d8edbaaf8e91f60139",
+          "Blizzard_Minimap/Camelot/MinimapTrackingButton.lua": "b8d821d84c88a3fc8b896b8ebb45ae9b6e065bfd6d6e60582b20b57a35620a0d",
+          "Blizzard_Minimap/Camelot/MinimapZoneTextButton.lua": "5164d98bcaff98b6de14a48d4a5ece0a87b4910365c1fc25c14c301ab9a09e62",
+          "Blizzard_Minimap/Mainline/AddonCompartment.lua": "5e23a4dbd2e09ed871af03166006dead8bd40e712299e5ef403c75be5729508a",
+          "Blizzard_Minimap/Mainline/GameTime.lua": "760bc9e85ed0df85ae928b5922ecb8697977bb2ee0662394b890daf313b24669",
+          "Blizzard_Minimap/Mainline/Minimap.lua": "19e73c58e29aa8c78a8e2696f039dc7fe684d13985336dac4e25dc4040253635",
+          "Blizzard_Minimap/Mainline/MinimapConstants.lua": "9d340a2dccc2d1d68c17b1eaf11daf7ca904c86f46730ef7f94c0a9c3a207044",
+          "Blizzard_Minimap/Shared/ExternalEventURLMinimapButton.lua": "a6bc08192728cd52357aa32c633fba7c5842917ae53a98ed37d2890db3845531",
+          "Blizzard_Minimap/Shared/MinimapButtonTemplate.lua": "b87814a7130f614f8ffde9b0df7aab33dc0c8312df5f8f5e0660ab6199aae4a5",
+          "Blizzard_SharedXML/Backdrop.lua": "f84b326fd848db1075995e7e353d7f4f0cdc19f228f756f63f629f745f19d5a6"
+        },
+        "xml": {
+          "BackdropTemplate": {
+            "Blizzard_SharedXML/Backdrop.xml": "714370d03094142b4d6711740cc1b437df125231d8f7ab271fe16234d48af7b5"
+          },
+          "GameFontDisable": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8b9611550a820101893165fdb9f44ae5ee77e19a134dde50a0c63509e6533240"
+          },
+          "GameFontDisableSmall": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8b9611550a820101893165fdb9f44ae5ee77e19a134dde50a0c63509e6533240"
+          },
+          "GameFontHighlight": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8b9611550a820101893165fdb9f44ae5ee77e19a134dde50a0c63509e6533240"
+          },
+          "GameFontNormal": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8b9611550a820101893165fdb9f44ae5ee77e19a134dde50a0c63509e6533240"
+          },
+          "GameFontNormalLarge": {
+            "Blizzard_Fonts_Shared/Shared/FontStyles.xml": "8b9611550a820101893165fdb9f44ae5ee77e19a134dde50a0c63509e6533240"
+          },
+          "InputBoxTemplate": {
+            "Blizzard_SharedXML/Shared/InputBox/InputBoxTemplates.xml": "672ce109eb952e26d05cd534f6f28b4e6a1850da098da57e626b4ae89898179f"
+          },
+          "UICheckButtonTemplate": {
+            "Blizzard_SharedXML/Shared/Button/CheckButtonTemplates.xml": "a52e29e44750e81154ce423e1b16f1d2c8126ce893275c8d22070240d55eab4e"
+          },
+          "UIPanelButtonTemplate": {
+            "Blizzard_SharedXML/Mainline/SharedUIPanelTemplates.xml": "3ef3c573e14f073c779018da4ca92c06a21648081a1067f966e6b92688a53ff9"
+          },
+          "UIPanelCloseButton": {
+            "Blizzard_SharedXML/Mainline/SharedUIPanelTemplates.xml": "3ef3c573e14f073c779018da4ca92c06a21648081a1067f966e6b92688a53ff9"
+          },
+          "UIPanelScrollFrameTemplate": {
+            "Blizzard_SharedXML/SecureScrollTemplates.xml": "ebfd8115b5d9ebaff971331ba53f8eeecc84c9e0aac91a4684b22b230c624450"
+          },
+          "WowStyle1DropdownTemplate": {
+            "Blizzard_Menu/Mainline/MenuTemplates.xml": "84b003613828aebbabc22f085819002de11b2216de4af719152693e8c65dbdd7"
+          }
+        }
+      },
+      "revision": "2b3f09328bec9bc7ccc08aa3a15090d0307d86ac"
+    }
+  },
+  "schema": 1
+}

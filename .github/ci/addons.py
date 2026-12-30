@@ -131,13 +131,15 @@ def parse_config(text):
         if tests is None and addon["status"] in {"release", "beta"}:
             raise ValueError("Release and beta addons must declare tests")
         if tests is not None:
-            if not isinstance(tests, dict) or set(tests) - {"command", "requirements"}:
+            if not isinstance(tests, dict) or set(tests) - {"command", "requirements", "compatibility"}:
                 raise ValueError("Invalid tests configuration")
             command = tests.get("command")
             if not isinstance(command, list) or not command or not all(isinstance(x, str) and x for x in command):
                 raise ValueError("tests.command must be a nonempty argument list, not a shell command")
             if "requirements" in tests:
                 inside(ROOT / path, tests["requirements"])
+            if "compatibility" in tests and type(tests["compatibility"]) is not bool:
+                raise ValueError("tests.compatibility must be boolean")
         security = addon.get("security", {})
         if not isinstance(security, dict) or set(security) - {"globals", "global_lookups"}:
             raise ValueError("Invalid security configuration")
@@ -186,6 +188,10 @@ def validate(addons, files):
         requirements = (addon.get("tests") or {}).get("requirements")
         if requirements and not inside(root, requirements).is_file():
             raise ValueError(f"Missing requirements: {requirements}")
+        if addon.get("tests", {}).get("compatibility"):
+            for name in ("tests/wow_contracts.json", "tests/headless_spec.lua"):
+                if not inside(root, name).is_file():
+                    raise ValueError(f"Missing required compatibility check: {name}")
     for path in files:
         if path.endswith(".toc") and not any(path.startswith(a["path"] + "/") for a in addons):
             raise ValueError(f"Unregistered addon manifest: {path}; run addons.py register")

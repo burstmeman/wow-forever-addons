@@ -15,7 +15,7 @@ addons:
     - Media/CABInterface.ttf
     curseforge:
       project_id: 1804859
-      keep_versions: 2
+      keep_versions: 1
       targets:
       - game_version_type_id: 88568
         game_versions:
@@ -26,20 +26,12 @@ addons:
       - game_version_type_id: 79434
         game_versions:
         - 5.5.4
-      - game_version_type_id: 67408
-        game_versions:
-        - 1.15.9
-      - game_version_type_id: 73246
-        game_versions:
-        - 2.5.6
-      - game_version_type_id: 81212
-        game_versions:
-        - 3.80.2
   tests:
     command:
     - python
     - tests/run.py
     requirements: tests/requirements.txt
+    compatibility: true
   security:
     globals:
     - CompactAddonButtons

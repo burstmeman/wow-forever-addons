@@ -89,8 +89,13 @@ that addon's targets manually. Only explicitly configured flavors are tracked.
 `addons.yml` is the authoritative list of supported versions. The generated
 TOC Interface list and CurseForge targets must agree. Each PR records its
 observed CDN versions in the release request so finalization is deterministic
-and does not contact the CDN again. The PR is the compatibility review gate;
-a new patch number alone cannot prove that the WoW API still works.
+and does not contact the CDN again. The PR and release build both enforce the live API-contract and headless
+compatibility gates described in [CI.md](CI.md#client-compatibility-gate).
+CompactAddonButtons tracks exactly one current version of each of Forever,
+Retail, and MoP. The daily CI run checks the full build even if the patch and
+Interface have not changed. A missing mirror build or relevant contract drift
+blocks publication. A normal release without a version refresh does not
+bypass the compatibility gate.
 If the CDN is unavailable, the scheduled check fails without publishing;
 a manual release with refresh disabled remains available.
 
@@ -245,7 +250,7 @@ packed code. A surprise path, a missing path, a duplicate path, changed
 contents, or a bad hash fails the check. Tests run from the source checkout.
 `ADDON_RUNTIME_PATH` points at the unpacked addon. A release-enabled harness
 has to use that variable when it loads runtime files. Test code and fixtures
-stay in the checkout. CompactAddonButtons runs all 16 Lua 5.1 scenarios on
+stay in the checkout. CompactAddonButtons runs all 24 Lua 5.1 scenarios on
 the unpacked minified build, and again on the normal source.
 
 Install `AddonName-version.zip`, or the CurseForge file. GitHub's Source code

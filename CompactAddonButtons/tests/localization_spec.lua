@@ -9,6 +9,10 @@ local expected = {
     deDE = "deDE",
     frFR = "frFR",
     koKR = "koKR",
+    plPL = "plPL",
+    jaJP = "jaJP",
+    zhCN = "zhCN",
+    unsupported = "enUS",
 }
 assert(Settings.GetLanguage() == "auto")
 assert(CompactAddonButtons.GetLanguage() == expected[TEST_LOCALE])

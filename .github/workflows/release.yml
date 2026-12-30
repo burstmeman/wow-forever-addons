@@ -31,7 +31,7 @@ jobs:
   build:
     name: Validate and package selected addon
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     outputs:
       artifact_id: ${{ steps.bundle.outputs.artifact-id }}
     steps:
@@ -81,6 +81,16 @@ jobs:
           fi
       - name: Verify release inventory and test packaged runtime
         run: python .github/ci/release.py verify
+      - name: Validate full live client builds and API contracts
+        env:
+          ADDON: ${{ steps.target.outputs.addon }}
+        run: python .github/ci/wow_contracts.py verify --addon "$ADDON"
+      - name: Install headless simulator prerequisites
+        run: sudo apt-get install --yes --no-install-recommends patchelf libasound2t64 libssl3t64 fonts-dejavu-core
+      - name: Test actual release ZIP in each enabled simulator profile
+        env:
+          ADDON: ${{ steps.target.outputs.addon }}
+        run: python .github/ci/wow_sim.py --addon "$ADDON" --output dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         id: bundle
         with:

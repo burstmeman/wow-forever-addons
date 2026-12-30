@@ -2,6 +2,8 @@
 import copy
 import re
 import urllib.request
+import urllib.error
+import time
 
 from addons import LIVE_PRODUCTS, curseforge_targets, interface_number, version_parts, validate_interfaces
 
@@ -9,7 +11,7 @@ CDN = "https://us.version.battle.net/v2/products"
 INTERFACE = re.compile(r"(?m)^(## Interface:[ \t]*)[^\r\n]+(\r?)$")
 
 
-def parse_live_version(text, region):
+def parse_live_build(text, region):
     lines = text.splitlines()
     if not lines:
         raise ValueError("Empty Blizzard version response")
@@ -24,22 +26,38 @@ def parse_live_version(text, region):
         raise ValueError(f"No unambiguous Blizzard live version for {region}")
     version = matches[0].rsplit(".", 1)[0]
     version_parts(version)
-    return version
+    return matches[0]
 
 
-def fetch_live_versions(config):
+def parse_live_version(text, region):
+    return parse_live_build(text, region).rsplit(".", 1)[0]
+
+
+def fetch_live_builds(config):
     latest = {}
     for type_id, _ in curseforge_targets(config):
         key = str(type_id)
         if key in latest:
             continue
         product, region = LIVE_PRODUCTS[type_id]
-        with urllib.request.urlopen(f"{CDN}/{product}/versions", timeout=15) as response:
-            payload = response.read(65537)
+        url = f"{CDN}/{product}/versions"
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(url, timeout=15) as response:
+                    payload = response.read(65537)
+                break
+            except (urllib.error.URLError, TimeoutError) as error:
+                if attempt == 2 or (isinstance(error, urllib.error.HTTPError) and error.code not in {429, 500, 502, 503, 504}):
+                    raise
+                time.sleep(2 ** attempt)
         if len(payload) > 65536:
             raise ValueError("Blizzard version response exceeds limit")
-        latest[key] = parse_live_version(payload.decode("utf-8"), region)
+        latest[key] = parse_live_build(payload.decode("utf-8"), region)
     return latest
+
+
+def fetch_live_versions(config):
+    return {key: build.rsplit(".", 1)[0] for key, build in fetch_live_builds(config).items()}
 
 
 def updated_config(config, latest):

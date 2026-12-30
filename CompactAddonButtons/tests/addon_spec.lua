@@ -149,6 +149,20 @@ for _, excluded in ipairs({ forbidden, restricted, accessRestricted, scriptRestr
     assert(not ns.Buttons.Find(excluded), "restricted frames must not be discovered or hooked")
 end
 assert(not ns.Buttons.Find(plainNative), "a button without any icon is not an addon launcher")
+-- Retail 12.1.7 documents that GetFrameStrata can return a secret aspect.
+local originalStrata = beta.GetFrameStrata
+local secretStrata = {}
+ns.App.SetException(ns.Buttons.Find(beta).key, true)
+assert(beta:GetParent() == MinimapBackdrop)
+issecretvalue = function(value) return value == secretStrata end
+beta.GetFrameStrata = function() return secretStrata end
+ns.App.SetException(ns.Buttons.Find(beta).key, false)
+assert(beta:GetParent() == MinimapBackdrop and not ns.Buttons.Find(beta).collected)
+beta.GetFrameStrata = originalStrata
+issecretvalue = nil
+ns.App.Scan()
+assert(ns.Buttons.Find(beta).collected and beta:GetParent() == ns.Buttons.Find(beta).slot)
+
 assert(not ns.Window.GetFrame():IsShown() and not alpha:IsVisible())
 fire("PLAYER_REGEN_DISABLED")
 TestUI.SetCombat(true)
