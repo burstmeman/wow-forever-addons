@@ -10,7 +10,7 @@ import os
 import sys
 
 REPO = Path(__file__).resolve().parents[1]
-LOCALES = ("enUS", "ruRU", "esES", "esMX", "deDE", "frFR", "enGB", "koKR")
+LOCALES = ("enUS", "ruRU", "esES", "esMX", "deDE", "frFR", "enGB", "koKR", "plPL", "jaJP", "zhCN", "unsupported")
 
 
 def suite_files(addon_dir, specs, once=()):

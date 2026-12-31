@@ -21,9 +21,11 @@ On `main`, open Actions, then Next addon version, then Run workflow.
 2. Pick `patch`, `minor`, or `major`. The default is `patch`. From 1.2.8 those
    become 1.2.9, 1.3.0, and 2.0.0. If you add release notes, they become the
    changelog.
-3. Run it. It opens a pull request that changes only that addon's manifest
-   version, plus a request file under `release-requests/`. It does not publish.
-   It does not change the game install.
+3. Leave **Refresh supported live WoW client versions** enabled (the default)
+   to update client compatibility as part of the same PR, or disable it for
+   a normal release without accessing Blizzard's CDN. The PR contains the
+   version bump, optional registry/Interface changes and a release request.
+   Nothing is published until the PR is merged.
 4. Review the pull request and merge it after CI passes. A second job checks
    that the bot's pull request contains only the generated files. It then
    creates the addon tag on the merge commit, opens a draft GitHub Release,
@@ -68,18 +70,61 @@ python .github/ci/next_release.py sync
 CI fails if the dropdown is stale. An addon with no release settings can still
 be in the registry. It cannot open a release request until those settings exist.
 
+## Client version notifications and compatibility updates
+
+Every Monday at 07:23 UTC, the separate **Check live WoW client versions**
+workflow checks full stable build numbers from the public Blizzard version
+CDN. It compares them to the last reviewed `tests/wow_contracts.json` build
+for each configured client. A strictly newer build opens one GitHub tracking
+issue per addon/flavor/build, including same-patch build changes. Existing
+issues with the same title or durable marker (including closed issues) are
+not reopened, duplicated, or updated. An unchanged or older build does
+nothing. The workflow only has `issues: write` and `contents: read`; it does
+not compare source APIs, run the simulator, open release PRs, bump versions,
+tag, or upload. Run it manually on `main` if an immediate check is needed.
+
+When preparing a release, leave **Refresh supported live WoW client versions**
+enabled to update the selected addon's target versions as part of the manual
+release PR. The opt-in `curseforge.keep_versions` specifies how many known
+versions to retain per flavor, within the current major. It never invents
+historical patches or downgrades on CDN lag. CompactAddonButtons uses `1` and
+tracks exactly the current Forever, Retail and MoP patch versions.
+
+`addons.yml` is the authoritative list of supported versions. The generated
+TOC Interface list and CurseForge targets must agree. Each release PR records
+its observed patch versions in the release request so finalization is
+deterministic. Applicable PR CI and release build both enforce the live
+API-contract and headless compatibility gates described in
+[CI.md](CI.md#client-compatibility-gate). A missing or mismatched mirror build,
+stale target patch, unavailable CDN, or relevant contract drift blocks
+publication. A tracking issue means a new build was observed, not necessarily
+an API break. An unchanged relevant contract allows a new full build within
+its configured patch without updating the lock. A normal release without
+refresh does not bypass the compatibility gate.
+
+The product mapping uses US live data for Forever, Retail and MoP. No PTR or
+beta products are polled. CurseForge can add a game version later than
+Blizzard: an exact catalog miss fails before upload, and the same release can
+be retried once the catalog catches up.
+
 ## Configuration
 
 An addon's `release` entry in `addons.yml` says which files may be packed, the
-CurseForge project id, the game flavor type id, and the game version names.
-CompactAddonButtons uses project 1804859, Forever type 88568, and 1.60.1.
-That game version matches Interface 16001.
+CurseForge project id and exact game flavor/version targets. CompactAddonButtons
+uses project 1804859 and a `targets` list, one group per client flavor.
+The older single-target configuration remains valid for other addons.
 
-On upload, the workflow reads `/api/game/wow/versions` and turns each exact
-`(gameVersionTypeID, name)` pair into a numeric file-version id. If that
-Forever version is missing, it does not fill in Retail, Classic, a newer
-version, or a nearby one. Type 88568 is also the Forever type used by the
-upstream [WoW packager](https://github.com/BigWigsMods/packager/blob/master/release.sh).
+On upload, the workflow resolves each exact `(gameVersionTypeID, name)`
+pair through `/api/game/wow/versions`. Missing or ambiguous versions fail
+instead of falling back to another flavor or patch. For multi-target addons,
+the manifest Interface list must match the configured versions at packaging
+and before upload. Publication reads the validated tag’s registry and manifest,
+not the latest game-version list on main. The current registry must still
+authorize the same addon path, manifest and CurseForge project. Older archives
+cannot silently acquire new targets.
+Resolve all target versions before creating a new draft or attaching the ZIP.
+An existing success receipt still allows recovery if the catalog has changed.
+Flavor IDs follow the upstream [WoW packager](https://github.com/BigWigsMods/packager/blob/master/release.sh).
 
 A new addon uses the same workflow. After you register it, add its own
 `release` block and CurseForge project id, and check the game versions and
@@ -96,8 +141,8 @@ The `files` list is Python globs, relative to the addon directory.
 - A media or font file needs an exact path, not a glob. A preview or a source
   image nearby is not packed just because it is nearby.
 - The ZIP has one root folder, named like the addon directory.
-- CompactAddonButtons packs its manifest, 16 Lua files, two runtime TGA
-  textures, and LICENSE. README files, preview PNGs, tests, and CI tooling
+- CompactAddonButtons packs its manifest, the runtime Lua files, two TGA
+  textures, a bundled font, and LICENSE. README files, preview PNGs, tests, and CI tooling
   stay out.
 
 ## One-time secret
@@ -207,7 +252,7 @@ packed code. A surprise path, a missing path, a duplicate path, changed
 contents, or a bad hash fails the check. Tests run from the source checkout.
 `ADDON_RUNTIME_PATH` points at the unpacked addon. A release-enabled harness
 has to use that variable when it loads runtime files. Test code and fixtures
-stay in the checkout. CompactAddonButtons runs all 16 Lua 5.1 scenarios on
+stay in the checkout. CompactAddonButtons runs all 24 Lua 5.1 scenarios on
 the unpacked minified build, and again on the normal source.
 
 Install `AddonName-version.zip`, or the CurseForge file. GitHub's Source code

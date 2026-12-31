@@ -57,6 +57,70 @@ Which addon gets tested:
 - A rename selects both directories.
 - If an addon entry was deleted, CI checks the registry that remains. Every manifest still in the tree must belong to a registered addon.
 
+### Client compatibility gate
+
+Addons with `tests.compatibility: true` must have a reviewed
+`tests/wow_contracts.json` and `tests/headless_spec.lua`. CI and the release
+build require both gates, including the actual minified ZIP. There is no
+scheduled full CI. The lightweight weekly `Check live WoW client versions`
+workflow only compares full live build numbers with the reviewed lock. It
+opens at most one tracking issue per addon/flavor/new build, checking closed
+and open issues alike. It does not fetch UI source, run headless tests, or
+prepare a release. Contract comparison and headless tests run in regular CI
+for selected addons and in the release build.
+
+- `wow_contracts.py verify --addon CompactAddonButtons` reads the stable
+  Blizzard CDN's complete build number and checks that the matching current
+  Blizzard UI mirror checkout has the same full build and the target version.
+  It derives the runtime API inventory, hashes documented function/event
+  records (arguments, returns, restrictions), XML template definitions and
+  supporting menu/minimap/backdrop/tooltip implementation files. New calls,
+  missing required evidence, changed relevant fingerprints, or a lagging
+  mirror fail the gate. The source is inspected as data, not executed. The
+  inventory is a conservative regression detector, not a Lua type checker;
+  overloaded names and whole supporting files can trigger review even when the
+  change is harmless. Native APIs without generated records and optional
+  external library calls are explicitly identified in the tool.
+- `wow_sim.py --addon CompactAddonButtons` builds a preview archive; passing
+  `--output dist` runs the same tests on the release artifact. It loads the
+  addon into independent pinned WoW UI Simulator profiles for Forever,
+  Retail, and MoP. A failure, missing test, or addon-attributed Lua error blocks
+  the build. Tests exercise login, initial captions and language switching,
+  collection/restore, click and settings preservation, protected frames, and
+  combat deferral. No simulator files are published in the archive.
+- The simulator runs no retail network session. Retail's verified upstream
+  image is pinned by digest; Forever/MoP Linux binaries, library packages, UI
+  manifests and mirror revisions are pinned and verified. Only the test
+  runner uses temporary files; the deployment runner never executes the
+  simulator or addon code.
+
+The simulator is independent of the mock but does **not** implement every
+native behavior. The current profiles are Retail API 12.1.5 (UI 12.1.5.70783),
+Forever UI 1.60.1.70707, and MoP UI 5.5.4.71317; these are not all the latest
+native builds. The live contract lock separately records the observed current
+versions. In particular Retail 12.1.7 added secret frame strata annotations;
+we guard and regression-test secret foreign-frame snapshot values. Native
+engine/taint and third-party interactions are not certified by either gate.
+The unit harness covers all shipped locale choices and saved-variable
+migration; the simulator covers the actual UI and persisted preference fields
+in its session, not a real client logout/relogin.
+
+When a genuinely relevant contract changes, review the source diff and add or
+adjust regression coverage before refreshing the lock:
+
+```sh
+python .github/ci/wow_contracts.py snapshot --addon CompactAddonButtons
+python .github/ci/wow_contracts.py verify --addon CompactAddonButtons
+```
+
+A successful unchanged contract allows a new build with the same patch without
+rewriting the lock or requiring a manual test. If a change cannot be adequately
+covered by the documented contract or simulator, keep publication blocked until
+its risk is resolved. Refresh pinned simulator versions deliberately, never
+via an unreviewed mutable image tag. The Linux native profile runner uses
+`patchelf`, the specified shared libraries, and Git; the Retail profile also
+requires Docker. All are supplied by CI.
+
 In branch protection, require the aggregate `CI` status. It passes when no addon tests were needed. It fails if a job that should have run failed, was cancelled, or was skipped. Adding the workflow does not turn on branch protection. Set that in the repository settings.
 
 ## Security policy and limits

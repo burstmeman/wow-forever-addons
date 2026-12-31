@@ -33,10 +33,10 @@ local function savePosition()
 end
 
 local function buttonStatus(entry)
-    if not entry.button:IsShown() then return "STATUS_HIDDEN" end
+    if ns.Compatibility.GetShown(entry.button) ~= true then return "STATUS_HIDDEN" end
     if entry.collected then return "STATUS_POPUP" end
     local parent = entry.button:GetParent()
-    while parent do
+    while ns.Compatibility.IsReadable(parent) do
         if parent == Minimap or parent == MinimapBackdrop then return "STATUS_MINIMAP" end
         parent = parent:GetParent()
     end
@@ -82,7 +82,7 @@ local function rowAt(index, entry)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(self.entry.label)
         GameTooltip:AddLine(self.entry.key, 0.65, 0.65, 0.65, true)
-        if not self.entry.button:IsShown() then GameTooltip:AddLine(T("HIDDEN"), 1, 0.8, 0.3) end
+        if ns.Compatibility.GetShown(self.entry.button) == false then GameTooltip:AddLine(T("HIDDEN"), 1, 0.8, 0.3) end
         GameTooltip:Show()
     end)
     row:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -125,25 +125,32 @@ end
 
 -- Copy the image, never reparent a region owned by another addon.
 local function readIcon(candidate)
+    if not ns.Compatibility.IsPublic(candidate) then return end
     local kind = type(candidate)
     if kind == "string" or kind == "number" then return candidate end
-    if (kind == "table" or kind == "userdata") and candidate.GetTexture then
-        local texture = candidate:GetTexture()
-        if texture then return texture, candidate end
+    if (kind == "table" or kind == "userdata") and ns.Compatibility.IsReadable(candidate) then
+        local getTexture = candidate.GetTexture
+        if not ns.Compatibility.IsPublic(getTexture) or type(getTexture) ~= "function" then return end
+        local texture = getTexture(candidate)
+        if ns.Compatibility.IsPublic(texture) and texture then
+            local getCoords = candidate.GetTexCoord
+            return texture, ns.Compatibility.IsPublic(getCoords) and type(getCoords) == "function" and candidate or nil
+        end
     end
 end
 
 local function regionIcon(...)
     for index = 1, select("#", ...) do
         local region = select(index, ...)
-        if region:IsObjectType("Texture") then
+        if ns.Compatibility.IsReadable(region) and region:IsObjectType("Texture") then
             local texture = region:GetTexture()
-            if texture then return texture, region end
+            if ns.Compatibility.IsPublic(texture) and texture then return texture, region end
         end
     end
 end
 
 local function buttonIcon(button)
+    if not ns.Compatibility.IsReadable(button) then return end
     local texture, source = readIcon(button.icon)
     if texture then return texture, source end
     texture, source = readIcon(button.Icon)
@@ -156,6 +163,9 @@ local function buttonIcon(button)
 end
 
 local function updateIconCoords(row, ...)
+    for index = 1, select("#", ...) do
+        if not ns.Compatibility.IsPublic(select(index, ...)) then return updateIconCoords(row, 0, 1, 0, 1) end
+    end
     local coords = row.iconCoords
     local count = select("#", ...)
     if not coords then
@@ -471,11 +481,8 @@ local function layoutSettingsRows(visible, categoryRevision)
                 row:SetPoint("TOPLEFT", 0, -top)
                 row.label:SetText(entry.label)
                 row.status:SetText(T(buttonStatus(entry)))
-                row.label:SetTextColor(
-                    1,
-                    entry.button:IsShown() and 0.95 or 0.6,
-                    entry.button:IsShown() and 0.85 or 0.6
-                )
+                local shown = ns.Compatibility.GetShown(entry.button)
+                row.label:SetTextColor(1, shown and 0.95 or 0.6, shown and 0.85 or 0.6)
                 row:SetChecked(ns.Settings.IsException(entry.key))
                 ns.Widgets.ButtonText(
                     row.move,
@@ -548,17 +555,21 @@ function Window.Refresh(force)
     -- Keep the hidden popup ready for combat, but defer hidden settings layout.
     if settingsMode and not force and not panel:IsShown() then return end
     local visible, grid = {}, {}
+    local size = ns.Settings.GetIconSize()
     local canReturn, canCollect = false, false
     for _, entry in ipairs(ns.Buttons.All()) do
-        if entry.collected and entry.button:IsShown() then grid[#grid + 1] = entry end
-        if settingsMode then
+        local shown = ns.Compatibility.GetShown(entry.button)
+        if shown and entry.collected and not entry.needsAnchor then
+            grid[#grid + 1] = entry
+            if entry.needsSize then ns.Collection.Size(entry, size / ns.Settings.DEFAULT_ICON_SIZE) end
+        end
+        if shown ~= nil and settingsMode then
             local isException = ns.Settings.IsException(entry.key)
             canReturn = canReturn or not isException
             canCollect = canCollect or isException
             if ns.Buttons.Matches(entry, query) then visible[#visible + 1] = entry end
         end
     end
-    local size = ns.Settings.GetIconSize()
     local columns = ns.Settings.GetColumns()
     local categoryRevision = ns.Settings.GetCategoryRevision()
     local gridChanged = entriesChanged(previousGrid, grid, false) or force or gridColumns ~= columns or gridSize ~= size

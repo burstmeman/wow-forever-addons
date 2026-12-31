@@ -40,26 +40,32 @@ local native = {
     FeedbackUIButton = true,
 }
 
-function Discovery.IsExcluded(button)
+function Discovery.Inspect(button)
+    if not ns.Compatibility.CanManage(button) then return false end
     local name = button:GetName()
-    return (button.IsProtected and button:IsProtected())
-        or (
-            name
-            and (
-                native[name]
-                or name:find("^Blizzard")
-                or name:find("^CompactAddonButtons")
-                or name:find("^BetterAddonButtons")
-            )
+    if not ns.Compatibility.IsPublic(name) then return false end
+    if
+        name
+        and (
+            native[name]
+            or name:find("^Blizzard")
+            or name:find("^CompactAddonButtons")
+            or name:find("^BetterAddonButtons")
         )
+    then
+        return false
+    end
+    return true, name
 end
 
 local function libButtons(register)
     local lib = LibStub and LibStub("LibDBIcon-1.0", true)
     if not lib or not lib.GetButtonList or not lib.GetMinimapButton then return end
     for _, name in ipairs(lib:GetButtonList()) do
-        local button = lib:GetMinimapButton(name)
-        if button then register("lib:" .. name, name, button) end
+        if ns.Compatibility.IsPublic(name) and type(name) == "string" then
+            local button = lib:GetMinimapButton(name)
+            register("lib:" .. name, name, button)
+        end
     end
 end
 
@@ -94,11 +100,16 @@ local function packInto(buffer, ...)
 end
 
 local function hasIcon(button)
-    if button.icon or button.Icon or button:GetNormalTexture() then return true end
+    local icon = button.icon
+    if ns.Compatibility.IsPublic(icon) and icon then return true end
+    icon = button.Icon
+    if ns.Compatibility.IsPublic(icon) and icon then return true end
+    icon = button:GetNormalTexture()
+    if ns.Compatibility.IsPublic(icon) and icon then return true end
     local count = packInto(regionBuffer, button:GetRegions())
     for index = 1, count do
         local region = regionBuffer[index]
-        if region and region:IsObjectType("Texture") then return true end
+        if ns.Compatibility.IsReadable(region) and region:IsObjectType("Texture") then return true end
     end
     return false
 end
@@ -110,13 +121,13 @@ function Discovery.Label(name)
 end
 
 local function visit(parent, depth, register)
-    if not parent or depth > 3 then return end
+    if depth > 3 or not ns.Compatibility.IsReadable(parent) then return end
     local buffer = acquire()
     local count = packInto(buffer, parent:GetChildren())
     for index = 1, count do
         local child = buffer[index]
-        if child and not Discovery.IsExcluded(child) then
-            local name = child:GetName()
+        local eligible, name = Discovery.Inspect(child)
+        if eligible then
             -- Buttons already in the catalog keep their label. Their children can still be new.
             if child:IsObjectType("Button") and name and not ns.Buttons.Find(child) then
                 local lower = name:lower()

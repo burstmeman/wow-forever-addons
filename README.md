@@ -1,6 +1,6 @@
 # WoW Forever Addons
 
-Addons for World of Warcraft: Forever. Each addon has its own version and its own release. CI is shared.
+Addons for World of Warcraft, including Forever. Each addon has its own version and its own release. CI is shared.
 
 ## Addons
 

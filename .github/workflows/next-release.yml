@@ -17,6 +17,11 @@ on:
         default: patch
         type: choice
         options: [patch, minor, major]
+      refresh:
+        description: Refresh supported live WoW client versions
+        required: false
+        default: true
+        type: boolean
       notes:
         description: Optional release notes
         required: false
@@ -57,6 +62,7 @@ jobs:
           ADDON_INPUT: ${{ inputs.addon }}
           BUMP_INPUT: ${{ inputs.bump }}
           NOTES_INPUT: ${{ inputs.notes }}
+          REFRESH_INPUT: ${{ inputs.refresh }}
         run: python .github/ci/next_release.py request
 
   finalize:

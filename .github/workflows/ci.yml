@@ -48,7 +48,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.changes.outputs.matrix) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       ADDON: ${{ matrix.addon }}
     steps:
@@ -79,6 +79,14 @@ jobs:
         run: python .github/ci/addons.py test "$ADDON"
       - name: Verify release inventory and test packaged runtime
         run: python .github/ci/release.py check --addon "$ADDON"
+      - name: Validate full live client builds and API contracts
+        run: python .github/ci/wow_contracts.py verify --addon "$ADDON"
+      - name: Install headless simulator prerequisites
+        run: >-
+          sudo apt-get update &&
+          sudo apt-get install --yes --no-install-recommends patchelf libasound2t64 libssl3t64 fonts-dejavu-core
+      - name: Test release ZIP in each enabled simulator profile
+        run: python .github/ci/wow_sim.py --addon "$ADDON"
 
   dependencies:
     name: CI dependency audit
