@@ -1,0 +1,34 @@
+.github/ci/next_release.py
+  s_4d454f69c9509f::t_d7450074139bd1 234
+  s_4d454f69c9509f::t_dc35cfaa93e1ea 113
+.github/workflows/release.yml
+  s_4d454f69c9509f::t_9e928b51b0afbf 89-91
+.github/ci/test_next_release.py
+  s_4d454f69c9509f::t_c795dee4bfbd78 109,112-115,120-121
+.github/workflows/ci.yml
+  s_4d454f69c9509f::t_f14ce7b921e667 85-87
+.github/workflows/next-release.yml
+  s_4d454f69c9509f::t_8181cb983d48e9 37
+.github/ci/test_wow_sim.py
+  s_4d454f69c9509f::t_62acf5263d5f20 1-71
+.github/ci/wow_sim.py
+  s_4d454f69c9509f::t_4970073e2eb24e 18-19
+  s_4d454f69c9509f::t_ddd9b90d0961e9 86
+  s_4d454f69c9509f::t_591c210e9dce69 37-38,40-43,48-67,69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.18",
+  "base_commit_sha": "b86a982b065094e90da5cc4dcb6262d52739365d",
+  "prompts": {},
+  "sessions": {
+    "s_4d454f69c9509f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "cba026e5-4bfd-4100-b8b1-513475ea7f3b",
+        "model": "headless"
+      },
+      "human_author": "burstmeman <eeylos@gmail.com>"
+    }
+  }
+}
