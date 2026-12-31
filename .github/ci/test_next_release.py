@@ -106,18 +106,19 @@ class NextReleaseTests(unittest.TestCase):
             "targets": [{"game_version_type_id": 517, "game_versions": ["12.1.7"]}],
         }
 
-    def test_schedule_is_noop_when_versions_current(self):
+    def test_refresh_skips_registry_update_when_versions_current(self):
         self.auto_config()
         with patch.object(next_release, "fetch_live_versions", return_value={"517": "12.1.7"}):
-            self.assertIsNone(next_release.create_request(self.api, "Example", "patch", refresh=True, only_if_changed=True))
-        self.assertEqual(self.api.commits, 0)
-        self.assertIsNone(self.api.pr)
+            next_release.create_request(self.api, "Example", "patch", refresh=True)
+        self.assertEqual(self.api.commits, 1)
+        self.assertNotIn("addons.yml", self.api.files)
+        self.assertNotIn("live_versions", json.loads(self.api.files["release-requests/Example.json"]))
 
     def test_version_refresh_creates_reproducible_release(self):
         self.auto_config()
         with patch.object(next_release, "fetch_live_versions", return_value={"517": "12.1.8"}) as fetch:
-            next_release.create_request(self.api, "Example", "patch", refresh=True, only_if_changed=True)
-            next_release.create_request(self.api, "Example", "patch", refresh=True, only_if_changed=True)
+            next_release.create_request(self.api, "Example", "patch", refresh=True)
+            next_release.create_request(self.api, "Example", "patch", refresh=True)
         fetch.assert_called_once()
         self.assertIn("## Interface: 120108, 120107", self.api.files["Example/Example.toc"])
         self.assertEqual(addons.parse_config(self.api.files["addons.yml"])[0]["release"]["curseforge"]["targets"][0]["game_versions"], ["12.1.8", "12.1.7"])

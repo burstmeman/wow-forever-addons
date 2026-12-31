@@ -34,7 +34,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: next-release-${{ inputs.addon || github.event.pull_request.number || 'scheduled' }}
+  group: next-release-${{ inputs.addon || github.event.pull_request.number }}
   cancel-in-progress: false
 
 jobs:

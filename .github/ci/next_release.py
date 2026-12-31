@@ -110,7 +110,7 @@ def request_files(api, addon, intent):
     return files
 
 
-def create_request(api, name, bump, notes="", refresh=False, only_if_changed=False):
+def create_request(api, name, bump, notes="", refresh=False):
     addon = release_addon(name)
     base = api.call("/branches/main")["commit"]
     current = version_of(api.text(addon["path"] + "/" + addon["manifest"], base["sha"]))
@@ -148,11 +148,6 @@ def create_request(api, name, bump, notes="", refresh=False, only_if_changed=Fal
             _, registry_text = compatibility_update(api, name, base["sha"], latest)
             if registry_text is not None:
                 intent["live_versions"] = latest
-            elif only_if_changed:
-                print(f"{name}: supported clients are current")
-                return None
-        elif only_if_changed:
-            return None
         files = request_files(api, addon, intent)
         tree = api.call("/git/trees", "POST", {"base_tree": base["commit"]["tree"]["sha"], "tree": [
             {"path": path, "mode": "100644", "type": "blob", "content": content} for path, content in files.items()]})
@@ -233,15 +228,9 @@ if __name__ == "__main__":
         elif sys.argv[1] == "request":
             create_request(GitHub(), os.environ["ADDON_INPUT"], os.environ["BUMP_INPUT"], os.environ.get("NOTES_INPUT", ""),
                            refresh=os.environ.get("REFRESH_INPUT") == "true")
-        elif sys.argv[1] == "refresh":
-            api = GitHub()
-            for addon in registry():
-                if "keep_versions" in (addon.get("release") or {}).get("curseforge", {}):
-                    create_request(api, addon["name"], "patch", "Refresh supported live WoW client versions.",
-                                   refresh=True, only_if_changed=True)
         elif sys.argv[1] == "finalize":
             finalize(GitHub(), json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8")))
         else:
-            raise SystemExit("Choose sync, request, refresh, or finalize")
+            raise SystemExit("Choose sync, request, or finalize")
     except urllib.error.HTTPError as error:
         raise SystemExit(api_error_message(error)) from None

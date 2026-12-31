@@ -15,6 +15,8 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
+import time
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -32,25 +34,39 @@ NATIVE = {
               "a523acdcfe36f76d91c50ebbdd6bfd7f635ecc065d5e2b47880568cd3c36bd38", "68b2f5cb89f6aff7f5eb43b248f61e0ed38f7e4a6621e035c8deb4922516b7ad"),
 }
 # Published Linux binaries use glibc 2.43 and ICU 78, newer than Ubuntu's
-# runner. Extract checksum-pinned Debian packages into a private directory;
-# never replace system libraries. patchelf is a runner prerequisite.
+# runner. Extract checksum-pinned Debian snapshot packages into a private
+# directory; never replace system libraries. patchelf is a runner prerequisite.
 LIBS = (
-    ("g/glibc/libc6_2.44-7_amd64.deb", "cc840db481ca03b3f9f124e099248c39ffc77355b81fffc194f9a8333badc0a0"),
-    ("i/icu/libicu78_78.3-3_amd64.deb", "0ce8bf54dc37b470281583c0e7d8208e85454fcd76cf980a7fab12fa536eed6e"),
+    ("a4073da1021b237291f91513e2ad724626cc6859/libc6_2.44-7_amd64.deb",
+     "cc840db481ca03b3f9f124e099248c39ffc77355b81fffc194f9a8333badc0a0"),
+    ("e3ddcfe3b196b54688e2db817299f4a6e674d88d/libicu78_78.3-3_amd64.deb",
+     "0ce8bf54dc37b470281583c0e7d8208e85454fcd76cf980a7fab12fa536eed6e"),
 )
 
 
 def download(url, path, sha, limit=350 * 1024 * 1024):
-    h = hashlib.sha256()
-    count = 0
-    with urllib.request.urlopen(url, timeout=90) as response, path.open("wb") as out:
-        while chunk := response.read(1024 * 1024):
-            count += len(chunk)
-            if count > limit:
-                raise ValueError(f"Download exceeds size limit: {path.name}")
-            h.update(chunk)
-            out.write(chunk)
+    for attempt in range(3):
+        h = hashlib.sha256()
+        count = 0
+        try:
+            with urllib.request.urlopen(url, timeout=90) as response, path.open("wb") as out:
+                while chunk := response.read(1024 * 1024):
+                    count += len(chunk)
+                    if count > limit:
+                        raise ValueError(f"Download exceeds size limit: {path.name}")
+                    h.update(chunk)
+                    out.write(chunk)
+            break
+        except (urllib.error.URLError, TimeoutError) as error:
+            path.unlink(missing_ok=True)
+            if attempt == 2 or (isinstance(error, urllib.error.HTTPError) and error.code not in {429, 500, 502, 503, 504}):
+                raise
+            time.sleep(2 ** attempt)
+        except Exception:
+            path.unlink(missing_ok=True)
+            raise
     if h.hexdigest() != sha:
+        path.unlink(missing_ok=True)
         raise ValueError(f"Checksum mismatch: {path.name}")
 
 
@@ -67,7 +83,7 @@ def native_setup(name, work):
     libroot.mkdir()
     for path, sha in LIBS:
         deb = work / Path(path).name
-        download("https://deb.debian.org/debian/pool/main/" + path, deb, sha, limit=100 * 1024 * 1024)
+        download("https://snapshot.debian.org/file/" + path, deb, sha, limit=100 * 1024 * 1024)
         subprocess.run(["dpkg-deb", "-x", str(deb), str(libroot)], check=True)
         deb.unlink()
     libs = libroot / "usr/lib/x86_64-linux-gnu"

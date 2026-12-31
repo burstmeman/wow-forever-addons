@@ -82,7 +82,9 @@ jobs:
       - name: Validate full live client builds and API contracts
         run: python .github/ci/wow_contracts.py verify --addon "$ADDON"
       - name: Install headless simulator prerequisites
-        run: sudo apt-get install --yes --no-install-recommends patchelf libasound2t64 libssl3t64 fonts-dejavu-core
+        run: >-
+          sudo apt-get update &&
+          sudo apt-get install --yes --no-install-recommends patchelf libasound2t64 libssl3t64 fonts-dejavu-core
       - name: Test release ZIP in each enabled simulator profile
         run: python .github/ci/wow_sim.py --addon "$ADDON"
 
